@@ -59,9 +59,9 @@ int main() {
   test_camera();
 
   if(failures == 0){
-    printf("all test pased \n");
+    printf("all tests passed \n");
   }else{
     printf("%d test failed\n", failures);
   }
-  return 0;
+  return failures != 0;
 }

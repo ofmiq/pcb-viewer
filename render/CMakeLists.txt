@@ -15,6 +15,7 @@ target_include_directories(pcb_render_lib PUBLIC
 
 target_link_libraries(pcb_render_lib PUBLIC
     PkgConfig::CAIRO
+    m
 )
 
 target_compile_options(pcb_render_lib PRIVATE
@@ -26,11 +27,15 @@ add_executable(test_camera
     tests/test_camera.c
 )
 
-target_link_libraries(test_camera PRIVATE
-    pcb_render_lib
+add_executable(test_view
+    tests/test_view.c
 )
 
-foreach(target test_camera)
+foreach(target test_camera test_view)
+    target_link_libraries(${target} PRIVATE
+        pcb_render_lib
+    )
+
     target_compile_options(${target} PRIVATE
         -Wall
         -Wextra
@@ -43,4 +48,5 @@ endforeach()
 
 add_custom_target(render_build DEPENDS
     test_camera
+    test_view
 )
