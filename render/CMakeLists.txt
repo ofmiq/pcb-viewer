@@ -36,7 +36,11 @@ add_executable(test_image_surface
     tests/test_image_surface.c
 )
 
-foreach(target test_camera test_view test_image_surface)
+add_executable(test_scene
+    tests/test_scene.c
+)
+
+foreach(target test_camera test_view test_image_surface test_scene)
     target_link_libraries(${target} PRIVATE
         pcb_render_lib
     )
@@ -55,4 +59,5 @@ add_custom_target(render_build DEPENDS
     test_camera
     test_view
     test_image_surface
+    test_scene
 )
