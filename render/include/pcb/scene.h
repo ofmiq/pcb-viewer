@@ -13,6 +13,10 @@ void scene_free(PcbScene* s);
 /* Load the overview photo, it defines the world. Returns 0 on success. */
 int scene_set_overview(PcbScene* s, const char* path);
 
+/* Add a photo on top of the overview. H is a 3x3 matrix (row by row) that
+   maps photo pixels to world pixels. Returns layer id, -1 on error. */
+int scene_add_layer(PcbScene* s, const char* path, const double H[9]);
+
 /* World size in pixels, (0, 0) while there is no overview. */
 void scene_get_world_size(const PcbScene* s, double* w, double* h);
 
