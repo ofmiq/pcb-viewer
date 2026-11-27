@@ -181,6 +181,25 @@ static void draw_frame(cairo_t* cr, cairo_surface_t* surface) {
   cairo_stroke(cr);
 }
 
+// is the photo of this layer at least partly in the window
+static int layer_on_screen(const Layer* layer, const PcbView* v, int width, int height) {
+  double w = cairo_image_surface_get_width(layer->surface);
+  double h = cairo_image_surface_get_height(layer->surface);
+  double xs[4] = {0, w, 0, w};
+  double ys[4] = {0, 0, h, h};
+
+  // bounding box of the photo corners in world coordinates
+  double min_x = 0, min_y = 0, max_x = 0, max_y = 0;
+  for (int i = 0; i < 4; i++) {
+    cairo_matrix_transform_point(&layer->matrix, &xs[i], &ys[i]);
+    if (i == 0 || xs[i] < min_x) min_x = xs[i];
+    if (i == 0 || xs[i] > max_x) max_x = xs[i];
+    if (i == 0 || ys[i] < min_y) min_y = ys[i];
+    if (i == 0 || ys[i] > max_y) max_y = ys[i];
+  }
+  return view_sees_rect(v, width, height, min_x, min_y, max_x, max_y);
+}
+
 void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int height) {
   cairo_save(cr);
 
@@ -199,6 +218,7 @@ void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int heigh
 
   for (int i = 0; i < s->layer_count; i++) {
     if (!s->layers[i].visible) continue;
+    if (!layer_on_screen(&s->layers[i], v, width, height)) continue;
     cairo_save(cr);
     cairo_transform(cr, &s->layers[i].matrix);
     draw_surface(cr, s->layers[i].surface, v->scale, s->layers[i].opacity);
@@ -208,6 +228,7 @@ void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int heigh
   // frames last, so they are on top of all photos
   for (int i = 0; i < s->layer_count; i++) {
     if (!s->layers[i].visible || !s->layers[i].selected) continue;
+    if (!layer_on_screen(&s->layers[i], v, width, height)) continue;
     cairo_save(cr);
     cairo_transform(cr, &s->layers[i].matrix);
     draw_frame(cr, s->layers[i].surface);

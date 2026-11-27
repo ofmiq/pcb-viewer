@@ -51,6 +51,11 @@ static void test_layers(void) {
   check("shifted white", pixel(out, 25, 25), 0xffffff);
   check("overview next to layer", pixel(out, 35, 15), 0x000000);
 
+  // photo is cut by the window edge but still drawn
+  PcbView cut = {10, -15, 0};
+  scene_draw(scene, &cut, cr, 100, 100);
+  check("partly visible layer", pixel(out, 10, 15), 0x00ff00);
+
   // second layer on top, each photo pixel covers 2x2 world pixels
   check("second id", scene_add_layer(scene, TMP_FILE, big), 1);
   scene_draw(scene, &v, cr, 100, 100);
