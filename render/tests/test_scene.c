@@ -5,6 +5,7 @@
 
 #define TMP_FILE "test_scene_tmp.png"
 #define TMP_OVER "test_scene_over.png"
+#define TMP_BLUE "test_scene_blue.png"
 
 static int failures = 0;
 
@@ -58,11 +59,79 @@ static void test_layers(void) {
   check("scaled blue", pixel(out, 5, 25), 0x0000ff);
   check("scaled white", pixel(out, 35, 35), 0xffffff);
 
+  // frame is drawn on the left edge of the first layer
+  scene_set_layer_selected(scene, 0, 1);
+  scene_draw(scene, &v, cr, 100, 100);
+  check("selected frame", pixel(out, 10, 15), 0xffcc00);
+  scene_set_layer_selected(scene, 0, 0);
+  scene_draw(scene, &v, cr, 100, 100);
+  check("not selected", pixel(out, 10, 15), 0xff0000);
+
   cairo_destroy(cr);
   cairo_surface_destroy(out);
   scene_free(scene);
   remove(TMP_OVER);
   remove(TMP_FILE);
+}
+
+static void test_controls(void) {
+  // black overview, A = colors at (1,1), B = solid blue at (2,2), B is on top
+  unsigned char black[4 * 4 * 3] = {0};
+  PcbImage over = {4, 4, 3, 12, black};
+  unsigned char colors[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
+  PcbImage photo_a = {2, 2, 3, 6, colors};
+  unsigned char blue[2 * 2 * 3] = {0, 0, 255, 0, 0, 255, 0, 0, 255, 0, 0, 255};
+  PcbImage photo_b = {2, 2, 3, 6, blue};
+  image_save_png(&over, TMP_OVER);
+  image_save_png(&photo_a, TMP_FILE);
+  image_save_png(&photo_b, TMP_BLUE);
+
+  PcbScene* scene = scene_create();
+  scene_set_overview(scene, TMP_OVER);
+  double move1[9] = {1, 0, 1, 0, 1, 1, 0, 0, 1};
+  double move2[9] = {1, 0, 2, 0, 1, 2, 0, 0, 1};
+  int a = scene_add_layer(scene, TMP_FILE, move1);
+  int b = scene_add_layer(scene, TMP_BLUE, move2);
+
+  PcbView v = {10, 0, 0};
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 100, 100);
+  cairo_t* cr = cairo_create(out);
+
+  // world (2.5, 2.5) is covered by both, B is on top
+  check("at both", scene_layer_at(scene, 2.5, 2.5), b);
+  check("at only A", scene_layer_at(scene, 1.5, 1.5), a);
+  check("at nothing", scene_layer_at(scene, 0.5, 0.5) == -1, 1);
+  scene_draw(scene, &v, cr, 100, 100);
+  check("B on top", pixel(out, 25, 25), 0x0000ff);
+
+  scene_set_layer_visible(scene, b, 0);
+  check("at hidden B", scene_layer_at(scene, 2.5, 2.5), a);
+  scene_draw(scene, &v, cr, 100, 100);
+  check("B hidden", pixel(out, 25, 25), 0xffffff);
+  scene_set_layer_visible(scene, b, 1);
+
+  scene_set_layer_order(scene, b, 0);  // B to the bottom
+  check("at after order", scene_layer_at(scene, 2.5, 2.5), a);
+  scene_draw(scene, &v, cr, 100, 100);
+  check("A on top", pixel(out, 25, 25), 0xffffff);
+  scene_set_layer_order(scene, b, 5);  // too big, goes to the top
+  check("order clamped", scene_layer_at(scene, 2.5, 2.5), b);
+
+  scene_set_layer_opacity(scene, b, 0);
+  scene_draw(scene, &v, cr, 100, 100);
+  check("B transparent", pixel(out, 25, 25), 0xffffff);
+
+  scene_remove_layer(scene, b);
+  check("B removed", scene_layer_at(scene, 3.5, 3.5) == -1, 1);
+  check("A still there", scene_layer_at(scene, 1.5, 1.5), a);
+  check("new id", scene_add_layer(scene, TMP_BLUE, move2), 2);
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  scene_free(scene);
+  remove(TMP_OVER);
+  remove(TMP_FILE);
+  remove(TMP_BLUE);
 }
 
 int main(void) {
@@ -100,6 +169,7 @@ int main(void) {
   remove(TMP_FILE);
 
   test_layers();
+  test_controls();
 
   if (failures) printf("%d FAILED\n", failures);
   else printf("all tests passed\n");
