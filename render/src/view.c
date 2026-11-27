@@ -59,3 +59,11 @@ void view_world_to_screen(const PcbView* v, double wx, double wy, double* sx, do
   *sx = wx * v->scale + v->tx;
   *sy = wy * v->scale + v->ty;
 }
+
+int view_sees_rect(const PcbView* v, int width, int height, double x0, double y0, double x1,
+                   double y1) {
+  double sx0, sy0, sx1, sy1;
+  view_world_to_screen(v, x0, y0, &sx0, &sy0);
+  view_world_to_screen(v, x1, y1, &sx1, &sy1);
+  return sx1 > 0 && sx0 < width && sy1 > 0 && sy0 < height;
+}

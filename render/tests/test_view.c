@@ -95,12 +95,24 @@ static void test_clamp(void) {
   check("center ty", v.ty, 250);
 }
 
+static void test_sees_rect(void) {
+  // world (0,0)-(10,10) is screen (10,20)-(30,40)
+  PcbView v = {2, 10, 20};
+  check("sees inside", view_sees_rect(&v, 100, 100, 0, 0, 10, 10), 1);
+  check("sees partly", view_sees_rect(&v, 100, 100, -3, -3, 1, 1), 1);
+  check("sees left of window", view_sees_rect(&v, 100, 100, -10, 0, -5, 10), 0);
+  check("sees right of window", view_sees_rect(&v, 100, 100, 50, 0, 60, 10), 0);
+  check("sees below window", view_sees_rect(&v, 100, 100, 0, 40, 10, 50), 0);
+  check("sees huge rect", view_sees_rect(&v, 100, 100, -1000, -1000, 1000, 1000), 1);
+}
+
 int main(void) {
   test_transforms();
   test_pan();
   test_zoom();
   test_fit();
   test_clamp();
+  test_sees_rect();
   if (failures) printf("%d FAILED\n", failures);
   else printf("all tests passed\n");
   return failures != 0;
