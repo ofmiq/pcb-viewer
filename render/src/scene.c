@@ -1,19 +1,25 @@
 #include "pcb/scene.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 #include "image.h"
 #include "pcb/image_surface.h"
 
 typedef struct {
+  int id;
   cairo_surface_t* surface;
   cairo_matrix_t matrix;  // photo pixels -> world pixels
+  int visible;
+  double opacity;
+  int selected;
 } Layer;
 
 struct PcbScene {
   cairo_surface_t* overview;
-  Layer* layers;
+  Layer* layers;  // bottom layer first
   int layer_count;
+  int next_id;
 };
 
 PcbScene* scene_create(void) {
@@ -46,6 +52,14 @@ int scene_set_overview(PcbScene* s, const char* path) {
   return 0;
 }
 
+// index of the layer with this id, -1 if there is none
+static int find_layer(const PcbScene* s, int id) {
+  for (int i = 0; i < s->layer_count; i++) {
+    if (s->layers[i].id == id) return i;
+  }
+  return -1;
+}
+
 int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
   if (s == NULL || path == NULL || H == NULL) return -1;
   if (H[0] * H[4] - H[1] * H[3] == 0) return -1;  // can't be inverted
@@ -65,10 +79,77 @@ int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
   s->layers = bigger;
 
   Layer* layer = &s->layers[s->layer_count];
+  layer->id = s->next_id;
   layer->surface = surface;
   // cairo wants (xx, yx, xy, yy, x0, y0)
   cairo_matrix_init(&layer->matrix, H[0], H[3], H[1], H[4], H[2], H[5]);
-  return s->layer_count++;
+  layer->visible = 1;
+  layer->opacity = 1;
+
+  s->layer_count++;
+  return s->next_id++;
+}
+
+void scene_remove_layer(PcbScene* s, int id) {
+  int i = find_layer(s, id);
+  if (i < 0) return;
+
+  cairo_surface_destroy(s->layers[i].surface);
+  memmove(&s->layers[i], &s->layers[i + 1], (s->layer_count - i - 1) * sizeof(Layer));
+  s->layer_count--;
+}
+
+void scene_set_layer_visible(PcbScene* s, int id, int visible) {
+  int i = find_layer(s, id);
+  if (i >= 0) s->layers[i].visible = visible;
+}
+
+void scene_set_layer_opacity(PcbScene* s, int id, double alpha) {
+  int i = find_layer(s, id);
+  if (i < 0) return;
+  if (alpha < 0) alpha = 0;
+  if (alpha > 1) alpha = 1;
+  s->layers[i].opacity = alpha;
+}
+
+void scene_set_layer_selected(PcbScene* s, int id, int selected) {
+  int i = find_layer(s, id);
+  if (i >= 0) s->layers[i].selected = selected;
+}
+
+void scene_set_layer_order(PcbScene* s, int id, int position) {
+  int from = find_layer(s, id);
+  if (from < 0) return;
+  if (position < 0) position = 0;
+  if (position >= s->layer_count) position = s->layer_count - 1;
+
+  Layer moved = s->layers[from];
+  if (from < position) {
+    memmove(&s->layers[from], &s->layers[from + 1], (position - from) * sizeof(Layer));
+  } else {
+    memmove(&s->layers[position + 1], &s->layers[position], (from - position) * sizeof(Layer));
+  }
+  s->layers[position] = moved;
+}
+
+int scene_layer_at(const PcbScene* s, double wx, double wy) {
+  for (int i = s->layer_count - 1; i >= 0; i--) {
+    Layer* layer = &s->layers[i];
+    if (!layer->visible) continue;
+
+    // world point -> photo pixel
+    cairo_matrix_t inverse = layer->matrix;
+    if (cairo_matrix_invert(&inverse) != CAIRO_STATUS_SUCCESS) continue;
+    double x = wx;
+    double y = wy;
+    cairo_matrix_transform_point(&inverse, &x, &y);
+
+    if (x >= 0 && x < cairo_image_surface_get_width(layer->surface) && y >= 0 &&
+        y < cairo_image_surface_get_height(layer->surface)) {
+      return layer->id;
+    }
+  }
+  return -1;
 }
 
 void scene_get_world_size(const PcbScene* s, double* w, double* h) {
@@ -79,12 +160,25 @@ void scene_get_world_size(const PcbScene* s, double* w, double* h) {
   *h = cairo_image_surface_get_height(s->overview);
 }
 
-static void draw_surface(cairo_t* cr, cairo_surface_t* surface, double scale) {
+static void draw_surface(cairo_t* cr, cairo_surface_t* surface, double scale, double alpha) {
   cairo_set_source_surface(cr, surface, 0, 0);
   if (scale >= 2) {
     cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
   }
-  cairo_paint(cr);
+  cairo_paint_with_alpha(cr, alpha);
+}
+
+// yellow frame around the photo, always 3 screen pixels wide
+static void draw_frame(cairo_t* cr, cairo_surface_t* surface) {
+  double width = 3;
+  double dy = 0;
+  cairo_device_to_user_distance(cr, &width, &dy);
+
+  cairo_rectangle(cr, 0, 0, cairo_image_surface_get_width(surface),
+                  cairo_image_surface_get_height(surface));
+  cairo_set_line_width(cr, width);
+  cairo_set_source_rgb(cr, 1, 0.8, 0);
+  cairo_stroke(cr);
 }
 
 void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int height) {
@@ -100,13 +194,23 @@ void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int heigh
   cairo_scale(cr, v->scale, v->scale);
 
   if (s->overview != NULL) {
-    draw_surface(cr, s->overview, v->scale);
+    draw_surface(cr, s->overview, v->scale, 1);
   }
 
   for (int i = 0; i < s->layer_count; i++) {
+    if (!s->layers[i].visible) continue;
     cairo_save(cr);
     cairo_transform(cr, &s->layers[i].matrix);
-    draw_surface(cr, s->layers[i].surface, v->scale);
+    draw_surface(cr, s->layers[i].surface, v->scale, s->layers[i].opacity);
+    cairo_restore(cr);
+  }
+
+  // frames last, so they are on top of all photos
+  for (int i = 0; i < s->layer_count; i++) {
+    if (!s->layers[i].visible || !s->layers[i].selected) continue;
+    cairo_save(cr);
+    cairo_transform(cr, &s->layers[i].matrix);
+    draw_frame(cr, s->layers[i].surface);
     cairo_restore(cr);
   }
 
