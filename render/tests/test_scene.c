@@ -139,6 +139,37 @@ static void test_controls(void) {
   remove(TMP_BLUE);
 }
 
+static unsigned char checker[512 * 512 * 3];
+
+// a big picture gets smaller levels, the result has to stay correct
+static void test_big_overview(void) {
+  for (int i = 0; i < 512 * 512; i++) {
+    int x = i % 512;
+    int y = i / 512;
+    unsigned char color = ((x + y) % 2) * 255;  // black and white pixels
+    checker[i * 3] = checker[i * 3 + 1] = checker[i * 3 + 2] = color;
+  }
+  PcbImage img = {512, 512, 3, 512 * 3, checker};
+  image_save_png(&img, TMP_OVER);
+
+  PcbScene* scene = scene_create();
+  check("big load", scene_set_overview(scene, TMP_OVER), 0);
+
+  PcbView v = {0.25, 0, 0};
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 200, 200);
+  cairo_t* cr = cairo_create(out);
+  scene_draw(scene, &v, cr, 200, 200);
+
+  unsigned red = (pixel(out, 50, 50) >> 16) & 255;
+  check("checker is gray", red >= 120 && red <= 135, 1);
+  check("after big world", pixel(out, 150, 150), 0x262626);
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  scene_free(scene);
+  remove(TMP_OVER);
+}
+
 int main(void) {
   // 2x2 overview: red, green / blue, white
   unsigned char data[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
@@ -175,6 +206,7 @@ int main(void) {
 
   test_layers();
   test_controls();
+  test_big_overview();
 
   if (failures) printf("%d FAILED\n", failures);
   else printf("all tests passed\n");
