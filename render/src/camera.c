@@ -30,4 +30,4 @@ void camera_zoom_at(Camera* c, double sx, double sy, double factor){
 
     c->x = mx - sx / new_zoom;
     c->y = my - sy / new_zoom;
-}   
+}

@@ -18,7 +18,7 @@ static unsigned pixel(cairo_surface_t* s, int x, int y) {
 }
 
 static void test_rgb(void) {
-  uint8_t data[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 10, 20, 30};  // 2x2
+  uint8_t data[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 10, 20, 30};
   PcbImage img = {2, 2, 3, 6, data};
   cairo_surface_t* s = pcb_image_to_cairo_surface(&img);
   check("rgb surface", s != NULL, 1);
@@ -32,7 +32,7 @@ static void test_rgb(void) {
 }
 
 static void test_gray(void) {
-  uint8_t data[] = {0, 128, 255};  // 3x1
+  uint8_t data[] = {0, 128, 255};
   PcbImage img = {3, 1, 1, 3, data};
   cairo_surface_t* s = pcb_image_to_cairo_surface(&img);
   check("gray surface", s != NULL, 1);
@@ -44,7 +44,7 @@ static void test_gray(void) {
 }
 
 static void test_rgba(void) {
-  uint8_t data[] = {1, 2, 3, 0};  // alpha ignored
+  uint8_t data[] = {1, 2, 3, 0};
   PcbImage img = {1, 1, 4, 4, data};
   cairo_surface_t* s = pcb_image_to_cairo_surface(&img);
   check("rgba surface", s != NULL, 1);

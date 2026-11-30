@@ -5,9 +5,6 @@
 #include "pcb/scene.h"
 #include "pcb/view.h"
 
-/* Draws the scene into a png.
-   render_demo overview.png out.png [frame.png scale tx ty]
-   The frame is put over the overview and selected. */
 int main(int argc, char** argv) {
   if (argc < 3) {
     printf("usage: %s overview.png out.png [frame.png scale tx ty]\n", argv[0]);

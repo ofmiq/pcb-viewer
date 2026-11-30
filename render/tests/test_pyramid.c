@@ -11,7 +11,6 @@ static void check(const char* name, double got, double expected) {
   printf("%s %s: got %f, expected %f\n", ok ? "OK  " : "FAIL", name, got, expected);
 }
 
-// gray value of every pixel is (x % 2) * 100 + (y % 2) * 50
 static cairo_surface_t* make_surface(int w, int h) {
   cairo_surface_t* s = cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h);
   unsigned char* data = cairo_image_surface_get_data(s);
@@ -40,12 +39,11 @@ int main(void) {
   pyramid_free(small);
 
   PcbPyramid* p = pyramid_create(make_surface(2000, 1000));
-  check("levels", pyramid_level_count(p), 4);  // 2000, 1000, 500, 250
+  check("levels", pyramid_level_count(p), 4);
   cairo_surface_t* last = pyramid_get_level(p, 3);
   check("last width", cairo_image_surface_get_width(last), 250);
   check("last height", cairo_image_surface_get_height(last), 125);
 
-  // average of 0, 100, 50, 150 is 75 on every level
   check("level 1 pixel", pixel(pyramid_get_level(p, 1), 10, 7), 0x4b4b4b);
   check("level 3 pixel", pixel(last, 100, 100), 0x4b4b4b);
 
