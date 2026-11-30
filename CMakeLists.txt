@@ -11,4 +11,6 @@ endif()
 enable_testing()
 
 add_subdirectory(core)
+add_library(pcb_core_lib ALIAS pcbcore)
+add_subdirectory(render)
 add_subdirectory(gui)
