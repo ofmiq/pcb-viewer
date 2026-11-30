@@ -7,6 +7,7 @@
 #include "image.h"
 #include "pcb/image_surface.h"
 #include "pcb/pyramid.h"
+#include "pcb/tiles.h"
 
 typedef struct {
   int id;
@@ -171,18 +172,54 @@ void scene_get_world_size(const PcbScene* s, double* w, double* h) {
   *h = cairo_image_surface_get_height(base);
 }
 
+// paint one tile, with 1 pixel from the neighbours so there are no seams
+static void draw_tile(cairo_t* cr, cairo_surface_t* level, int tx, int ty, double scale) {
+  int level_w = cairo_image_surface_get_width(level);
+  int level_h = cairo_image_surface_get_height(level);
+  int x, y, w, h;
+  tile_rect(tx, ty, level_w, level_h, &x, &y, &w, &h);
+
+  int x0 = x > 0 ? x - 1 : 0;
+  int y0 = y > 0 ? y - 1 : 0;
+  int x1 = x + w < level_w ? x + w + 1 : level_w;
+  int y1 = y + h < level_h ? y + h + 1 : level_h;
+
+  // sub surface uses the memory of the level, nothing is copied
+  cairo_surface_t* tile = cairo_surface_create_for_rectangle(level, x0, y0, x1 - x0, y1 - y0);
+  cairo_set_source_surface(cr, tile, x0, y0);
+  if (scale >= 2) {
+    cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+  }
+  cairo_paint(cr);
+  cairo_surface_destroy(tile);
+}
+
 // scale = screen pixels per photo pixel, it decides which level is used
 static void draw_pyramid(cairo_t* cr, PcbPyramid* p, double scale, double alpha) {
   int level = pyramid_pick_level(p, scale);
   double zoom = 1 << level;  // one pixel of this level is zoom photo pixels
+  cairo_surface_t* surface = pyramid_get_level(p, level);
 
   cairo_save(cr);
   cairo_scale(cr, zoom, zoom);
-  cairo_set_source_surface(cr, pyramid_get_level(p, level), 0, 0);
-  if (scale >= 2) {
-    cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+
+  // the part of the level that is in the window
+  double x0, y0, x1, y1;
+  cairo_clip_extents(cr, &x0, &y0, &x1, &y1);
+  TileRange r = tiles_visible(x0, y0, x1, y1, cairo_image_surface_get_width(surface),
+                              cairo_image_surface_get_height(surface));
+
+  // tiles overlap, so with alpha they are painted into a group first
+  if (alpha < 1) cairo_push_group(cr);
+  for (int ty = r.ty0; ty <= r.ty1; ty++) {
+    for (int tx = r.tx0; tx <= r.tx1; tx++) {
+      draw_tile(cr, surface, tx, ty, scale);
+    }
   }
-  cairo_paint_with_alpha(cr, alpha);
+  if (alpha < 1) {
+    cairo_pop_group_to_source(cr);
+    cairo_paint_with_alpha(cr, alpha);
+  }
   cairo_restore(cr);
 }
 
