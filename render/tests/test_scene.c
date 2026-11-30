@@ -170,6 +170,48 @@ static void test_big_overview(void) {
   remove(TMP_OVER);
 }
 
+#include <string.h>
+
+static unsigned char white[1024 * 600 * 3];
+
+// tile border is at world x 512 and y 512, there must be no line on it
+static void test_tile_seams(void) {
+  memset(white, 255, sizeof(white));
+  PcbImage big = {1024, 600, 3, 1024 * 3, white};
+  unsigned char black[4 * 4 * 3] = {0};
+  PcbImage small = {4, 4, 3, 12, black};
+  image_save_png(&big, TMP_FILE);
+  image_save_png(&small, TMP_OVER);
+
+  PcbScene* scene = scene_create();
+  scene_set_overview(scene, TMP_OVER);
+  double identity[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+  int id = scene_add_layer(scene, TMP_FILE, identity);
+
+  // border is at screen 358.4
+  PcbView v = {0.7, 0, 0};
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 800, 500);
+  cairo_t* cr = cairo_create(out);
+  scene_draw(scene, &v, cr, 800, 500);
+  check("seam left", pixel(out, 357, 100), 0xffffff);
+  check("seam on x", pixel(out, 358, 100), 0xffffff);
+  check("seam right", pixel(out, 359, 100), 0xffffff);
+  check("seam on y", pixel(out, 100, 358), 0xffffff);
+  check("seam cross", pixel(out, 358, 358), 0xffffff);
+
+  // with alpha the overlap must not make a darker line
+  scene_set_layer_opacity(scene, id, 0.5);
+  scene_draw(scene, &v, cr, 800, 500);
+  check("alpha seam x", pixel(out, 358, 100), pixel(out, 300, 100));
+  check("alpha seam y", pixel(out, 100, 358), pixel(out, 100, 300));
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  scene_free(scene);
+  remove(TMP_FILE);
+  remove(TMP_OVER);
+}
+
 int main(void) {
   // 2x2 overview: red, green / blue, white
   unsigned char data[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
@@ -207,6 +249,7 @@ int main(void) {
   test_layers();
   test_controls();
   test_big_overview();
+  test_tile_seams();
 
   if (failures) printf("%d FAILED\n", failures);
   else printf("all tests passed\n");
