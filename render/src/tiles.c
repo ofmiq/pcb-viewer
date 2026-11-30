@@ -3,7 +3,7 @@
 #include <math.h>
 
 TileRange tiles_visible(double x0, double y0, double x1, double y1, int level_w, int level_h) {
-  TileRange r = {0, 0, -1, -1};  // empty
+  TileRange r = {0, 0, -1, -1};
   if (x1 <= 0 || y1 <= 0 || x0 >= level_w || y0 >= level_h) return r;
 
   if (x0 < 0) x0 = 0;

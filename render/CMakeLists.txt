@@ -44,6 +44,10 @@ add_executable(test_tiles
     tests/test_tiles.c
 )
 
+add_executable(test_cache
+    tests/test_cache.c
+)
+
 add_executable(test_scene
     tests/test_scene.c
 )
@@ -52,7 +56,7 @@ add_executable(render_demo
     demo/render_demo.c
 )
 
-foreach(target test_camera test_view test_image_surface test_pyramid test_tiles test_scene render_demo)
+foreach(target test_camera test_view test_image_surface test_pyramid test_tiles test_cache test_scene render_demo)
     target_link_libraries(${target} PRIVATE
         pcb_render_lib
     )
@@ -73,6 +77,7 @@ add_custom_target(render_build DEPENDS
     test_image_surface
     test_pyramid
     test_tiles
+    test_cache
     test_scene
     render_demo
 )

@@ -15,7 +15,6 @@ static void check_range(const char* name, TileRange r, int tx0, int ty0, int tx1
 }
 
 int main(void) {
-  // level 1200x700 has 3x2 tiles
   check_range("one tile", tiles_visible(0, 0, 100, 100, 1200, 700), 0, 0, 0, 0);
   check_range("two tiles", tiles_visible(500, 0, 520, 10, 1200, 700), 0, 0, 1, 0);
   check_range("exact border", tiles_visible(512, 0, 1024, 10, 1200, 700), 1, 0, 1, 0);

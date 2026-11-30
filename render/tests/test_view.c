@@ -77,7 +77,6 @@ static void test_fit(void) {
 }
 
 static void test_clamp(void) {
-  // world 1000x500 at scale 2 is 2000x1000, window 800x600
   PcbView v = {2, 50, -900};
   view_clamp(&v, 1000, 500, 800, 600);
   check("clamp tx too right", v.tx, 0);
@@ -88,7 +87,6 @@ static void test_clamp(void) {
   check("clamp tx too left", v.tx, -1200);
   check("clamp ty top", v.ty, 0);
 
-  // world smaller than window: centered
   v = (PcbView){1, 7, 9};
   view_clamp(&v, 200, 100, 800, 600);
   check("center tx", v.tx, 300);
@@ -96,7 +94,6 @@ static void test_clamp(void) {
 }
 
 static void test_sees_rect(void) {
-  // world (0,0)-(10,10) is screen (10,20)-(30,40)
   PcbView v = {2, 10, 20};
   check("sees inside", view_sees_rect(&v, 100, 100, 0, 0, 10, 10), 1);
   check("sees partly", view_sees_rect(&v, 100, 100, -3, -3, 1, 1), 1);

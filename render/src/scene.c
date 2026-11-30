@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "image.h"
+#include "pcb/cache.h"
 #include "pcb/image_surface.h"
 #include "pcb/pyramid.h"
 #include "pcb/tiles.h"
@@ -12,21 +13,33 @@
 typedef struct {
   int id;
   PcbPyramid* pyramid;
-  cairo_matrix_t matrix;  // photo pixels -> world pixels
+  cairo_matrix_t matrix;
   int visible;
   double opacity;
   int selected;
 } Layer;
 
+#define OVERVIEW_OWNER -1
+#define CACHE_BYTES (256L * 1024 * 1024)
+
 struct PcbScene {
+  TileCache* cache;
   PcbPyramid* overview;
-  Layer* layers;  // bottom layer first
+  Layer* layers;
   int layer_count;
   int next_id;
 };
 
 PcbScene* scene_create(void) {
-  return calloc(1, sizeof(PcbScene));
+  PcbScene* s = calloc(1, sizeof(PcbScene));
+  if (s == NULL) return NULL;
+
+  s->cache = cache_create(CACHE_BYTES);
+  if (s->cache == NULL) {
+    free(s);
+    return NULL;
+  }
+  return s;
 }
 
 void scene_free(PcbScene* s) {
@@ -36,6 +49,7 @@ void scene_free(PcbScene* s) {
     pyramid_free(s->layers[i].pyramid);
   }
   free(s->layers);
+  cache_free(s->cache);
   free(s);
 }
 
@@ -49,13 +63,12 @@ int scene_set_overview(PcbScene* s, const char* path) {
   image_free(img);
   if (pyramid == NULL) return -1;
 
-  // old overview stays if loading failed
   pyramid_free(s->overview);
   s->overview = pyramid;
+  cache_remove_owner(s->cache, OVERVIEW_OWNER);
   return 0;
 }
 
-// original size of the photo
 static int photo_width(const Layer* layer) {
   return cairo_image_surface_get_width(pyramid_get_level(layer->pyramid, 0));
 }
@@ -64,7 +77,6 @@ static int photo_height(const Layer* layer) {
   return cairo_image_surface_get_height(pyramid_get_level(layer->pyramid, 0));
 }
 
-// index of the layer with this id, -1 if there is none
 static int find_layer(const PcbScene* s, int id) {
   for (int i = 0; i < s->layer_count; i++) {
     if (s->layers[i].id == id) return i;
@@ -74,7 +86,7 @@ static int find_layer(const PcbScene* s, int id) {
 
 int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
   if (s == NULL || path == NULL || H == NULL) return -1;
-  if (H[0] * H[4] - H[1] * H[3] == 0) return -1;  // can't be inverted
+  if (H[0] * H[4] - H[1] * H[3] == 0) return -1;
 
   PcbImage* img = image_load(path);
   if (img == NULL) return -1;
@@ -93,7 +105,6 @@ int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
   Layer* layer = &s->layers[s->layer_count];
   layer->id = s->next_id;
   layer->pyramid = pyramid;
-  // cairo wants (xx, yx, xy, yy, x0, y0)
   cairo_matrix_init(&layer->matrix, H[0], H[3], H[1], H[4], H[2], H[5]);
   layer->visible = 1;
   layer->opacity = 1;
@@ -106,6 +117,7 @@ void scene_remove_layer(PcbScene* s, int id) {
   int i = find_layer(s, id);
   if (i < 0) return;
 
+  cache_remove_owner(s->cache, id);
   pyramid_free(s->layers[i].pyramid);
   memmove(&s->layers[i], &s->layers[i + 1], (s->layer_count - i - 1) * sizeof(Layer));
   s->layer_count--;
@@ -149,7 +161,6 @@ int scene_layer_at(const PcbScene* s, double wx, double wy) {
     Layer* layer = &s->layers[i];
     if (!layer->visible) continue;
 
-    // world point -> photo pixel
     cairo_matrix_t inverse = layer->matrix;
     if (cairo_matrix_invert(&inverse) != CAIRO_STATUS_SUCCESS) continue;
     double x = wx;
@@ -163,6 +174,10 @@ int scene_layer_at(const PcbScene* s, double wx, double wy) {
   return -1;
 }
 
+long scene_cache_bytes(const PcbScene* s) {
+  return cache_bytes(s->cache);
+}
+
 void scene_get_world_size(const PcbScene* s, double* w, double* h) {
   *w = 0;
   *h = 0;
@@ -172,48 +187,66 @@ void scene_get_world_size(const PcbScene* s, double* w, double* h) {
   *h = cairo_image_surface_get_height(base);
 }
 
-// paint one tile, with 1 pixel from the neighbours so there are no seams
-static void draw_tile(cairo_t* cr, cairo_surface_t* level, int tx, int ty, double scale) {
+static cairo_surface_t* make_tile(cairo_surface_t* level, int x, int y, int w, int h) {
+  cairo_surface_t* tile = cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h);
+  if (cairo_surface_status(tile) != CAIRO_STATUS_SUCCESS) {
+    cairo_surface_destroy(tile);
+    return NULL;
+  }
+
+  cairo_t* cr = cairo_create(tile);
+  cairo_set_source_surface(cr, level, -x, -y);
+  cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+  cairo_paint(cr);
+  cairo_destroy(cr);
+  return tile;
+}
+
+static void draw_tile(cairo_t* cr, TileCache* cache, TileKey key, cairo_surface_t* level,
+                      double scale) {
   int level_w = cairo_image_surface_get_width(level);
   int level_h = cairo_image_surface_get_height(level);
   int x, y, w, h;
-  tile_rect(tx, ty, level_w, level_h, &x, &y, &w, &h);
+  tile_rect(key.tx, key.ty, level_w, level_h, &x, &y, &w, &h);
 
   int x0 = x > 0 ? x - 1 : 0;
   int y0 = y > 0 ? y - 1 : 0;
   int x1 = x + w < level_w ? x + w + 1 : level_w;
   int y1 = y + h < level_h ? y + h + 1 : level_h;
 
-  // sub surface uses the memory of the level, nothing is copied
-  cairo_surface_t* tile = cairo_surface_create_for_rectangle(level, x0, y0, x1 - x0, y1 - y0);
+  cairo_surface_t* tile = cache_get(cache, key);
+  if (tile == NULL) {
+    tile = make_tile(level, x0, y0, x1 - x0, y1 - y0);
+    if (tile == NULL) return;
+    cache_put(cache, key, tile);
+  }
+
   cairo_set_source_surface(cr, tile, x0, y0);
   if (scale >= 2) {
     cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
   }
   cairo_paint(cr);
-  cairo_surface_destroy(tile);
 }
 
-// scale = screen pixels per photo pixel, it decides which level is used
-static void draw_pyramid(cairo_t* cr, PcbPyramid* p, double scale, double alpha) {
+static void draw_pyramid(cairo_t* cr, TileCache* cache, int owner, PcbPyramid* p, double scale,
+                         double alpha) {
   int level = pyramid_pick_level(p, scale);
-  double zoom = 1 << level;  // one pixel of this level is zoom photo pixels
+  double zoom = 1 << level;
   cairo_surface_t* surface = pyramid_get_level(p, level);
 
   cairo_save(cr);
   cairo_scale(cr, zoom, zoom);
 
-  // the part of the level that is in the window
   double x0, y0, x1, y1;
   cairo_clip_extents(cr, &x0, &y0, &x1, &y1);
   TileRange r = tiles_visible(x0, y0, x1, y1, cairo_image_surface_get_width(surface),
                               cairo_image_surface_get_height(surface));
 
-  // tiles overlap, so with alpha they are painted into a group first
   if (alpha < 1) cairo_push_group(cr);
   for (int ty = r.ty0; ty <= r.ty1; ty++) {
     for (int tx = r.tx0; tx <= r.tx1; tx++) {
-      draw_tile(cr, surface, tx, ty, scale);
+      TileKey key = {owner, level, tx, ty};
+      draw_tile(cr, cache, key, surface, scale);
     }
   }
   if (alpha < 1) {
@@ -223,13 +256,11 @@ static void draw_pyramid(cairo_t* cr, PcbPyramid* p, double scale, double alpha)
   cairo_restore(cr);
 }
 
-// screen pixels per photo pixel
 static double layer_scale(const Layer* layer, const PcbView* v) {
   const cairo_matrix_t* m = &layer->matrix;
   return v->scale * sqrt(fabs(m->xx * m->yy - m->xy * m->yx));
 }
 
-// yellow frame around the photo, always 3 screen pixels wide
 static void draw_frame(cairo_t* cr, const Layer* layer) {
   double width = 3;
   double dy = 0;
@@ -241,14 +272,12 @@ static void draw_frame(cairo_t* cr, const Layer* layer) {
   cairo_stroke(cr);
 }
 
-// is the photo of this layer at least partly in the window
 static int layer_on_screen(const Layer* layer, const PcbView* v, int width, int height) {
   double w = photo_width(layer);
   double h = photo_height(layer);
   double xs[4] = {0, w, 0, w};
   double ys[4] = {0, 0, h, h};
 
-  // bounding box of the photo corners in world coordinates
   double min_x = 0, min_y = 0, max_x = 0, max_y = 0;
   for (int i = 0; i < 4; i++) {
     cairo_matrix_transform_point(&layer->matrix, &xs[i], &ys[i]);
@@ -268,12 +297,11 @@ void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int heigh
   cairo_set_source_rgb(cr, 0.15, 0.15, 0.15);
   cairo_paint(cr);
 
-  // screen = world * scale + t
   cairo_translate(cr, v->tx, v->ty);
   cairo_scale(cr, v->scale, v->scale);
 
   if (s->overview != NULL) {
-    draw_pyramid(cr, s->overview, v->scale, 1);
+    draw_pyramid(cr, s->cache, OVERVIEW_OWNER, s->overview, v->scale, 1);
   }
 
   for (int i = 0; i < s->layer_count; i++) {
@@ -281,11 +309,11 @@ void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int heigh
     if (!layer_on_screen(&s->layers[i], v, width, height)) continue;
     cairo_save(cr);
     cairo_transform(cr, &s->layers[i].matrix);
-    draw_pyramid(cr, s->layers[i].pyramid, layer_scale(&s->layers[i], v), s->layers[i].opacity);
+    draw_pyramid(cr, s->cache, s->layers[i].id, s->layers[i].pyramid,
+                 layer_scale(&s->layers[i], v), s->layers[i].opacity);
     cairo_restore(cr);
   }
 
-  // frames last, so they are on top of all photos
   for (int i = 0; i < s->layer_count; i++) {
     if (!s->layers[i].visible || !s->layers[i].selected) continue;
     if (!layer_on_screen(&s->layers[i], v, width, height)) continue;

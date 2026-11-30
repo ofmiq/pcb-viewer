@@ -23,7 +23,6 @@ static unsigned pixel(cairo_surface_t* s, int x, int y) {
 }
 
 static void test_layers(void) {
-  // black 4x4 overview, layer 2x2: red, green / blue, white
   unsigned char black[4 * 4 * 3] = {0};
   PcbImage over = {4, 4, 3, 12, black};
   unsigned char colors[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
@@ -35,8 +34,8 @@ static void test_layers(void) {
   scene_set_overview(scene, TMP_OVER);
 
   double bad[9] = {0, 0, 0, 0, 0, 0, 0, 0, 1};
-  double shift[9] = {1, 0, 1, 0, 1, 1, 0, 0, 1};  // move by (1, 1)
-  double big[9] = {2, 0, 0, 0, 2, 0, 0, 0, 1};    // scale 2
+  double shift[9] = {1, 0, 1, 0, 1, 1, 0, 0, 1};
+  double big[9] = {2, 0, 0, 0, 2, 0, 0, 0, 1};
   check("bad matrix", scene_add_layer(scene, TMP_FILE, bad) == -1, 1);
   check("bad path", scene_add_layer(scene, "no_such_file.png", shift) == -1, 1);
   check("first id", scene_add_layer(scene, TMP_FILE, shift), 0);
@@ -51,12 +50,10 @@ static void test_layers(void) {
   check("shifted white", pixel(out, 25, 25), 0xffffff);
   check("overview next to layer", pixel(out, 35, 15), 0x000000);
 
-  // photo is cut by the window edge but still drawn
   PcbView cut = {10, -15, 0};
   scene_draw(scene, &cut, cr, 100, 100);
   check("partly visible layer", pixel(out, 10, 15), 0x00ff00);
 
-  // second layer on top, each photo pixel covers 2x2 world pixels
   check("second id", scene_add_layer(scene, TMP_FILE, big), 1);
   scene_draw(scene, &v, cr, 100, 100);
   check("scaled red", pixel(out, 15, 15), 0xff0000);
@@ -64,7 +61,6 @@ static void test_layers(void) {
   check("scaled blue", pixel(out, 5, 25), 0x0000ff);
   check("scaled white", pixel(out, 35, 35), 0xffffff);
 
-  // frame is drawn on the left edge of the first layer
   scene_set_layer_selected(scene, 0, 1);
   scene_draw(scene, &v, cr, 100, 100);
   check("selected frame", pixel(out, 10, 15), 0xffcc00);
@@ -80,7 +76,6 @@ static void test_layers(void) {
 }
 
 static void test_controls(void) {
-  // black overview, A = colors at (1,1), B = solid blue at (2,2), B is on top
   unsigned char black[4 * 4 * 3] = {0};
   PcbImage over = {4, 4, 3, 12, black};
   unsigned char colors[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
@@ -102,7 +97,6 @@ static void test_controls(void) {
   cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 100, 100);
   cairo_t* cr = cairo_create(out);
 
-  // world (2.5, 2.5) is covered by both, B is on top
   check("at both", scene_layer_at(scene, 2.5, 2.5), b);
   check("at only A", scene_layer_at(scene, 1.5, 1.5), a);
   check("at nothing", scene_layer_at(scene, 0.5, 0.5) == -1, 1);
@@ -115,11 +109,11 @@ static void test_controls(void) {
   check("B hidden", pixel(out, 25, 25), 0xffffff);
   scene_set_layer_visible(scene, b, 1);
 
-  scene_set_layer_order(scene, b, 0);  // B to the bottom
+  scene_set_layer_order(scene, b, 0);
   check("at after order", scene_layer_at(scene, 2.5, 2.5), a);
   scene_draw(scene, &v, cr, 100, 100);
   check("A on top", pixel(out, 25, 25), 0xffffff);
-  scene_set_layer_order(scene, b, 5);  // too big, goes to the top
+  scene_set_layer_order(scene, b, 5);
   check("order clamped", scene_layer_at(scene, 2.5, 2.5), b);
 
   scene_set_layer_opacity(scene, b, 0);
@@ -141,12 +135,11 @@ static void test_controls(void) {
 
 static unsigned char checker[512 * 512 * 3];
 
-// a big picture gets smaller levels, the result has to stay correct
 static void test_big_overview(void) {
   for (int i = 0; i < 512 * 512; i++) {
     int x = i % 512;
     int y = i / 512;
-    unsigned char color = ((x + y) % 2) * 255;  // black and white pixels
+    unsigned char color = ((x + y) % 2) * 255;
     checker[i * 3] = checker[i * 3 + 1] = checker[i * 3 + 2] = color;
   }
   PcbImage img = {512, 512, 3, 512 * 3, checker};
@@ -174,7 +167,6 @@ static void test_big_overview(void) {
 
 static unsigned char white[1024 * 600 * 3];
 
-// tile border is at world x 512 and y 512, there must be no line on it
 static void test_tile_seams(void) {
   memset(white, 255, sizeof(white));
   PcbImage big = {1024, 600, 3, 1024 * 3, white};
@@ -188,7 +180,6 @@ static void test_tile_seams(void) {
   double identity[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
   int id = scene_add_layer(scene, TMP_FILE, identity);
 
-  // border is at screen 358.4
   PcbView v = {0.7, 0, 0};
   cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 800, 500);
   cairo_t* cr = cairo_create(out);
@@ -199,11 +190,18 @@ static void test_tile_seams(void) {
   check("seam on y", pixel(out, 100, 358), 0xffffff);
   check("seam cross", pixel(out, 358, 358), 0xffffff);
 
-  // with alpha the overlap must not make a darker line
+  long with_layer = scene_cache_bytes(scene);
+  check("tiles cached", with_layer > 0, 1);
+  scene_draw(scene, &v, cr, 800, 500);
+  check("same tiles again", scene_cache_bytes(scene), with_layer);
+
   scene_set_layer_opacity(scene, id, 0.5);
   scene_draw(scene, &v, cr, 800, 500);
   check("alpha seam x", pixel(out, 358, 100), pixel(out, 300, 100));
   check("alpha seam y", pixel(out, 100, 358), pixel(out, 100, 300));
+
+  scene_remove_layer(scene, id);
+  check("layer tiles removed", scene_cache_bytes(scene) < with_layer, 1);
 
   cairo_destroy(cr);
   cairo_surface_destroy(out);
@@ -213,7 +211,6 @@ static void test_tile_seams(void) {
 }
 
 int main(void) {
-  // 2x2 overview: red, green / blue, white
   unsigned char data[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
   PcbImage img = {2, 2, 3, 6, data};
   image_save_png(&img, TMP_FILE);
@@ -228,7 +225,6 @@ int main(void) {
   scene_get_world_size(scene, &w, &h);
   check("world size", (int)(w * 10 + h), 22);
 
-  // world pixel (0,0) lands on screen x 10..20, y 20..30
   PcbView v = {10, 10, 20};
   cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 100, 100);
   cairo_t* cr = cairo_create(out);

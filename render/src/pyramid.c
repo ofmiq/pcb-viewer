@@ -3,14 +3,13 @@
 #include <stdlib.h>
 
 #define MAX_LEVELS 16
-#define MIN_SIZE 256  // no smaller levels once the picture fits in this
+#define MIN_SIZE 256
 
 struct PcbPyramid {
   cairo_surface_t* levels[MAX_LEVELS];
   int count;
 };
 
-// every new pixel is the average of 2x2 old pixels
 static cairo_surface_t* half_size(cairo_surface_t* src) {
   int w = cairo_image_surface_get_width(src) / 2;
   int h = cairo_image_surface_get_height(src) / 2;
@@ -92,7 +91,6 @@ cairo_surface_t* pyramid_get_level(const PcbPyramid* p, int level) {
 
 int pyramid_pick_level(const PcbPyramid* p, double scale) {
   int level = 0;
-  // level + 1 pixel is (2 << level) original pixels, use it while it is not bigger than 1 screen pixel
   while (level + 1 < p->count && scale * (2 << level) <= 1) {
     level++;
   }

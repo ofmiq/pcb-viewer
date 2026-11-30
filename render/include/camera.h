@@ -12,4 +12,4 @@ void camera_screen_to_coordinates(const Camera* c, double sx, double sy, double*
 void camera_pan(Camera* c, double dx, double dy);
 void camera_zoom_at(Camera* c, double sx, double sy, double factor);
 
-#endif  
+#endif
