@@ -11,6 +11,6 @@ void pyramid_free(PcbPyramid* p);
 int pyramid_level_count(const PcbPyramid* p);
 cairo_surface_t* pyramid_get_level(const PcbPyramid* p, int level);
 
-int pyramid_pick_level(const PcbPyramid* p, double scale);
+int pyramid_pick_level(int level_count, double scale);
 
 #endif  
