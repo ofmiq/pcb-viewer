@@ -89,9 +89,9 @@ cairo_surface_t* pyramid_get_level(const PcbPyramid* p, int level) {
   return p->levels[level];
 }
 
-int pyramid_pick_level(const PcbPyramid* p, double scale) {
+int pyramid_pick_level(int level_count, double scale) {
   int level = 0;
-  while (level + 1 < p->count && scale * (2 << level) <= 1) {
+  while (level + 1 < level_count && scale * (2 << level) <= 1) {
     level++;
   }
   return level;

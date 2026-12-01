@@ -1,8 +1,11 @@
 #include <stdio.h>
+#include <unistd.h>
 
 #include "image.h"
 #include "pcb/scene.h"
+#include "pcb/store.h"
 
+#define DISK_DIR "test_scene_cache"
 #define TMP_FILE "test_scene_tmp.png"
 #define TMP_OVER "test_scene_over.png"
 #define TMP_BLUE "test_scene_blue.png"
@@ -30,7 +33,7 @@ static void test_layers(void) {
   image_save_png(&over, TMP_OVER);
   image_save_png(&photo, TMP_FILE);
 
-  PcbScene* scene = scene_create();
+  PcbScene* scene = scene_create(NULL);
   scene_set_overview(scene, TMP_OVER);
 
   double bad[9] = {0, 0, 0, 0, 0, 0, 0, 0, 1};
@@ -86,7 +89,7 @@ static void test_controls(void) {
   image_save_png(&photo_a, TMP_FILE);
   image_save_png(&photo_b, TMP_BLUE);
 
-  PcbScene* scene = scene_create();
+  PcbScene* scene = scene_create(NULL);
   scene_set_overview(scene, TMP_OVER);
   double move1[9] = {1, 0, 1, 0, 1, 1, 0, 0, 1};
   double move2[9] = {1, 0, 2, 0, 1, 2, 0, 0, 1};
@@ -145,7 +148,7 @@ static void test_big_overview(void) {
   PcbImage img = {512, 512, 3, 512 * 3, checker};
   image_save_png(&img, TMP_OVER);
 
-  PcbScene* scene = scene_create();
+  PcbScene* scene = scene_create(NULL);
   check("big load", scene_set_overview(scene, TMP_OVER), 0);
 
   PcbView v = {0.25, 0, 0};
@@ -167,7 +170,7 @@ static void test_big_overview(void) {
 
 static unsigned char white[1024 * 600 * 3];
 
-static void test_tile_seams(void) {
+static void test_tile_seams(const char* dir) {
   memset(white, 255, sizeof(white));
   PcbImage big = {1024, 600, 3, 1024 * 3, white};
   unsigned char black[4 * 4 * 3] = {0};
@@ -175,10 +178,20 @@ static void test_tile_seams(void) {
   image_save_png(&big, TMP_FILE);
   image_save_png(&small, TMP_OVER);
 
-  PcbScene* scene = scene_create();
+  PcbScene* scene = scene_create(dir);
   scene_set_overview(scene, TMP_OVER);
   double identity[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
   int id = scene_add_layer(scene, TMP_FILE, identity);
+
+  if (dir != NULL) {
+    char path[600];
+    TileKey last_tile = {id, 0, 1, 1};
+    store_tile_path(path, sizeof(path), dir, last_tile);
+    check("disk tile of level 0", access(path, F_OK), 0);
+    TileKey small_level = {id, 1, 0, 0};
+    store_tile_path(path, sizeof(path), dir, small_level);
+    check("disk tile of level 1", access(path, F_OK), 0);
+  }
 
   PcbView v = {0.7, 0, 0};
   cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 800, 500);
@@ -208,6 +221,52 @@ static void test_tile_seams(void) {
   scene_free(scene);
   remove(TMP_FILE);
   remove(TMP_OVER);
+  if (dir != NULL) rmdir(dir);
+}
+
+static void test_disk(void) {
+  unsigned char black[4 * 4 * 3] = {0};
+  PcbImage over = {4, 4, 3, 12, black};
+  unsigned char colors[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
+  PcbImage photo = {2, 2, 3, 6, colors};
+  image_save_png(&over, TMP_OVER);
+  image_save_png(&photo, TMP_FILE);
+
+  PcbScene* scene = scene_create(DISK_DIR);
+  scene_set_overview(scene, TMP_OVER);
+  double shift[9] = {1, 0, 1, 0, 1, 1, 0, 0, 1};
+  int id = scene_add_layer(scene, TMP_FILE, shift);
+
+  PcbView v = {10, 0, 0};
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 100, 100);
+  cairo_t* cr = cairo_create(out);
+  scene_draw(scene, &v, cr, 100, 100);
+  check("disk overview", pixel(out, 5, 5), 0x000000);
+  check("disk red", pixel(out, 15, 15), 0xff0000);
+  check("disk green", pixel(out, 25, 15), 0x00ff00);
+  check("disk white", pixel(out, 25, 25), 0xffffff);
+
+  char layer_file[600];
+  char overview_file[600];
+  TileKey layer_tile = {id, 0, 0, 0};
+  TileKey overview_tile = {-1, 0, 0, 0};
+  store_tile_path(layer_file, sizeof(layer_file), DISK_DIR, layer_tile);
+  store_tile_path(overview_file, sizeof(overview_file), DISK_DIR, overview_tile);
+  check("layer file", access(layer_file, F_OK), 0);
+  check("overview file", access(overview_file, F_OK), 0);
+
+  scene_remove_layer(scene, id);
+  check("layer file removed", access(layer_file, F_OK), -1);
+  check("overview file stays", access(overview_file, F_OK), 0);
+
+  scene_free(scene);
+  check("overview file removed", access(overview_file, F_OK), -1);
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  remove(TMP_OVER);
+  remove(TMP_FILE);
+  rmdir(DISK_DIR);
 }
 
 int main(void) {
@@ -215,7 +274,7 @@ int main(void) {
   PcbImage img = {2, 2, 3, 6, data};
   image_save_png(&img, TMP_FILE);
 
-  PcbScene* scene = scene_create();
+  PcbScene* scene = scene_create(NULL);
   double w, h;
   scene_get_world_size(scene, &w, &h);
   check("empty world", (int)(w + h), 0);
@@ -245,7 +304,9 @@ int main(void) {
   test_layers();
   test_controls();
   test_big_overview();
-  test_tile_seams();
+  test_tile_seams(NULL);
+  test_tile_seams(DISK_DIR);
+  test_disk();
 
   if (failures) printf("%d FAILED\n", failures);
   else printf("all tests passed\n");

@@ -13,7 +13,7 @@ int main(int argc, char** argv) {
   int width = 1000;
   int height = 700;
 
-  PcbScene* scene = scene_create();
+  PcbScene* scene = scene_create(getenv("PCB_CACHE_DIR"));
   if (scene_set_overview(scene, argv[1]) != 0) {
     printf("can't load %s\n", argv[1]);
     return 1;

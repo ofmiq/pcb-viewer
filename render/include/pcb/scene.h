@@ -7,7 +7,7 @@
 
 typedef struct PcbScene PcbScene;
 
-PcbScene* scene_create(void);
+PcbScene* scene_create(const char* cache_dir);
 void scene_free(PcbScene* s);
 
 int scene_set_overview(PcbScene* s, const char* path);

@@ -47,13 +47,13 @@ int main(void) {
   check("level 1 pixel", pixel(pyramid_get_level(p, 1), 10, 7), 0x4b4b4b);
   check("level 3 pixel", pixel(last, 100, 100), 0x4b4b4b);
 
-  check("pick scale 5", pyramid_pick_level(p, 5), 0);
-  check("pick scale 1", pyramid_pick_level(p, 1), 0);
-  check("pick scale 0.6", pyramid_pick_level(p, 0.6), 0);
-  check("pick scale 0.5", pyramid_pick_level(p, 0.5), 1);
-  check("pick scale 0.3", pyramid_pick_level(p, 0.3), 1);
-  check("pick scale 0.25", pyramid_pick_level(p, 0.25), 2);
-  check("pick scale 0.001", pyramid_pick_level(p, 0.001), 3);
+  check("pick scale 5", pyramid_pick_level(pyramid_level_count(p), 5), 0);
+  check("pick scale 1", pyramid_pick_level(pyramid_level_count(p), 1), 0);
+  check("pick scale 0.6", pyramid_pick_level(pyramid_level_count(p), 0.6), 0);
+  check("pick scale 0.5", pyramid_pick_level(pyramid_level_count(p), 0.5), 1);
+  check("pick scale 0.3", pyramid_pick_level(pyramid_level_count(p), 0.3), 1);
+  check("pick scale 0.25", pyramid_pick_level(pyramid_level_count(p), 0.25), 2);
+  check("pick scale 0.001", pyramid_pick_level(pyramid_level_count(p), 0.001), 3);
   pyramid_free(p);
 
   check("null base", pyramid_create(NULL) == NULL, 1);
