@@ -28,6 +28,10 @@ void scene_get_world_size(const PcbScene* s, double* w, double* h);
 
 long scene_cache_bytes(const PcbScene* s);
 
+void scene_set_fast(PcbScene* s, int fast);
+
+void scene_set_redraw_callback(PcbScene* s, void (*cb)(void* user), void* user);
+
 void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int height);
 
 #endif

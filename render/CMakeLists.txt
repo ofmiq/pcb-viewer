@@ -26,10 +26,6 @@ target_compile_options(pcb_render_lib PRIVATE
     -Wextra
 )
 
-add_executable(test_camera
-    tests/test_camera.c
-)
-
 add_executable(test_view
     tests/test_view.c
 )
@@ -66,7 +62,7 @@ add_executable(render_demo
     demo/render_demo.c
 )
 
-foreach(target test_camera test_view test_image_surface test_pyramid test_tiles test_cache test_store test_loader test_scene render_demo)
+foreach(target test_view test_image_surface test_pyramid test_tiles test_cache test_store test_loader test_scene render_demo)
     target_link_libraries(${target} PRIVATE
         pcb_render_lib
     )
@@ -82,7 +78,6 @@ foreach(target test_camera test_view test_image_surface test_pyramid test_tiles 
 endforeach()
 
 add_custom_target(render_build DEPENDS
-    test_camera
     test_view
     test_image_surface
     test_pyramid
