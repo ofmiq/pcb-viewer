@@ -1,5 +1,6 @@
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo)
+find_package(Threads REQUIRED)
 
 file(GLOB RENDER_SOURCES CONFIGURE_DEPENDS
     src/*.c
@@ -16,6 +17,7 @@ target_include_directories(pcb_render_lib PUBLIC
 target_link_libraries(pcb_render_lib PUBLIC
     pcb_core_lib
     PkgConfig::CAIRO
+    Threads::Threads
     m
 )
 
@@ -52,6 +54,10 @@ add_executable(test_store
     tests/test_store.c
 )
 
+add_executable(test_loader
+    tests/test_loader.c
+)
+
 add_executable(test_scene
     tests/test_scene.c
 )
@@ -60,7 +66,7 @@ add_executable(render_demo
     demo/render_demo.c
 )
 
-foreach(target test_camera test_view test_image_surface test_pyramid test_tiles test_cache test_store test_scene render_demo)
+foreach(target test_camera test_view test_image_surface test_pyramid test_tiles test_cache test_store test_loader test_scene render_demo)
     target_link_libraries(${target} PRIVATE
         pcb_render_lib
     )
@@ -83,6 +89,7 @@ add_custom_target(render_build DEPENDS
     test_tiles
     test_cache
     test_store
+    test_loader
     test_scene
     render_demo
 )
