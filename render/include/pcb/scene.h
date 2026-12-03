@@ -12,6 +12,9 @@ void scene_free(PcbScene* s);
 
 int scene_set_overview(PcbScene* s, const char* path);
 
+/* H maps photo pixels to world pixels (row-major 3x3, divided by H[8]). The perspective part is
+ * supported: the photo is redrawn once into a flat picture and clipped by its quad. Returns -1
+ * when H is degenerate or the photo does not stay a convex quad. */
 int scene_add_layer(PcbScene* s, const char* path, const double H[9]);
 
 void scene_remove_layer(PcbScene* s, int id);
