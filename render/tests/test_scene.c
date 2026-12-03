@@ -1,4 +1,8 @@
+#define _POSIX_C_SOURCE 200809L
+
+#include <pthread.h>
 #include <stdio.h>
+#include <time.h>
 #include <unistd.h>
 
 #include "image.h"
@@ -269,6 +273,186 @@ static void test_disk(void) {
   rmdir(DISK_DIR);
 }
 
+static int notified = 0;
+static pthread_mutex_t notified_lock = PTHREAD_MUTEX_INITIALIZER;
+
+static void notify(void* user) {
+  (void)user;
+  pthread_mutex_lock(&notified_lock);
+  notified++;
+  pthread_mutex_unlock(&notified_lock);
+}
+
+static int notified_count(void) {
+  pthread_mutex_lock(&notified_lock);
+  int n = notified;
+  pthread_mutex_unlock(&notified_lock);
+  return n;
+}
+
+static int wait_for_notifications(int count) {
+  struct timespec t = {0, 1000000L};
+  for (int i = 0; i < 5000; i++) {
+    if (notified_count() >= count) return 1;
+    nanosleep(&t, NULL);
+  }
+  return 0;
+}
+
+static void test_async(const char* dir) {
+  unsigned char black[4 * 4 * 3] = {0};
+  PcbImage over = {4, 4, 3, 12, black};
+  unsigned char colors[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
+  PcbImage photo = {2, 2, 3, 6, colors};
+  image_save_png(&over, TMP_OVER);
+  image_save_png(&photo, TMP_FILE);
+
+  PcbScene* scene = scene_create(dir);
+  scene_set_redraw_callback(scene, notify, NULL);
+  int base = notified_count();
+  scene_set_overview(scene, TMP_OVER);
+  double shift[9] = {1, 0, 1, 0, 1, 1, 0, 0, 1};
+  scene_add_layer(scene, TMP_FILE, shift);
+
+  PcbView v = {10, 0, 0};
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 100, 100);
+  cairo_t* cr = cairo_create(out);
+
+  scene_draw(scene, &v, cr, 100, 100);
+  check("async first draw is empty", pixel(out, 15, 15), 0x262626);
+  check("async tiles arrive", wait_for_notifications(base + 2), 1);
+
+  scene_draw(scene, &v, cr, 100, 100);
+  check("async overview", pixel(out, 5, 5), 0x000000);
+  check("async red", pixel(out, 15, 15), 0xff0000);
+  check("async green", pixel(out, 25, 15), 0x00ff00);
+  check("async white", pixel(out, 25, 25), 0xffffff);
+  check("async tiles cached", scene_cache_bytes(scene) > 0, 1);
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  scene_free(scene);
+  remove(TMP_OVER);
+  remove(TMP_FILE);
+  if (dir != NULL) rmdir(dir);
+}
+
+static void test_async_fallback(const char* dir) {
+  memset(white, 255, sizeof(white));
+  PcbImage big = {1024, 600, 3, 1024 * 3, white};
+  unsigned char black[4 * 4 * 3] = {0};
+  PcbImage small = {4, 4, 3, 12, black};
+  image_save_png(&big, TMP_FILE);
+  image_save_png(&small, TMP_OVER);
+
+  PcbScene* scene = scene_create(dir);
+  scene_set_redraw_callback(scene, notify, NULL);
+  int base = notified_count();
+  scene_set_overview(scene, TMP_OVER);
+  double identity[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+  scene_add_layer(scene, TMP_FILE, identity);
+
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 800, 500);
+  cairo_t* cr = cairo_create(out);
+
+  PcbView far = {0.2, 0, 0};
+  scene_draw(scene, &far, cr, 800, 500);
+  check("fallback far tiles arrive", wait_for_notifications(base + 2), 1);
+  scene_draw(scene, &far, cr, 800, 500);
+  check("fallback far picture", pixel(out, 100, 50), 0xffffff);
+
+  PcbView near = {0.7, 0, 0};
+  scene_draw(scene, &near, cr, 800, 500);
+  check("fallback blurry left", pixel(out, 100, 100), 0xffffff);
+  check("fallback blurry middle", pixel(out, 358, 100), 0xffffff);
+  check("fallback sharp tiles arrive", wait_for_notifications(base + 6), 1);
+
+  scene_draw(scene, &near, cr, 800, 500);
+  check("sharp middle", pixel(out, 358, 100), 0xffffff);
+  check("sharp corner", pixel(out, 700, 400), 0xffffff);
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  scene_free(scene);
+  remove(TMP_FILE);
+  remove(TMP_OVER);
+  if (dir != NULL) rmdir(dir);
+}
+
+static void test_async_remove(void) {
+  memset(white, 255, sizeof(white));
+  PcbImage big = {1024, 600, 3, 1024 * 3, white};
+  image_save_png(&big, TMP_FILE);
+  image_save_png(&big, TMP_OVER);
+
+  PcbScene* scene = scene_create(DISK_DIR);
+  scene_set_redraw_callback(scene, notify, NULL);
+  scene_set_overview(scene, TMP_OVER);
+  double identity[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+  int id = scene_add_layer(scene, TMP_FILE, identity);
+
+  PcbView v = {0.7, 0, 0};
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 800, 500);
+  cairo_t* cr = cairo_create(out);
+  scene_draw(scene, &v, cr, 800, 500);
+  scene_remove_layer(scene, id);
+  scene_set_overview(scene, TMP_OVER);
+  scene_draw(scene, &v, cr, 800, 500);
+  scene_set_redraw_callback(scene, NULL, NULL);
+  scene_draw(scene, &v, cr, 800, 500);
+  check("remove while loading", pixel(out, 358, 100), 0xffffff);
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  scene_free(scene);
+  remove(TMP_FILE);
+  remove(TMP_OVER);
+  rmdir(DISK_DIR);
+}
+
+static int mixed_pixels(cairo_surface_t* out) {
+  int mixed = 0;
+  for (int y = 10; y < 60; y++) {
+    for (int x = 10; x < 60; x++) {
+      unsigned p = pixel(out, x, y);
+      if (p != 0x000000 && p != 0xffffff) mixed++;
+    }
+  }
+  return mixed;
+}
+
+static void test_fast_filter(void) {
+  for (int i = 0; i < 512 * 512; i++) {
+    unsigned char color = (((i % 512) + (i / 512)) % 2) * 255;
+    checker[i * 3] = checker[i * 3 + 1] = checker[i * 3 + 2] = color;
+  }
+  PcbImage img = {512, 512, 3, 512 * 3, checker};
+  image_save_png(&img, TMP_OVER);
+
+  PcbScene* scene = scene_create(NULL);
+  scene_set_overview(scene, TMP_OVER);
+
+  PcbView v = {0.8, 0, 0};
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 200, 200);
+  cairo_t* cr = cairo_create(out);
+
+  scene_draw(scene, &v, cr, 200, 200);
+  check("smooth has gray pixels", mixed_pixels(out) > 0, 1);
+
+  scene_set_fast(scene, 1);
+  scene_draw(scene, &v, cr, 200, 200);
+  check("fast has no gray pixels", mixed_pixels(out), 0);
+
+  scene_set_fast(scene, 0);
+  scene_draw(scene, &v, cr, 200, 200);
+  check("smooth again", mixed_pixels(out) > 0, 1);
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  scene_free(scene);
+  remove(TMP_OVER);
+}
+
 int main(void) {
   unsigned char data[] = {255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255};
   PcbImage img = {2, 2, 3, 6, data};
@@ -307,6 +491,12 @@ int main(void) {
   test_tile_seams(NULL);
   test_tile_seams(DISK_DIR);
   test_disk();
+  test_async(NULL);
+  test_async(DISK_DIR);
+  test_async_fallback(NULL);
+  test_async_fallback(DISK_DIR);
+  test_async_remove();
+  test_fast_filter();
 
   if (failures) printf("%d FAILED\n", failures);
   else printf("all tests passed\n");

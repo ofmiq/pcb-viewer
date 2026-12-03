@@ -7,6 +7,7 @@
 #include "image.h"
 #include "pcb/cache.h"
 #include "pcb/image_surface.h"
+#include "pcb/loader.h"
 #include "pcb/picture.h"
 #include "pcb/pyramid.h"
 #include "pcb/store.h"
@@ -27,6 +28,8 @@ typedef struct {
 struct PcbScene {
   char* cache_dir;
   TileCache* cache;
+  Loader* loader;
+  int fast;
   Picture* overview;
   Layer* layers;
   int layer_count;
@@ -52,6 +55,7 @@ PcbScene* scene_create(const char* cache_dir) {
 
 void scene_free(PcbScene* s) {
   if (s == NULL) return;
+  loader_free(s->loader);
   picture_free(s->overview);
   for (int i = 0; i < s->layer_count; i++) {
     picture_free(s->layers[i].picture);
@@ -72,6 +76,7 @@ int scene_set_overview(PcbScene* s, const char* path) {
   image_free(img);
   if (surface == NULL) return -1;
 
+  if (s->loader != NULL) loader_cancel_owner(s->loader, OVERVIEW_OWNER);
   picture_free(s->overview);
   cache_remove_owner(s->cache, OVERVIEW_OWNER);
   s->overview = picture_create(surface, OVERVIEW_OWNER, s->cache_dir);
@@ -129,6 +134,7 @@ void scene_remove_layer(PcbScene* s, int id) {
   int i = find_layer(s, id);
   if (i < 0) return;
 
+  if (s->loader != NULL) loader_cancel_owner(s->loader, id);
   cache_remove_owner(s->cache, id);
   picture_free(s->layers[i].picture);
   memmove(&s->layers[i], &s->layers[i + 1], (s->layer_count - i - 1) * sizeof(Layer));
@@ -186,6 +192,16 @@ int scene_layer_at(const PcbScene* s, double wx, double wy) {
   return -1;
 }
 
+void scene_set_fast(PcbScene* s, int fast) {
+  if (s != NULL) s->fast = fast;
+}
+
+void scene_set_redraw_callback(PcbScene* s, void (*cb)(void* user), void* user) {
+  if (s == NULL) return;
+  loader_free(s->loader);
+  s->loader = cb == NULL ? NULL : loader_create(cb, user);
+}
+
 long scene_cache_bytes(const PcbScene* s) {
   return cache_bytes(s->cache);
 }
@@ -198,27 +214,59 @@ void scene_get_world_size(const PcbScene* s, double* w, double* h) {
   *h = picture_level_height(s->overview, 0);
 }
 
-static void draw_tile(cairo_t* cr, TileCache* cache, const Picture* p, TileKey key,
-                      double scale) {
-  int x0, y0, x1, y1;
-  picture_tile_bounds(p, key.level, key.tx, key.ty, &x0, &y0, &x1, &y1);
-
-  cairo_surface_t* tile = cache_get(cache, key);
-  if (tile == NULL) {
-    tile = picture_get_tile(p, key);
-    if (tile == NULL) return;
-    cache_put(cache, key, tile);
-  }
-
+static void paint_tile(cairo_t* cr, cairo_surface_t* tile, int x0, int y0, double scale,
+                       int fast) {
   cairo_set_source_surface(cr, tile, x0, y0);
   if (scale >= 2) {
     cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+  } else if (fast) {
+    cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_FAST);
   }
   cairo_paint(cr);
 }
 
-static void draw_picture(cairo_t* cr, TileCache* cache, const Picture* p, double scale,
-                         double alpha) {
+#define MAX_PAINTED 64
+
+typedef struct {
+  TileKey keys[MAX_PAINTED];
+  int count;
+} Painted;
+
+static int same_key(TileKey a, TileKey b) {
+  return a.owner == b.owner && a.level == b.level && a.tx == b.tx && a.ty == b.ty;
+}
+
+static void draw_fallback(cairo_t* cr, PcbScene* s, const Picture* p, TileKey key,
+                          Painted* painted) {
+  int last = picture_level_count(p) - 1;
+
+  for (int level = key.level + 1; level <= last; level++) {
+    int shift = level - key.level;
+    TileKey coarse = {key.owner, level, key.tx >> shift, key.ty >> shift};
+    cairo_surface_t* tile = cache_get(s->cache, coarse);
+    if (tile == NULL) continue;
+
+    for (int i = 0; i < painted->count; i++) {
+      if (same_key(painted->keys[i], coarse)) return;
+    }
+    if (painted->count < MAX_PAINTED) painted->keys[painted->count++] = coarse;
+
+    int x0, y0, x1, y1;
+    picture_tile_bounds(p, level, coarse.tx, coarse.ty, &x0, &y0, &x1, &y1);
+    cairo_save(cr);
+    cairo_scale(cr, 1 << shift, 1 << shift);
+    paint_tile(cr, tile, x0, y0, 1, 0);
+    cairo_restore(cr);
+    return;
+  }
+
+  if (last > key.level) {
+    TileKey whole = {key.owner, last, 0, 0};
+    loader_request(s->loader, p, whole);
+  }
+}
+
+static void draw_picture(cairo_t* cr, PcbScene* s, const Picture* p, double scale, double alpha) {
   int level = pyramid_pick_level(picture_level_count(p), scale);
   double zoom = 1 << level;
 
@@ -231,17 +279,50 @@ static void draw_picture(cairo_t* cr, TileCache* cache, const Picture* p, double
                               picture_level_height(p, level));
 
   if (alpha < 1) cairo_push_group(cr);
+
+  if (s->loader != NULL) {
+    Painted painted = {{{0}}, 0};
+    for (int ty = r.ty0; ty <= r.ty1; ty++) {
+      for (int tx = r.tx0; tx <= r.tx1; tx++) {
+        TileKey key = {picture_owner(p), level, tx, ty};
+        if (cache_get(s->cache, key) != NULL) continue;
+        loader_request(s->loader, p, key);
+        draw_fallback(cr, s, p, key, &painted);
+      }
+    }
+  }
+
   for (int ty = r.ty0; ty <= r.ty1; ty++) {
     for (int tx = r.tx0; tx <= r.tx1; tx++) {
       TileKey key = {picture_owner(p), level, tx, ty};
-      draw_tile(cr, cache, p, key, scale);
+      cairo_surface_t* tile = cache_get(s->cache, key);
+      if (tile == NULL && s->loader == NULL) {
+        tile = picture_get_tile(p, key);
+        if (tile != NULL) cache_put(s->cache, key, tile);
+      }
+      if (tile == NULL) continue;
+
+      int tx0, ty0, tx1, ty1;
+      picture_tile_bounds(p, level, tx, ty, &tx0, &ty0, &tx1, &ty1);
+      paint_tile(cr, tile, tx0, ty0, scale, s->fast);
     }
   }
+
   if (alpha < 1) {
     cairo_pop_group_to_source(cr);
     cairo_paint_with_alpha(cr, alpha);
   }
   cairo_restore(cr);
+}
+
+static void take_loaded_tiles(PcbScene* s) {
+  if (s->loader == NULL) return;
+
+  TileKey key;
+  cairo_surface_t* tile;
+  while ((tile = loader_take(s->loader, &key)) != NULL) {
+    cache_put(s->cache, key, tile);
+  }
 }
 
 static double layer_scale(const Layer* layer, const PcbView* v) {
@@ -278,6 +359,8 @@ static int layer_on_screen(const Layer* layer, const PcbView* v, int width, int 
 }
 
 void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int height) {
+  take_loaded_tiles(s);
+
   cairo_save(cr);
 
   cairo_rectangle(cr, 0, 0, width, height);
@@ -289,7 +372,7 @@ void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int heigh
   cairo_scale(cr, v->scale, v->scale);
 
   if (s->overview != NULL) {
-    draw_picture(cr, s->cache, s->overview, v->scale, 1);
+    draw_picture(cr, s, s->overview, v->scale, 1);
   }
 
   for (int i = 0; i < s->layer_count; i++) {
@@ -297,7 +380,7 @@ void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int heigh
     if (!layer_on_screen(&s->layers[i], v, width, height)) continue;
     cairo_save(cr);
     cairo_transform(cr, &s->layers[i].matrix);
-    draw_picture(cr, s->cache, s->layers[i].picture, layer_scale(&s->layers[i], v),
+    draw_picture(cr, s, s->layers[i].picture, layer_scale(&s->layers[i], v),
                  s->layers[i].opacity);
     cairo_restore(cr);
   }
