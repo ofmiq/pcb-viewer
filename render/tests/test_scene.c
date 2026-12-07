@@ -82,6 +82,58 @@ static void test_layers(void) {
   remove(TMP_FILE);
 }
 
+static void test_perspective(void) {
+  unsigned char black[20 * 20 * 3] = {0};
+  PcbImage over = {20, 20, 3, 60, black};
+  unsigned char halves[10 * 10 * 3];
+  for (int y = 0; y < 10; y++) {
+    for (int x = 0; x < 10; x++) {
+      unsigned char* px = halves + (y * 10 + x) * 3;
+      px[0] = x < 5 ? 255 : 0;
+      px[1] = 0;
+      px[2] = x < 5 ? 0 : 255;
+    }
+  }
+  PcbImage photo = {10, 10, 3, 30, halves};
+  image_save_png(&over, TMP_OVER);
+  image_save_png(&photo, TMP_FILE);
+
+  PcbScene* scene = scene_create(NULL);
+  scene_set_overview(scene, TMP_OVER);
+
+  double flip[9] = {1, 0, 0, 0, 1, 0, -0.2, 0, 1};
+  double zero_w[9] = {1, 0, 0, 0, 1, 0, 0, 0, 0};
+  check("behind horizon", scene_add_layer(scene, TMP_FILE, flip) == -1, 1);
+  check("zero H8", scene_add_layer(scene, TMP_FILE, zero_w) == -1, 1);
+
+  double persp[9] = {1, 0, 0, 0, 1, 0, 0.05, 0, 1};
+  int id = scene_add_layer(scene, TMP_FILE, persp);
+  check("perspective id", id, 0);
+
+  PcbView v = {10, 0, 0};
+  cairo_surface_t* out = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 200, 200);
+  cairo_t* cr = cairo_create(out);
+  scene_draw(scene, &v, cr, 200, 200);
+
+  check("persp red", pixel(out, 35, 15), 0xff0000);
+  check("persp blue", pixel(out, 45, 15), 0x0000ff);
+  check("persp cut corner", pixel(out, 60, 90), 0x000000);
+  check("persp outside", pixel(out, 100, 15), 0x000000);
+
+  check("at inside", scene_layer_at(scene, 1, 1), id);
+  check("at cut corner", scene_layer_at(scene, 6, 9) == -1, 1);
+
+  scene_set_layer_selected(scene, id, 1);
+  scene_draw(scene, &v, cr, 200, 200);
+  check("persp frame", pixel(out, 0, 50), 0xffcc00);
+
+  cairo_destroy(cr);
+  cairo_surface_destroy(out);
+  scene_free(scene);
+  remove(TMP_OVER);
+  remove(TMP_FILE);
+}
+
 static void test_controls(void) {
   unsigned char black[4 * 4 * 3] = {0};
   PcbImage over = {4, 4, 3, 12, black};
@@ -486,6 +538,7 @@ int main(void) {
   remove(TMP_FILE);
 
   test_layers();
+  test_perspective();
   test_controls();
   test_big_overview();
   test_tile_seams(NULL);
