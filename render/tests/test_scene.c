@@ -6,8 +6,8 @@
 #include <unistd.h>
 
 #include "image.h"
-#include "pcb/scene.h"
-#include "pcb/store.h"
+#include "scene.h"
+#include "store.h"
 
 #define DISK_DIR "test_scene_cache"
 #define TMP_FILE "test_scene_tmp.png"
@@ -18,7 +18,9 @@ static int failures = 0;
 
 static void check(const char* name, unsigned got, unsigned expected) {
   int ok = got == expected;
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+  }
   printf("%s %s: got %06x, expected %06x\n", ok ? "OK  " : "FAIL", name, got, expected);
 }
 
@@ -86,8 +88,8 @@ static void test_perspective(void) {
   unsigned char black[20 * 20 * 3] = {0};
   PcbImage over = {20, 20, 3, 60, black};
   unsigned char halves[10 * 10 * 3];
-  for (int y = 0; y < 10; y++) {
-    for (int x = 0; x < 10; x++) {
+  for (int y = 0; y < 10; ++y) {
+    for (int x = 0; x < 10; ++x) {
       unsigned char* px = halves + (y * 10 + x) * 3;
       px[0] = x < 5 ? 255 : 0;
       px[1] = 0;
@@ -195,7 +197,7 @@ static void test_controls(void) {
 static unsigned char checker[512 * 512 * 3];
 
 static void test_big_overview(void) {
-  for (int i = 0; i < 512 * 512; i++) {
+  for (int i = 0; i < 512 * 512; ++i) {
     int x = i % 512;
     int y = i / 512;
     unsigned char color = ((x + y) % 2) * 255;
@@ -277,7 +279,9 @@ static void test_tile_seams(const char* dir) {
   scene_free(scene);
   remove(TMP_FILE);
   remove(TMP_OVER);
-  if (dir != NULL) rmdir(dir);
+  if (dir != NULL) {
+    rmdir(dir);
+  }
 }
 
 static void test_disk(void) {
@@ -344,8 +348,10 @@ static int notified_count(void) {
 
 static int wait_for_notifications(int count) {
   struct timespec t = {0, 1000000L};
-  for (int i = 0; i < 5000; i++) {
-    if (notified_count() >= count) return 1;
+  for (int i = 0; i < 5000; ++i) {
+    if (notified_count() >= count) {
+      return 1;
+    }
     nanosleep(&t, NULL);
   }
   return 0;
@@ -386,7 +392,9 @@ static void test_async(const char* dir) {
   scene_free(scene);
   remove(TMP_OVER);
   remove(TMP_FILE);
-  if (dir != NULL) rmdir(dir);
+  if (dir != NULL) {
+    rmdir(dir);
+  }
 }
 
 static void test_async_fallback(const char* dir) {
@@ -428,7 +436,9 @@ static void test_async_fallback(const char* dir) {
   scene_free(scene);
   remove(TMP_FILE);
   remove(TMP_OVER);
-  if (dir != NULL) rmdir(dir);
+  if (dir != NULL) {
+    rmdir(dir);
+  }
 }
 
 static void test_async_remove(void) {
@@ -464,17 +474,19 @@ static void test_async_remove(void) {
 
 static int mixed_pixels(cairo_surface_t* out) {
   int mixed = 0;
-  for (int y = 10; y < 60; y++) {
-    for (int x = 10; x < 60; x++) {
+  for (int y = 10; y < 60; ++y) {
+    for (int x = 10; x < 60; ++x) {
       unsigned p = pixel(out, x, y);
-      if (p != 0x000000 && p != 0xffffff) mixed++;
+      if (p != 0x000000 && p != 0xffffff) {
+        mixed++;
+      }
     }
   }
   return mixed;
 }
 
 static void test_fast_filter(void) {
-  for (int i = 0; i < 512 * 512; i++) {
+  for (int i = 0; i < 512 * 512; ++i) {
     unsigned char color = (((i % 512) + (i / 512)) % 2) * 255;
     checker[i * 3] = checker[i * 3 + 1] = checker[i * 3 + 2] = color;
   }
@@ -551,7 +563,10 @@ int main(void) {
   test_async_remove();
   test_fast_filter();
 
-  if (failures) printf("%d FAILED\n", failures);
-  else printf("all tests passed\n");
+  if (failures) {
+    printf("%d FAILED\n", failures);
+  } else {
+    printf("all tests passed\n");
+  }
   return failures != 0;
 }

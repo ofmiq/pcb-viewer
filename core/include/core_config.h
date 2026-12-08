@@ -1,5 +1,5 @@
-#ifndef CONFIG_H
-#define CONFIG_H
+#ifndef CORE_CONFIG_H
+#define CORE_CONFIG_H
 
 #define PYRAMID_MAX_LEVELS 6
 #define PYRAMID_SCALE_STEP 0.84
@@ -21,4 +21,4 @@
 #define RANSAC_SEED 1u
 #define RANSAC_MIN_TRIPLE_AREA 10.0
 
-#endif  // CONFIG_H
+#endif  // CORE_CONFIG_H

@@ -3,9 +3,18 @@
 
 #include <cairo.h>
 
-#include "pcb/cache.h"
+#include "cache.h"
+#include "pyramid.h"
+#include "render_config.h"
 
-typedef struct Picture Picture;
+typedef struct {
+  int owner;
+  const char* dir;
+  PcbPyramid* pyramid;
+  int count;
+  int widths[MAX_LEVELS];
+  int heights[MAX_LEVELS];
+} Picture;
 
 Picture* picture_create(cairo_surface_t* base, int owner, const char* dir);
 void picture_free(Picture* p);

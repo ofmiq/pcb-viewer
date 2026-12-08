@@ -10,7 +10,7 @@ int main(void) {
 
   printf("[CORE] Starting image processing...\n\n");
 
-  for (int i = 0; i < num_files; i++) {
+  for (int i = 0; i < num_files; ++i) {
     const char* filename = filenames[i];
     printf("Processing: %s\n", filename);
 

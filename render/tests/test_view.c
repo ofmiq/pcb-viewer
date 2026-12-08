@@ -1,13 +1,15 @@
 #include <math.h>
 #include <stdio.h>
 
-#include "pcb/view.h"
+#include "view.h"
 
 static int failures = 0;
 
 static void check(const char* name, double got, double expected) {
   int ok = fabs(got - expected) < 1e-9;
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+  }
   printf("%s %s: got %f, expected %f\n", ok ? "OK  " : "FAIL", name, got, expected);
 }
 
@@ -110,7 +112,10 @@ int main(void) {
   test_fit();
   test_clamp();
   test_sees_rect();
-  if (failures) printf("%d FAILED\n", failures);
-  else printf("all tests passed\n");
+  if (failures) {
+    printf("%d FAILED\n", failures);
+  } else {
+    printf("all tests passed\n");
+  }
   return failures != 0;
 }

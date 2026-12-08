@@ -1,7 +1,6 @@
-#include "pcb/view.h"
+#include "view.h"
 
-#define VIEW_MIN_SCALE 0.001
-#define VIEW_MAX_SCALE 100.0
+#include "render_config.h"
 
 void view_fit(PcbView* v, double world_w, double world_h, int width, int height) {
   if (world_w <= 0 || world_h <= 0 || width <= 0 || height <= 0) {
@@ -20,8 +19,12 @@ void view_fit(PcbView* v, double world_w, double world_h, int width, int height)
 
 void view_zoom_at(PcbView* v, double screen_x, double screen_y, double factor) {
   double new_scale = v->scale * factor;
-  if (new_scale < VIEW_MIN_SCALE) new_scale = VIEW_MIN_SCALE;
-  if (new_scale > VIEW_MAX_SCALE) new_scale = VIEW_MAX_SCALE;
+  if (new_scale < VIEW_MIN_SCALE) {
+    new_scale = VIEW_MIN_SCALE;
+  }
+  if (new_scale > VIEW_MAX_SCALE) {
+    new_scale = VIEW_MAX_SCALE;
+  }
 
   double k = new_scale / v->scale;
   v->tx = screen_x - (screen_x - v->tx) * k;
@@ -39,8 +42,12 @@ static double clamp_axis(double t, double world_size, double scale, int window_s
   if (size <= window_size) {
     return (window_size - size) / 2;
   }
-  if (t > 0) t = 0;
-  if (t < window_size - size) t = window_size - size;
+  if (t > 0) {
+    t = 0;
+  }
+  if (t < window_size - size) {
+    t = window_size - size;
+  }
   return t;
 }
 

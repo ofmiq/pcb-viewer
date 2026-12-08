@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "pcb/scene.h"
-#include "pcb/view.h"
+#include "scene.h"
+#include "view.h"
 
 int main(int argc, char** argv) {
   if (argc < 3) {

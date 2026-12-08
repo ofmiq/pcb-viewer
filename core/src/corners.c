@@ -29,7 +29,7 @@ static inline double compute_fast_score(const PcbImage* img, int x, int y, uint8
   double sum_light = 0.0;
   double sum_dark = 0.0;
 
-  for (int i = 0; i < 16; i++) {
+  for (int i = 0; i < 16; ++i) {
     int idx = (y + CIRCLE_Y_OFFSETS[i]) * img->width + (x + CIRCLE_X_OFFSETS[i]);
     int val = img->data[idx];
 
@@ -107,8 +107,8 @@ Keypoint* fast_detect(const PcbImage* img, int threshold, int* count_out) {
   int height = img->height;
   int width = img->width;
 
-  for (int y = BRIEF_HALF_PATCH; y < img->height - BRIEF_HALF_PATCH; ++y) {
-    for (int x = BRIEF_HALF_PATCH; x < img->width - BRIEF_HALF_PATCH; ++x) {
+  for (int y = BRIEF_HALF_PATCH; y < height - BRIEF_HALF_PATCH; ++y) {
+    for (int x = BRIEF_HALF_PATCH; x < width - BRIEF_HALF_PATCH; ++x) {
       int center_idx = y * width + x;
       uint8_t p = img->data[center_idx];
 

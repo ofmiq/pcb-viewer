@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-#include "config.h"
+#include "core_config.h"
 #include "homography.h"
 
 static uint32_t rng_next(uint32_t* state) {
@@ -204,7 +204,9 @@ int ransac_homography(const Keypoint* src, const Keypoint* dst, int count,
   int cur_count = score_model(h, src, dst, count, thr2, &cur_sum, cur_idx);
 
   for (int round = 0; round < params->refit_rounds; ++round) {
-    if (cur_count < 4) break;
+    if (cur_count < 4) {
+      break;
+    }
 
     for (int i = 0; i < cur_count; ++i) {
       in_src[i] = src[cur_idx[i]];

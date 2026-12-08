@@ -1,7 +1,7 @@
 #ifndef FEATURES_H
 #define FEATURES_H
 
-#include "config.h"
+#include "core_config.h"
 #include "image.h"
 
 typedef struct {

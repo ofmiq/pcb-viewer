@@ -1,13 +1,15 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "pcb/image_surface.h"
+#include "image_surface.h"
 
 static int failures = 0;
 
 static void check(const char* name, unsigned got, unsigned expected) {
   int ok = got == expected;
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+  }
   printf("%s %s: got %06x, expected %06x\n", ok ? "OK  " : "FAIL", name, got, expected);
 }
 
@@ -22,7 +24,9 @@ static void test_rgb(void) {
   PcbImage img = {2, 2, 3, 6, data};
   cairo_surface_t* s = pcb_image_to_cairo_surface(&img);
   check("rgb surface", s != NULL, 1);
-  if (!s) return;
+  if (!s) {
+    return;
+  }
   check("rgb size", cairo_image_surface_get_width(s) * 10 + cairo_image_surface_get_height(s), 22);
   check("rgb red", pixel(s, 0, 0), 0xff0000);
   check("rgb green", pixel(s, 1, 0), 0x00ff00);
@@ -36,7 +40,9 @@ static void test_gray(void) {
   PcbImage img = {3, 1, 1, 3, data};
   cairo_surface_t* s = pcb_image_to_cairo_surface(&img);
   check("gray surface", s != NULL, 1);
-  if (!s) return;
+  if (!s) {
+    return;
+  }
   check("gray 0", pixel(s, 0, 0), 0x000000);
   check("gray 128", pixel(s, 1, 0), 0x808080);
   check("gray 255", pixel(s, 2, 0), 0xffffff);
@@ -48,7 +54,9 @@ static void test_rgba(void) {
   PcbImage img = {1, 1, 4, 4, data};
   cairo_surface_t* s = pcb_image_to_cairo_surface(&img);
   check("rgba surface", s != NULL, 1);
-  if (!s) return;
+  if (!s) {
+    return;
+  }
   check("rgba color", pixel(s, 0, 0), 0x010203);
   cairo_surface_destroy(s);
 }
@@ -69,7 +77,10 @@ int main(void) {
   test_gray();
   test_rgba();
   test_invalid();
-  if (failures) printf("%d FAILED\n", failures);
-  else printf("all tests passed\n");
+  if (failures) {
+    printf("%d FAILED\n", failures);
+  } else {
+    printf("all tests passed\n");
+  }
   return failures != 0;
 }

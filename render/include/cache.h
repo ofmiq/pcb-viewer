@@ -7,7 +7,21 @@ typedef struct {
   int owner, level, tx, ty;
 } TileKey;
 
-typedef struct TileCache TileCache;
+typedef struct {
+  TileKey key;
+  cairo_surface_t* surface;
+  long bytes;
+  long last_used;
+} Entry;
+
+typedef struct {
+  Entry* entries;
+  int count;
+  int capacity;
+  long bytes;
+  long max_bytes;
+  long tick;
+} TileCache;
 
 TileCache* cache_create(long max_bytes);
 void cache_free(TileCache* c);
