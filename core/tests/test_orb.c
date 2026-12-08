@@ -60,7 +60,7 @@ static Keypoint* find_keypoints(const PcbImage* img, int* out_size) {
   return top;
 }
 
-int main() {
+int main(void) {
   int rc = 1;
 
   PcbImage* raw_standard = NULL;
@@ -101,8 +101,8 @@ int main() {
   struct timespec global_start_t, global_end_t;
   clock_gettime(CLOCK_MONOTONIC, &global_start_t);
 
-  double standard_pipeline_time =
-      TIME_EXEC(standard_img = standard_preprocess_pipeline(raw_standard));
+  double standard_pipeline_time;
+  TIME_EXEC(standard_img = standard_preprocess_pipeline(raw_standard), standard_pipeline_time);
 
   if (!standard_img) {
     printf("Failed to preprocess standard image\n");
@@ -111,17 +111,19 @@ int main() {
 
   int standard_size = 0;
 
-  double standard_keypoints_time =
-      TIME_EXEC(standard_keypoints = find_keypoints(standard_img, &standard_size));
+  double standard_keypoints_time;
+  TIME_EXEC(standard_keypoints = find_keypoints(standard_img, &standard_size),
+            standard_keypoints_time);
 
   if (!standard_keypoints) {
     printf("Failed to find standard keypoints\n");
     goto cleanup;
   }
 
-  double standard_descriptors_time =
-      TIME_EXEC(standard_descriptors =
-                    brief_compute_descriptors(standard_img, standard_keypoints, standard_size));
+  double standard_descriptors_time;
+  TIME_EXEC(standard_descriptors =
+                brief_compute_descriptors(standard_img, standard_keypoints, standard_size),
+            standard_descriptors_time);
 
   if (!standard_descriptors) {
     printf("Failed to compute standard descriptors\n");
@@ -138,24 +140,26 @@ int main() {
   image_free(raw_cropped);
   raw_cropped = NULL;
 
-  double build_pyramid_time = TIME_EXEC(img_pyramid = build_image_pyramid(crop_base));
+  double build_pyramid_time;
+  TIME_EXEC(img_pyramid = build_image_pyramid(crop_base), build_pyramid_time);
 
   if (!img_pyramid) {
     printf("Failed to build image pyramid\n");
     goto cleanup;
   }
 
-  double build_feature_pyramid_time =
-      TIME_EXEC(feature_pyramid = build_feature_pyramid(img_pyramid));
+  double build_feature_pyramid_time;
+  TIME_EXEC(feature_pyramid = build_feature_pyramid(img_pyramid), build_feature_pyramid_time);
 
   if (!feature_pyramid) {
     printf("Failed to build feature pyramid\n");
     goto cleanup;
   }
 
-  double compute_levels_results_time =
-      TIME_EXEC(levels_results = compute_levels_results(standard_keypoints, standard_descriptors,
-                                                        standard_size, feature_pyramid));
+  double compute_levels_results_time;
+  TIME_EXEC(levels_results = compute_levels_results(standard_keypoints, standard_descriptors,
+                                                    standard_size, feature_pyramid),
+            compute_levels_results_time);
 
   if (!levels_results) {
     printf("Failed to compute level results\n");
@@ -189,7 +193,6 @@ int main() {
       }
 
       const Keypoint* q = &standard_keypoints[match->query_idx];
-
       const Keypoint* t = &cropped_keypoints[match->train_idx];
 
       const double expected_x = t->x * k + off_x;
@@ -206,7 +209,6 @@ int main() {
            level_img->width, level_img->height);
 
     printf("Keypoints:  %d\n", feature_pyramid->levels[lvl].count);
-
     printf("Matched:    %d\n", matches_size);
     printf("Inliers:    %d\n", correct);
     printf("Outliers:   %d\n", matches_size - correct);
