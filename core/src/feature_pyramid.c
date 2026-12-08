@@ -23,7 +23,7 @@ static FeatureSet detect_level(const PcbImage* img) {
   }
 
   int top_size = 0;
-  Keypoint* top = top_k_select(nms, nms_size, K, &top_size);
+  Keypoint* top = top_k_select(nms, nms_size, ORB_K, &top_size);
   free(nms);
   if (!top) {
     return set;

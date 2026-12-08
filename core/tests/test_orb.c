@@ -54,7 +54,7 @@ static Keypoint* find_keypoints(const PcbImage* img, int* out_size) {
     return NULL;
   }
 
-  Keypoint* top = top_k_select(nms, nms_size, K, out_size);
+  Keypoint* top = top_k_select(nms, nms_size, ORB_K, out_size);
   free(nms);
 
   return top;

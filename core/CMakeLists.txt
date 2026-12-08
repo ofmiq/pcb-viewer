@@ -1,3 +1,5 @@
+find_package(GSL REQUIRED)
+
 file(GLOB CORE_SOURCES CONFIGURE_DEPENDS
     src/*.c
 )
@@ -13,6 +15,8 @@ target_include_directories(pcb_core_lib PUBLIC
 
 target_link_libraries(pcb_core_lib PUBLIC
     pcb_build_options
+    GSL::gsl
+    GSL::gslcblas
     m
 )
 
