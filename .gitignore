@@ -1,4 +1,5 @@
 build/
+build_release/
 resources/
 compile_commands.json
 
