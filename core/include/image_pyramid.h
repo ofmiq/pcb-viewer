@@ -1,7 +1,7 @@
 #ifndef IMAGE_PYRAMID
 #define IMAGE_PYRAMID
 
-#include "config.h"
+#include "core_config.h"
 #include "image.h"
 
 typedef struct {

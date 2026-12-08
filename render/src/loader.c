@@ -1,37 +1,6 @@
-#include "pcb/loader.h"
+#include "loader.h"
 
-#include <pthread.h>
 #include <stdlib.h>
-
-typedef struct {
-  const Picture* picture;
-  TileKey key;
-} Job;
-
-typedef struct {
-  TileKey key;
-  cairo_surface_t* surface;
-} Done;
-
-struct Loader {
-  pthread_t thread;
-  pthread_mutex_t lock;
-  pthread_cond_t changed;
-  void (*notify)(void* user);
-  void* user;
-
-  Job* jobs;
-  int job_count;
-  int job_capacity;
-
-  Done* done;
-  int done_count;
-  int done_capacity;
-
-  int running;
-  Job current;
-  int quit;
-};
 
 static int same_key(TileKey a, TileKey b) {
   return a.owner == b.owner && a.level == b.level && a.tx == b.tx && a.ty == b.ty;
@@ -62,7 +31,9 @@ static void* worker(void* arg) {
     while (!l->quit && l->job_count == 0) {
       pthread_cond_wait(&l->changed, &l->lock);
     }
-    if (l->quit) break;
+    if (l->quit) {
+      break;
+    }
 
     l->current = l->jobs[--l->job_count];
     l->running = 1;
@@ -86,7 +57,9 @@ static void* worker(void* arg) {
 
 Loader* loader_create(void (*notify)(void* user), void* user) {
   Loader* l = calloc(1, sizeof(Loader));
-  if (l == NULL) return NULL;
+  if (l == NULL) {
+    return NULL;
+  }
 
   l->notify = notify;
   l->user = user;
@@ -103,7 +76,9 @@ Loader* loader_create(void (*notify)(void* user), void* user) {
 }
 
 void loader_free(Loader* l) {
-  if (l == NULL) return;
+  if (l == NULL) {
+    return;
+  }
 
   pthread_mutex_lock(&l->lock);
   l->quit = 1;
@@ -111,7 +86,7 @@ void loader_free(Loader* l) {
   pthread_mutex_unlock(&l->lock);
   pthread_join(l->thread, NULL);
 
-  for (int i = 0; i < l->done_count; i++) {
+  for (int i = 0; i < l->done_count; ++i) {
     cairo_surface_destroy(l->done[i].surface);
   }
   free(l->jobs);
@@ -125,7 +100,7 @@ int loader_request(Loader* l, const Picture* p, TileKey key) {
   pthread_mutex_lock(&l->lock);
 
   int known = l->running && same_key(l->current.key, key);
-  for (int i = 0; i < l->job_count && !known; i++) {
+  for (int i = 0; i < l->job_count && !known; ++i) {
     known = same_key(l->jobs[i].key, key);
   }
 
@@ -168,8 +143,10 @@ void loader_cancel_owner(Loader* l, int owner) {
   pthread_mutex_lock(&l->lock);
 
   int kept = 0;
-  for (int i = 0; i < l->job_count; i++) {
-    if (l->jobs[i].key.owner != owner) l->jobs[kept++] = l->jobs[i];
+  for (int i = 0; i < l->job_count; ++i) {
+    if (l->jobs[i].key.owner != owner) {
+      l->jobs[kept++] = l->jobs[i];
+    }
   }
   l->job_count = kept;
 
@@ -178,7 +155,7 @@ void loader_cancel_owner(Loader* l, int owner) {
   }
 
   kept = 0;
-  for (int i = 0; i < l->done_count; i++) {
+  for (int i = 0; i < l->done_count; ++i) {
     if (l->done[i].key.owner == owner) {
       cairo_surface_destroy(l->done[i].surface);
     } else {

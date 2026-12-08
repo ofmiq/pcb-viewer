@@ -1,47 +1,22 @@
-#include "pcb/scene.h"
+#include "scene.h"
 
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "cache.h"
 #include "image.h"
-#include "pcb/cache.h"
-#include "pcb/image_surface.h"
-#include "pcb/loader.h"
-#include "pcb/picture.h"
-#include "pcb/pyramid.h"
-#include "pcb/store.h"
-#include "pcb/tiles.h"
-#include "pcb/warp.h"
-
-typedef struct {
-  int id;
-  Picture* picture;
-  cairo_matrix_t matrix;
-  int visible;
-  double opacity;
-  int selected;
-  int perspective;
-  double quad[8];
-} Layer;
-
-#define OVERVIEW_OWNER -1
-#define CACHE_BYTES (256L * 1024 * 1024)
-
-struct PcbScene {
-  char* cache_dir;
-  TileCache* cache;
-  Loader* loader;
-  int fast;
-  Picture* overview;
-  Layer* layers;
-  int layer_count;
-  int next_id;
-};
+#include "image_surface.h"
+#include "pyramid.h"
+#include "store.h"
+#include "tiles.h"
+#include "warp.h"
 
 PcbScene* scene_create(const char* cache_dir) {
   PcbScene* s = calloc(1, sizeof(PcbScene));
-  if (s == NULL) return NULL;
+  if (s == NULL) {
+    return NULL;
+  }
 
   s->cache = cache_create(CACHE_BYTES);
   if (s->cache == NULL) {
@@ -51,16 +26,20 @@ PcbScene* scene_create(const char* cache_dir) {
 
   if (cache_dir != NULL && store_make_dir(cache_dir) == 0) {
     s->cache_dir = malloc(strlen(cache_dir) + 1);
-    if (s->cache_dir != NULL) strcpy(s->cache_dir, cache_dir);
+    if (s->cache_dir != NULL) {
+      strcpy(s->cache_dir, cache_dir);
+    }
   }
   return s;
 }
 
 void scene_free(PcbScene* s) {
-  if (s == NULL) return;
+  if (s == NULL) {
+    return;
+  }
   loader_free(s->loader);
   picture_free(s->overview);
-  for (int i = 0; i < s->layer_count; i++) {
+  for (int i = 0; i < s->layer_count; ++i) {
     picture_free(s->layers[i].picture);
   }
   free(s->layers);
@@ -70,70 +49,94 @@ void scene_free(PcbScene* s) {
 }
 
 int scene_set_overview(PcbScene* s, const char* path) {
-  if (s == NULL || path == NULL) return -1;
+  if (s == NULL || path == NULL) {
+    return -1;
+  }
 
   PcbImage* img = image_load(path);
-  if (img == NULL) return -1;
+  if (img == NULL) {
+    return -1;
+  }
 
   cairo_surface_t* surface = pcb_image_to_cairo_surface(img);
   image_free(img);
-  if (surface == NULL) return -1;
+  if (surface == NULL) {
+    return -1;
+  }
 
-  if (s->loader != NULL) loader_cancel_owner(s->loader, OVERVIEW_OWNER);
+  if (s->loader != NULL) {
+    loader_cancel_owner(s->loader, OVERVIEW_OWNER);
+  }
   picture_free(s->overview);
   cache_remove_owner(s->cache, OVERVIEW_OWNER);
   s->overview = picture_create(surface, OVERVIEW_OWNER, s->cache_dir);
   return s->overview == NULL ? -1 : 0;
 }
 
-static int photo_width(const Layer* layer) {
-  return picture_level_width(layer->picture, 0);
-}
+static int photo_width(const Layer* layer) { return picture_level_width(layer->picture, 0); }
 
-static int photo_height(const Layer* layer) {
-  return picture_level_height(layer->picture, 0);
-}
+static int photo_height(const Layer* layer) { return picture_level_height(layer->picture, 0); }
 
 static int find_layer(const PcbScene* s, int id) {
-  for (int i = 0; i < s->layer_count; i++) {
-    if (s->layers[i].id == id) return i;
+  for (int i = 0; i < s->layer_count; ++i) {
+    if (s->layers[i].id == id) {
+      return i;
+    }
   }
   return -1;
 }
 
 int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
-  if (s == NULL || path == NULL || H == NULL) return -1;
-  if (H[8] == 0) return -1;
+  if (s == NULL || path == NULL || H == NULL) {
+    return -1;
+  }
+  if (H[8] == 0) {
+    return -1;
+  }
 
   double h[9];
-  for (int i = 0; i < 9; i++) h[i] = H[i] / H[8];
+  for (int i = 0; i < 9; ++i) {
+    h[i] = H[i] / H[8];
+  }
 
   int perspective = !warp_is_affine(h);
-  if (!perspective && h[0] * h[4] - h[1] * h[3] == 0) return -1;
+  if (!perspective && h[0] * h[4] - h[1] * h[3] == 0) {
+    return -1;
+  }
 
   PcbImage* img = image_load(path);
-  if (img == NULL) return -1;
+  if (img == NULL) {
+    return -1;
+  }
 
   cairo_surface_t* surface = pcb_image_to_cairo_surface(img);
   int photo_w = img->width;
   int photo_h = img->height;
   image_free(img);
-  if (surface == NULL) return -1;
+  if (surface == NULL) {
+    return -1;
+  }
 
   cairo_matrix_t matrix;
   double quad[8] = {0};
   if (perspective) {
     cairo_surface_t* warped = NULL;
-    if (warp_quad(h, photo_w, photo_h, quad)) warped = warp_surface(surface, h, quad, &matrix);
+    if (warp_quad(h, photo_w, photo_h, quad)) {
+      warped = warp_surface(surface, h, quad, &matrix);
+    }
     cairo_surface_destroy(surface);
-    if (warped == NULL) return -1;
+    if (warped == NULL) {
+      return -1;
+    }
     surface = warped;
   } else {
     cairo_matrix_init(&matrix, h[0], h[3], h[1], h[4], h[2], h[5]);
   }
 
   Picture* picture = picture_create(surface, s->next_id, s->cache_dir);
-  if (picture == NULL) return -1;
+  if (picture == NULL) {
+    return -1;
+  }
 
   Layer* bigger = realloc(s->layers, (s->layer_count + 1) * sizeof(Layer));
   if (bigger == NULL) {
@@ -158,9 +161,13 @@ int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
 
 void scene_remove_layer(PcbScene* s, int id) {
   int i = find_layer(s, id);
-  if (i < 0) return;
+  if (i < 0) {
+    return;
+  }
 
-  if (s->loader != NULL) loader_cancel_owner(s->loader, id);
+  if (s->loader != NULL) {
+    loader_cancel_owner(s->loader, id);
+  }
   cache_remove_owner(s->cache, id);
   picture_free(s->layers[i].picture);
   memmove(&s->layers[i], &s->layers[i + 1], (s->layer_count - i - 1) * sizeof(Layer));
@@ -169,27 +176,43 @@ void scene_remove_layer(PcbScene* s, int id) {
 
 void scene_set_layer_visible(PcbScene* s, int id, int visible) {
   int i = find_layer(s, id);
-  if (i >= 0) s->layers[i].visible = visible;
+  if (i >= 0) {
+    s->layers[i].visible = visible;
+  }
 }
 
 void scene_set_layer_opacity(PcbScene* s, int id, double alpha) {
   int i = find_layer(s, id);
-  if (i < 0) return;
-  if (alpha < 0) alpha = 0;
-  if (alpha > 1) alpha = 1;
+  if (i < 0) {
+    return;
+  }
+  if (alpha < 0) {
+    alpha = 0;
+  }
+  if (alpha > 1) {
+    alpha = 1;
+  }
   s->layers[i].opacity = alpha;
 }
 
 void scene_set_layer_selected(PcbScene* s, int id, int selected) {
   int i = find_layer(s, id);
-  if (i >= 0) s->layers[i].selected = selected;
+  if (i >= 0) {
+    s->layers[i].selected = selected;
+  }
 }
 
 void scene_set_layer_order(PcbScene* s, int id, int position) {
   int from = find_layer(s, id);
-  if (from < 0) return;
-  if (position < 0) position = 0;
-  if (position >= s->layer_count) position = s->layer_count - 1;
+  if (from < 0) {
+    return;
+  }
+  if (position < 0) {
+    position = 0;
+  }
+  if (position >= s->layer_count) {
+    position = s->layer_count - 1;
+  }
 
   Layer moved = s->layers[from];
   if (from < position) {
@@ -203,12 +226,16 @@ void scene_set_layer_order(PcbScene* s, int id, int position) {
 static int point_in_quad(const double q[8], double x, double y) {
   int has_positive = 0;
   int has_negative = 0;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 4; ++i) {
     int j = (i + 1) % 4;
-    double cross = (q[2 * j] - q[2 * i]) * (y - q[2 * i + 1]) -
-                   (q[2 * j + 1] - q[2 * i + 1]) * (x - q[2 * i]);
-    if (cross > 0) has_positive = 1;
-    if (cross < 0) has_negative = 1;
+    double cross =
+        (q[2 * j] - q[2 * i]) * (y - q[2 * i + 1]) - (q[2 * j + 1] - q[2 * i + 1]) * (x - q[2 * i]);
+    if (cross > 0) {
+      has_positive = 1;
+    }
+    if (cross < 0) {
+      has_negative = 1;
+    }
   }
   return !(has_positive && has_negative);
 }
@@ -216,15 +243,21 @@ static int point_in_quad(const double q[8], double x, double y) {
 int scene_layer_at(const PcbScene* s, double wx, double wy) {
   for (int i = s->layer_count - 1; i >= 0; i--) {
     Layer* layer = &s->layers[i];
-    if (!layer->visible) continue;
+    if (!layer->visible) {
+      continue;
+    }
 
     if (layer->perspective) {
-      if (point_in_quad(layer->quad, wx, wy)) return layer->id;
+      if (point_in_quad(layer->quad, wx, wy)) {
+        return layer->id;
+      }
       continue;
     }
 
     cairo_matrix_t inverse = layer->matrix;
-    if (cairo_matrix_invert(&inverse) != CAIRO_STATUS_SUCCESS) continue;
+    if (cairo_matrix_invert(&inverse) != CAIRO_STATUS_SUCCESS) {
+      continue;
+    }
     double x = wx;
     double y = wy;
     cairo_matrix_transform_point(&inverse, &x, &y);
@@ -237,29 +270,32 @@ int scene_layer_at(const PcbScene* s, double wx, double wy) {
 }
 
 void scene_set_fast(PcbScene* s, int fast) {
-  if (s != NULL) s->fast = fast;
+  if (s != NULL) {
+    s->fast = fast;
+  }
 }
 
 void scene_set_redraw_callback(PcbScene* s, void (*cb)(void* user), void* user) {
-  if (s == NULL) return;
+  if (s == NULL) {
+    return;
+  }
   loader_free(s->loader);
   s->loader = cb == NULL ? NULL : loader_create(cb, user);
 }
 
-long scene_cache_bytes(const PcbScene* s) {
-  return cache_bytes(s->cache);
-}
+long scene_cache_bytes(const PcbScene* s) { return cache_bytes(s->cache); }
 
 void scene_get_world_size(const PcbScene* s, double* w, double* h) {
   *w = 0;
   *h = 0;
-  if (s == NULL || s->overview == NULL) return;
+  if (s == NULL || s->overview == NULL) {
+    return;
+  }
   *w = picture_level_width(s->overview, 0);
   *h = picture_level_height(s->overview, 0);
 }
 
-static void paint_tile(cairo_t* cr, cairo_surface_t* tile, int x0, int y0, double scale,
-                       int fast) {
+static void paint_tile(cairo_t* cr, cairo_surface_t* tile, int x0, int y0, double scale, int fast) {
   cairo_set_source_surface(cr, tile, x0, y0);
   if (scale >= 2) {
     cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
@@ -284,16 +320,22 @@ static void draw_fallback(cairo_t* cr, PcbScene* s, const Picture* p, TileKey ke
                           Painted* painted) {
   int last = picture_level_count(p) - 1;
 
-  for (int level = key.level + 1; level <= last; level++) {
+  for (int level = key.level + 1; level <= last; ++level) {
     int shift = level - key.level;
     TileKey coarse = {key.owner, level, key.tx >> shift, key.ty >> shift};
     cairo_surface_t* tile = cache_get(s->cache, coarse);
-    if (tile == NULL) continue;
-
-    for (int i = 0; i < painted->count; i++) {
-      if (same_key(painted->keys[i], coarse)) return;
+    if (tile == NULL) {
+      continue;
     }
-    if (painted->count < MAX_PAINTED) painted->keys[painted->count++] = coarse;
+
+    for (int i = 0; i < painted->count; ++i) {
+      if (same_key(painted->keys[i], coarse)) {
+        return;
+      }
+    }
+    if (painted->count < MAX_PAINTED) {
+      painted->keys[painted->count++] = coarse;
+    }
 
     int x0, y0, x1, y1;
     picture_tile_bounds(p, level, coarse.tx, coarse.ty, &x0, &y0, &x1, &y1);
@@ -319,32 +361,40 @@ static void draw_picture(cairo_t* cr, PcbScene* s, const Picture* p, double scal
 
   double x0, y0, x1, y1;
   cairo_clip_extents(cr, &x0, &y0, &x1, &y1);
-  TileRange r = tiles_visible(x0, y0, x1, y1, picture_level_width(p, level),
-                              picture_level_height(p, level));
+  TileRange r =
+      tiles_visible(x0, y0, x1, y1, picture_level_width(p, level), picture_level_height(p, level));
 
-  if (alpha < 1) cairo_push_group(cr);
+  if (alpha < 1) {
+    cairo_push_group(cr);
+  }
 
   if (s->loader != NULL) {
     Painted painted = {{{0}}, 0};
-    for (int ty = r.ty0; ty <= r.ty1; ty++) {
-      for (int tx = r.tx0; tx <= r.tx1; tx++) {
+    for (int ty = r.ty0; ty <= r.ty1; ++ty) {
+      for (int tx = r.tx0; tx <= r.tx1; ++tx) {
         TileKey key = {picture_owner(p), level, tx, ty};
-        if (cache_get(s->cache, key) != NULL) continue;
+        if (cache_get(s->cache, key) != NULL) {
+          continue;
+        }
         loader_request(s->loader, p, key);
         draw_fallback(cr, s, p, key, &painted);
       }
     }
   }
 
-  for (int ty = r.ty0; ty <= r.ty1; ty++) {
-    for (int tx = r.tx0; tx <= r.tx1; tx++) {
+  for (int ty = r.ty0; ty <= r.ty1; ++ty) {
+    for (int tx = r.tx0; tx <= r.tx1; ++tx) {
       TileKey key = {picture_owner(p), level, tx, ty};
       cairo_surface_t* tile = cache_get(s->cache, key);
       if (tile == NULL && s->loader == NULL) {
         tile = picture_get_tile(p, key);
-        if (tile != NULL) cache_put(s->cache, key, tile);
+        if (tile != NULL) {
+          cache_put(s->cache, key, tile);
+        }
       }
-      if (tile == NULL) continue;
+      if (tile == NULL) {
+        continue;
+      }
 
       int tx0, ty0, tx1, ty1;
       picture_tile_bounds(p, level, tx, ty, &tx0, &ty0, &tx1, &ty1);
@@ -360,7 +410,9 @@ static void draw_picture(cairo_t* cr, PcbScene* s, const Picture* p, double scal
 }
 
 static void take_loaded_tiles(PcbScene* s) {
-  if (s->loader == NULL) return;
+  if (s->loader == NULL) {
+    return;
+  }
 
   TileKey key;
   cairo_surface_t* tile;
@@ -387,7 +439,9 @@ static void draw_frame(cairo_t* cr, const Layer* layer) {
 
 static void add_quad_path(cairo_t* cr, const double q[8]) {
   cairo_move_to(cr, q[0], q[1]);
-  for (int i = 1; i < 4; i++) cairo_line_to(cr, q[2 * i], q[2 * i + 1]);
+  for (int i = 1; i < 4; ++i) {
+    cairo_line_to(cr, q[2 * i], q[2 * i + 1]);
+  }
   cairo_close_path(cr);
 }
 
@@ -409,12 +463,20 @@ static int layer_on_screen(const Layer* layer, const PcbView* v, int width, int 
   double ys[4] = {0, 0, h, h};
 
   double min_x = 0, min_y = 0, max_x = 0, max_y = 0;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 4; ++i) {
     cairo_matrix_transform_point(&layer->matrix, &xs[i], &ys[i]);
-    if (i == 0 || xs[i] < min_x) min_x = xs[i];
-    if (i == 0 || xs[i] > max_x) max_x = xs[i];
-    if (i == 0 || ys[i] < min_y) min_y = ys[i];
-    if (i == 0 || ys[i] > max_y) max_y = ys[i];
+    if (i == 0 || xs[i] < min_x) {
+      min_x = xs[i];
+    }
+    if (i == 0 || xs[i] > max_x) {
+      max_x = xs[i];
+    }
+    if (i == 0 || ys[i] < min_y) {
+      min_y = ys[i];
+    }
+    if (i == 0 || ys[i] > max_y) {
+      max_y = ys[i];
+    }
   }
   return view_sees_rect(v, width, height, min_x, min_y, max_x, max_y);
 }
@@ -436,23 +498,30 @@ void scene_draw(PcbScene* s, const PcbView* v, cairo_t* cr, int width, int heigh
     draw_picture(cr, s, s->overview, v->scale, 1);
   }
 
-  for (int i = 0; i < s->layer_count; i++) {
-    if (!s->layers[i].visible) continue;
-    if (!layer_on_screen(&s->layers[i], v, width, height)) continue;
+  for (int i = 0; i < s->layer_count; ++i) {
+    if (!s->layers[i].visible) {
+      continue;
+    }
+    if (!layer_on_screen(&s->layers[i], v, width, height)) {
+      continue;
+    }
     cairo_save(cr);
     if (s->layers[i].perspective) {
       add_quad_path(cr, s->layers[i].quad);
       cairo_clip(cr);
     }
     cairo_transform(cr, &s->layers[i].matrix);
-    draw_picture(cr, s, s->layers[i].picture, layer_scale(&s->layers[i], v),
-                 s->layers[i].opacity);
+    draw_picture(cr, s, s->layers[i].picture, layer_scale(&s->layers[i], v), s->layers[i].opacity);
     cairo_restore(cr);
   }
 
-  for (int i = 0; i < s->layer_count; i++) {
-    if (!s->layers[i].visible || !s->layers[i].selected) continue;
-    if (!layer_on_screen(&s->layers[i], v, width, height)) continue;
+  for (int i = 0; i < s->layer_count; ++i) {
+    if (!s->layers[i].visible || !s->layers[i].selected) {
+      continue;
+    }
+    if (!layer_on_screen(&s->layers[i], v, width, height)) {
+      continue;
+    }
     cairo_save(cr);
     if (s->layers[i].perspective) {
       draw_quad_frame(cr, s->layers[i].quad);

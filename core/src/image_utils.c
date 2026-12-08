@@ -48,12 +48,12 @@ void draw_keypoints(PcbImage* src, const Keypoint* keypoints, int count) {
   int width = src->width;
   int height = src->height;
 
-  for (int k = 0; k < count; k++) {
+  for (int k = 0; k < count; ++k) {
     int cx = keypoints[k].x;
     int cy = keypoints[k].y;
 
-    for (int dy = -2; dy <= 2; dy++) {
-      for (int dx = -2; dx <= 2; dx++) {
+    for (int dy = -2; dy <= 2; ++dy) {
+      for (int dx = -2; dx <= 2; ++dx) {
         if (dx == 0 || dy == 0) {
           int nx = cx + dx;
           int ny = cy + dy;

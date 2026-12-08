@@ -1,12 +1,14 @@
 #include <stdio.h>
 
-#include "pcb/cache.h"
+#include "cache.h"
 
 static int failures = 0;
 
 static void check(const char* name, long got, long expected) {
   int ok = got == expected;
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+  }
   printf("%s %s: got %ld, expected %ld\n", ok ? "OK  " : "FAIL", name, got, expected);
 }
 
@@ -53,7 +55,10 @@ int main(void) {
   check("old one is gone", cache_get(tiny, a) == NULL, 1);
   cache_free(tiny);
 
-  if (failures) printf("%d FAILED\n", failures);
-  else printf("all tests passed\n");
+  if (failures) {
+    printf("%d FAILED\n", failures);
+  } else {
+    printf("all tests passed\n");
+  }
   return failures != 0;
 }

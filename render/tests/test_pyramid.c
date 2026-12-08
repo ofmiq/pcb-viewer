@@ -1,13 +1,15 @@
 #include <math.h>
 #include <stdio.h>
 
-#include "pcb/pyramid.h"
+#include "pyramid.h"
 
 static int failures = 0;
 
 static void check(const char* name, double got, double expected) {
   int ok = fabs(got - expected) < 1e-9;
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+  }
   printf("%s %s: got %f, expected %f\n", ok ? "OK  " : "FAIL", name, got, expected);
 }
 
@@ -15,9 +17,9 @@ static cairo_surface_t* make_surface(int w, int h) {
   cairo_surface_t* s = cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h);
   unsigned char* data = cairo_image_surface_get_data(s);
   int stride = cairo_image_surface_get_stride(s);
-  for (int y = 0; y < h; y++) {
+  for (int y = 0; y < h; ++y) {
     unsigned int* row = (unsigned int*)(data + y * stride);
-    for (int x = 0; x < w; x++) {
+    for (int x = 0; x < w; ++x) {
       unsigned int g = (x % 2) * 100 + (y % 2) * 50;
       row[x] = (g << 16) | (g << 8) | g;
     }
@@ -58,7 +60,10 @@ int main(void) {
 
   check("null base", pyramid_create(NULL) == NULL, 1);
 
-  if (failures) printf("%d FAILED\n", failures);
-  else printf("all tests passed\n");
+  if (failures) {
+    printf("%d FAILED\n", failures);
+  } else {
+    printf("all tests passed\n");
+  }
   return failures != 0;
 }

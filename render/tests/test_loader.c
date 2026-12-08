@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <time.h>
 
-#include "pcb/loader.h"
+#include "loader.h"
 
 static int failures = 0;
 static int notified = 0;
@@ -12,7 +12,9 @@ static pthread_mutex_t notified_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static void check(const char* name, long got, long expected) {
   int ok = got == expected;
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+  }
   printf("%s %s: got %ld, expected %ld\n", ok ? "OK  " : "FAIL", name, got, expected);
 }
 
@@ -36,8 +38,10 @@ static int notified_count(void) {
 }
 
 static int wait_for_notifications(int count) {
-  for (int i = 0; i < 5000; i++) {
-    if (notified_count() >= count) return 1;
+  for (int i = 0; i < 5000; ++i) {
+    if (notified_count() >= count) {
+      return 1;
+    }
     sleep_ms(1);
   }
   return 0;
@@ -48,8 +52,8 @@ static Picture* make_picture(int w, int h, int owner) {
 }
 
 static void request_all(Loader* l, Picture* p, int owner) {
-  for (int ty = 0; ty < 4; ty++) {
-    for (int tx = 0; tx < 6; tx++) {
+  for (int ty = 0; ty < 4; ++ty) {
+    for (int tx = 0; tx < 6; ++tx) {
       TileKey key = {owner, 0, tx, ty};
       loader_request(l, p, key);
     }
@@ -93,7 +97,10 @@ int main(void) {
   picture_free(big);
   picture_free(small);
 
-  if (failures) printf("%d FAILED\n", failures);
-  else printf("all tests passed\n");
+  if (failures) {
+    printf("%d FAILED\n", failures);
+  } else {
+    printf("all tests passed\n");
+  }
   return failures != 0;
 }

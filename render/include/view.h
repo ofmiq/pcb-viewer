@@ -2,7 +2,9 @@
 #define PCB_VIEW_H
 
 typedef struct {
-  double scale, tx, ty;
+  double scale;
+  double tx;
+  double ty;
 } PcbView;
 
 void view_fit(PcbView* v, double world_w, double world_h, int width, int height);

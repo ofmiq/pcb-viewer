@@ -3,7 +3,7 @@
 
 #include <cairo.h>
 
-#include "pcb/cache.h"
+#include "cache.h"
 
 void store_tile_path(char* out, int size, const char* dir, TileKey key);
 

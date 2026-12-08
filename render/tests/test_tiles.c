@@ -1,12 +1,14 @@
 #include <stdio.h>
 
-#include "pcb/tiles.h"
+#include "tiles.h"
 
 static int failures = 0;
 
 static void check(const char* name, int got, int expected) {
   int ok = got == expected;
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+  }
   printf("%s %s: got %d, expected %d\n", ok ? "OK  " : "FAIL", name, got, expected);
 }
 
@@ -32,7 +34,10 @@ int main(void) {
   tile_rect(2, 1, 1200, 700, &x, &y, &w, &h);
   check("last tile", x == 1024 && y == 512 && w == 176 && h == 188, 1);
 
-  if (failures) printf("%d FAILED\n", failures);
-  else printf("all tests passed\n");
+  if (failures) {
+    printf("%d FAILED\n", failures);
+  } else {
+    printf("all tests passed\n");
+  }
   return failures != 0;
 }

@@ -3,9 +3,31 @@
 
 #include <cairo.h>
 
-#include "pcb/view.h"
+#include "loader.h"
+#include "picture.h"
+#include "view.h"
 
-typedef struct PcbScene PcbScene;
+typedef struct {
+  int id;
+  Picture* picture;
+  cairo_matrix_t matrix;
+  int visible;
+  double opacity;
+  int selected;
+  int perspective;
+  double quad[8];
+} Layer;
+
+typedef struct {
+  char* cache_dir;
+  TileCache* cache;
+  Loader* loader;
+  int fast;
+  Picture* overview;
+  Layer* layers;
+  int layer_count;
+  int next_id;
+} PcbScene;
 
 PcbScene* scene_create(const char* cache_dir);
 void scene_free(PcbScene* s);
