@@ -10,7 +10,7 @@
 
 #define THRESHOLD 30
 #define RADIUS 3
-#define K 2000
+#define ORB_K 2000
 
 #define RANSAC_MAX_ITERATIONS 2000
 #define RANSAC_MIN_ITERATIONS 20
@@ -20,5 +20,8 @@
 #define RANSAC_REFIT_ROUNDS 3
 #define RANSAC_SEED 1u
 #define RANSAC_MIN_TRIPLE_AREA 10.0
+
+#define REG_WORK_WIDTH 1200
+#define REG_DETAIL_BASE_FACTOR 1.0
 
 #endif  // CORE_CONFIG_H
