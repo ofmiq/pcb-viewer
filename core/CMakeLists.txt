@@ -12,12 +12,8 @@ target_include_directories(pcb_core_lib PUBLIC
 )
 
 target_link_libraries(pcb_core_lib PUBLIC
+    pcb_build_options
     m
-)
-
-target_compile_options(pcb_core_lib PRIVATE
-    -Wall
-    -Wextra
 )
 
 add_executable(test_batch
@@ -32,31 +28,24 @@ add_executable(test_orb
     tests/test_orb.c
 )
 
-target_link_libraries(test_batch PRIVATE
-    pcb_core_lib
+set(CORE_TESTS
+    test_batch
+    test_pipeline
+    test_orb
 )
 
-target_link_libraries(test_pipeline PRIVATE
-    pcb_core_lib
-)
-
-target_link_libraries(test_orb PRIVATE
-    pcb_core_lib
-)
-
-foreach(target test_batch test_pipeline test_orb)
-    target_compile_options(${target} PRIVATE
-        -Wall
-        -Wextra
+foreach(target ${CORE_TESTS})
+    target_link_libraries(${target} PRIVATE
+        pcb_core_lib
     )
 
     set_target_properties(${target} PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}
     )
+
+    register_project_test(${target})
 endforeach()
 
 add_custom_target(core_build DEPENDS
-    test_batch
-    test_pipeline
-    test_orb
+    ${CORE_TESTS}
 )

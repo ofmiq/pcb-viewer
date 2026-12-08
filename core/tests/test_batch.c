@@ -6,7 +6,9 @@
 
 int main(void) {
   const char* filenames[] = {"high_iso_noisy.png", "reflection.png", "standard.png"};
+
   const int num_files = sizeof(filenames) / sizeof(filenames[0]);
+  int failures = 0;
 
   printf("[CORE] Starting image processing...\n\n");
 
@@ -26,46 +28,62 @@ int main(void) {
 
     // 1. Loading
     PcbImage* img = NULL;
-    double load_t = TIME_EXEC(img = image_load(input_path));
+    double load_t;
+
+    TIME_EXEC(img = image_load(input_path), load_t);
 
     if (!img) {
       printf("[CORE] Failed to load %s\n\n", input_path);
+      failures++;
       continue;
     }
 
     // 2. Downscaling
     PcbImage* downscaled_img = NULL;
-    double scale_t = TIME_EXEC(downscaled_img = preprocess_downscale(img, 1200));
+    double scale_t;
+
+    TIME_EXEC(downscaled_img = preprocess_downscale(img, 1200), scale_t);
 
     if (!downscaled_img) {
       printf("[CORE] Downscaling failed for %s\n\n", filename);
+      failures++;
       image_free(img);
       continue;
     }
 
     // 3. Saving downscaled image
-    double save_scale_t = TIME_EXEC(image_save_png(downscaled_img, scale_path));
+    double save_scale_t;
+
+    TIME_EXEC(image_save_png(downscaled_img, scale_path), save_scale_t);
 
     // 4. Grayscaling
     PcbImage* grayscaled_img = NULL;
-    double gray_t = TIME_EXEC(grayscaled_img = preprocess_grayscale(downscaled_img));
+    double gray_t;
+
+    TIME_EXEC(grayscaled_img = preprocess_grayscale(downscaled_img), gray_t);
 
     if (!grayscaled_img) {
       printf("[CORE] Grayscaling failed for %s\n\n", filename);
+      failures++;
       image_free(img);
       image_free(downscaled_img);
       continue;
     }
 
     // 5. Saving grayscaled image
-    double save_gray_t = TIME_EXEC(image_save_png(grayscaled_img, gray_path));
+    double save_gray_t;
+
+    TIME_EXEC(image_save_png(grayscaled_img, gray_path), save_gray_t);
 
     // 6. Gaussian blurring
     PcbImage* blurred_img = NULL;
-    double blur_t = TIME_EXEC(blurred_img = preprocess_gaussian_blur(grayscaled_img));
+    double blur_t;
+
+    TIME_EXEC(blurred_img = preprocess_gaussian_blur(grayscaled_img), blur_t);
 
     if (!blurred_img) {
       printf("[CORE] Blurring failed for %s\n\n", filename);
+      failures++;
       image_free(img);
       image_free(downscaled_img);
       image_free(grayscaled_img);
@@ -73,7 +91,14 @@ int main(void) {
     }
 
     // 7. Saving blurred image
-    double save_blur_t = TIME_EXEC(image_save_png(blurred_img, blur_path));
+    double save_blur_t;
+
+    TIME_EXEC(image_save_png(blurred_img, blur_path), save_blur_t);
+
+    if (!save_scale_t || !save_gray_t || !save_blur_t) {
+      printf("[CORE] Failed to save one or more processed images\n");
+      failures++;
+    }
 
     // Stats
     printf("[Load]: %.3f ms\n", load_t);
@@ -89,5 +114,10 @@ int main(void) {
   }
 
   printf("[CORE] Processing complete\n");
-  return 0;
+
+  if (failures) {
+    printf("[CORE] %d failure(s)\n", failures);
+  }
+
+  return failures != 0;
 }
