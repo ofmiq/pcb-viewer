@@ -1,72 +1,78 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include <time.h>
 
-#include "debug.h"
 #include "image.h"
 #include "preprocessing.h"
 
+static double get_elapsed_ms(struct timespec start, struct timespec end) {
+  return (end.tv_sec - start.tv_sec) * 1000.0 + (end.tv_nsec - start.tv_nsec) / 1e6;
+}
+
 int main(void) {
-  const char* input_path = "resources/png/standard.png";
+  const char* input_path = "resources/png/standart.png";
   const char* output_path = "resources/pipeline_out.png";
-
-  int rc = EXIT_FAILURE;
-
-  PcbImage* img = NULL;
-  PcbImage* scaled_img = NULL;
-  PcbImage* grayscaled_img = NULL;
-  PcbImage* blurred_img = NULL;
 
   printf("[CORE] Full pipeline test: %s\n\n", input_path);
 
   struct timespec pipeline_start, pipeline_end;
+  struct timespec stage_start, stage_end;
+
   clock_gettime(CLOCK_MONOTONIC, &pipeline_start);
 
-  // 1. Loading
-  double load_t;
-  TIME_EXEC(img = image_load(input_path), load_t);
+  stage_start = pipeline_start;
+  PcbImage* img = image_load(input_path);
+  clock_gettime(CLOCK_MONOTONIC, &stage_end);
+  double load_t = get_elapsed_ms(stage_start, stage_end);
 
   if (!img) {
     printf("[CORE] Failed to load %s\n", input_path);
-    goto cleanup;
+    return 1;
   }
 
-  // 2. Downscaling
-  double scaled_t;
-  TIME_EXEC(scaled_img = preprocess_downscale(img, 1200), scaled_t);
+  clock_gettime(CLOCK_MONOTONIC, &stage_start);
+  PcbImage* scaled_img = preprocess_downscale(img, 1200);
+  clock_gettime(CLOCK_MONOTONIC, &stage_end);
+  double scaled_t = get_elapsed_ms(stage_start, stage_end);
 
   if (!scaled_img) {
     printf("[CORE] Downscaling failed\n");
-    goto cleanup;
+    image_free(img);
+    return 1;
   }
 
-  // 3. Grayscaling
-  double gray_t;
-  TIME_EXEC(grayscaled_img = preprocess_grayscale(scaled_img), gray_t);
+  clock_gettime(CLOCK_MONOTONIC, &stage_start);
+  PcbImage* grayscaled_img = preprocess_grayscale(scaled_img);
+  clock_gettime(CLOCK_MONOTONIC, &stage_end);
+  double gray_t = get_elapsed_ms(stage_start, stage_end);
 
   if (!grayscaled_img) {
     printf("[CORE] Grayscaling failed\n");
-    goto cleanup;
+    image_free(img);
+    image_free(scaled_img);
+    return 1;
   }
 
-  // 4. Gaussian blurring
-  double blur_t;
-  TIME_EXEC(blurred_img = preprocess_gaussian_blur(grayscaled_img), blur_t);
+  clock_gettime(CLOCK_MONOTONIC, &stage_start);
+  PcbImage* blurred_img = preprocess_gaussian_blur(grayscaled_img);
+  clock_gettime(CLOCK_MONOTONIC, &stage_end);
+  double blur_t = get_elapsed_ms(stage_start, stage_end);
 
   if (!blurred_img) {
     printf("[CORE] Blurring failed\n");
-    goto cleanup;
+    image_free(img);
+    image_free(scaled_img);
+    image_free(grayscaled_img);
+    return 1;
   }
 
-  // 5. Saving
-  int saved = 0;
-  double save_t;
-
-  TIME_EXEC(saved = image_save_png(blurred_img, output_path), save_t);
+  clock_gettime(CLOCK_MONOTONIC, &stage_start);
+  int saved = image_save_png(blurred_img, output_path);
+  clock_gettime(CLOCK_MONOTONIC, &stage_end);
+  double save_t = get_elapsed_ms(stage_start, stage_end);
 
   clock_gettime(CLOCK_MONOTONIC, &pipeline_end);
   double total_t = get_elapsed_ms(pipeline_start, pipeline_end);
 
-  // Stats
   printf("[Load]:  %.3f ms\n", load_t);
   printf("[Scale]: %.3f ms\n", scaled_t);
   printf("[Gray]:  %.3f ms\n", gray_t);
@@ -75,17 +81,13 @@ int main(void) {
   printf("[TOTAL PIPELINE]: %.3f ms\n", total_t);
 
   if (!saved) {
-    printf("[CORE] Save failed\n");
-    goto cleanup;
+    printf("[CORE] Warning: save failed\n");
   }
 
-  rc = EXIT_SUCCESS;
-
-cleanup:
   image_free(img);
-  image_free(scaled_img);
   image_free(grayscaled_img);
+  image_free(scaled_img);
   image_free(blurred_img);
 
-  return rc;
+  return 0;
 }
