@@ -1,0 +1,39 @@
+#ifndef APP_H
+#define APP_H
+
+#include <gtk/gtk.h>
+
+#include "scene.h"
+
+typedef struct GuiCanvas GuiCanvas;
+typedef struct GuiFiles GuiFiles;
+typedef struct GuiLayers GuiLayers;
+typedef struct OverviewRef OverviewRef;
+
+typedef struct {
+  GtkWidget* window;
+  GtkWidget* status_label;
+  GtkWidget* spinner;
+  gboolean closing;
+
+  GuiCanvas* canvas;
+  GuiFiles* files;
+  GuiLayers* layers;
+
+  PcbScene* scene;
+  char* overview_path;
+  OverviewRef* overview;
+  guint generation;
+  int pending;
+  gint redraw_pending;
+} GuiApp;
+
+GuiApp* gui_app_new(void);
+void gui_app_free(GuiApp* app);
+
+gboolean gui_app_load_overview(GuiApp* app, const char* path);
+
+void gui_app_set_status(GuiApp* app, const char* format, ...) G_GNUC_PRINTF(2, 3);
+void gui_app_update_busy(GuiApp* app);
+
+#endif  // APP_H
