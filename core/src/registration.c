@@ -19,13 +19,19 @@ static PcbImage* work_pipeline(const PcbImage* rgb, int target_width) {
 
   if (target_width < rgb->width) {
     scaled = preprocess_downscale(rgb, target_width);
-    if (!scaled) return NULL;
+    if (!scaled) {
+      return NULL;
+    }
     src = scaled;
   }
 
   PcbImage* gray = preprocess_grayscale(src);
-  if (scaled) image_free(scaled);
-  if (!gray) return NULL;
+  if (scaled) {
+    image_free(scaled);
+  }
+  if (!gray) {
+    return NULL;
+  }
 
   PcbImage* blurred = preprocess_gaussian_blur(gray);
   image_free(gray);
@@ -45,7 +51,9 @@ static Keypoint* find_keypoints(const PcbImage* img, int* out_size) {
   int nms_size = 0;
   Keypoint* nms = nms_suppress(raw, raw_size, RADIUS, &nms_size);
   free(raw);
-  if (!nms) return NULL;
+  if (!nms) {
+    return NULL;
+  }
 
   Keypoint* top = top_k_select(nms, nms_size, ORB_K, out_size);
   free(nms);
@@ -53,10 +61,14 @@ static Keypoint* find_keypoints(const PcbImage* img, int* out_size) {
 }
 
 static int pick_best_level(const LevelResult* lr, int levels) {
-  if (!lr || levels <= 0) return -1;
+  if (!lr || levels <= 0) {
+    return -1;
+  }
   int best = 0;
   for (int i = 1; i < levels; ++i) {
-    if (lr[i].count > lr[best].count) best = i;
+    if (lr[i].count > lr[best].count) {
+      best = i;
+    }
   }
   return best;
 }
@@ -66,7 +78,9 @@ static int build_pairs(const Match* matches, int count, const Keypoint* detail_k
   for (int i = 0; i < count; ++i) {
     const int di = matches[i].train_idx;
     const int oi = matches[i].query_idx;
-    if (di < 0 || oi < 0) return -1;
+    if (di < 0 || oi < 0) {
+      return -1;
+    }
     src[i] = detail_kps[di];
     dst[i] = overview_kps[oi];
   }
@@ -75,27 +89,28 @@ static int build_pairs(const Match* matches, int count, const Keypoint* detail_k
 
 static int project(const double H[9], double x, double y, double* ox, double* oy) {
   const double w = H[6] * x + H[7] * y + H[8];
-  if (!isfinite(w) || w < 1e-9) return 0; /* точка «за камерой» */
+  if (!isfinite(w) || w < 1e-9) {
+    return 0;
+  }
   *ox = (H[0] * x + H[1] * y + H[2]) / w;
   *oy = (H[3] * x + H[4] * y + H[5]) / w;
   return isfinite(*ox) && isfinite(*oy);
 }
 
-/*
- * Годность H для Render: все углы детали проецируются, четырёхугольник выпуклый и не вырожден.
- * Это те же условия, при которых scene_add_layer (warp_quad) принимает перспективный слой.
- * Наклон и перспектива допускаются: съёмка не строго сверху.
- */
 static int homography_usable(const double H[9], int w, int h) {
   for (int i = 0; i < 9; ++i) {
-    if (!isfinite(H[i])) return 0;
+    if (!isfinite(H[i])) {
+      return 0;
+    }
   }
 
   const double xs[4] = {0, (double)w, (double)w, 0};
   const double ys[4] = {0, 0, (double)h, (double)h};
   double q[8];
   for (int i = 0; i < 4; ++i) {
-    if (!project(H, xs[i], ys[i], &q[2 * i], &q[2 * i + 1])) return 0;
+    if (!project(H, xs[i], ys[i], &q[2 * i], &q[2 * i + 1])) {
+      return 0;
+    }
   }
 
   double sign = 0.0;
@@ -104,17 +119,23 @@ static int homography_usable(const double H[9], int w, int h) {
     const int k = (i + 2) % 4;
     const double cross = (q[2 * j] - q[2 * i]) * (q[2 * k + 1] - q[2 * j + 1]) -
                          (q[2 * j + 1] - q[2 * i + 1]) * (q[2 * k] - q[2 * j]);
-    if (fabs(cross) < 1e-9) return 0;
-    if (sign == 0.0) sign = cross;
-    if (cross * sign < 0.0) return 0;
+    if (fabs(cross) < 1e-9) {
+      return 0;
+    }
+    if (sign == 0.0) {
+      sign = cross;
+    }
+    if (cross * sign < 0.0) {
+      return 0;
+    }
   }
   return 1;
 }
 
-/* ---------- общее фото ---------- */
-
 void pcb_overview_free(PcbOverview* ov) {
-  if (!ov) return;
+  if (!ov) {
+    return;
+  }
   image_free(ov->work);
   free(ov->keypoints);
   free(ov->descriptors);
@@ -122,10 +143,14 @@ void pcb_overview_free(PcbOverview* ov) {
 }
 
 PcbOverview* pcb_overview_create(const char* path) {
-  if (!path) return NULL;
+  if (!path) {
+    return NULL;
+  }
 
   PcbImage* raw = image_load(path);
-  if (!raw) return NULL;
+  if (!raw) {
+    return NULL;
+  }
 
   PcbOverview* ov = (PcbOverview*)calloc(1, sizeof(*ov));
   if (!ov) {
@@ -138,7 +163,9 @@ PcbOverview* pcb_overview_create(const char* path) {
   ov->work = work_pipeline(raw, REG_WORK_WIDTH);
   image_free(raw);
 
-  if (ov->work) ov->keypoints = find_keypoints(ov->work, &ov->count);
+  if (ov->work) {
+    ov->keypoints = find_keypoints(ov->work, &ov->count);
+  }
   if (ov->keypoints) {
     ov->descriptors = brief_compute_descriptors(ov->work, ov->keypoints, ov->count);
   }
@@ -155,12 +182,12 @@ void pcb_overview_get_size(const PcbOverview* ov, int* width, int* height) {
   *height = ov ? ov->raw_h : 0;
 }
 
-/* ---------- регистрация ---------- */
-
 int pcb_register(const PcbOverview* ov, const char* detail_path, RegistrationResult* res) {
   memset(res, 0, sizeof(*res));
   res->level = -1;
-  if (!ov || !detail_path) return -1;
+  if (!ov || !detail_path) {
+    return -1;
+  }
 
   PcbImage* raw = NULL;
   PcbImage* base = NULL;
@@ -177,52 +204,73 @@ int pcb_register(const PcbOverview* ov, const char* detail_path, RegistrationRes
   rr.iterations = 0;
 
   raw = image_load(detail_path);
-  if (!raw) return -1;
+  if (!raw) {
+    return -1;
+  }
 
   const PcbImage* base_src = raw;
   const double s0 = (double)ov->work->width / ov->raw_w;
   int base_w = (int)(raw->width * s0 * REG_DETAIL_BASE_FACTOR + 0.5);
-  if (base_w > raw->width) base_w = raw->width;
-  if (base_w < 4 * BRIEF_HALF_PATCH) goto done;
+  if (base_w > raw->width) {
+    base_w = raw->width;
+  }
+  if (base_w < 4 * BRIEF_HALF_PATCH) {
+    goto done;
+  }
 
   if (base_w < raw->width) {
     base = preprocess_downscale(raw, base_w);
-    if (!base) goto done;
+    if (!base) {
+      goto done;
+    }
     base_src = base;
   }
 
   pyramid = build_image_pyramid(base_src);
-  if (!pyramid) goto done;
+  if (!pyramid) {
+    goto done;
+  }
   features = build_feature_pyramid(pyramid);
-  if (!features) goto done;
+  if (!features) {
+    goto done;
+  }
   results = compute_levels_results(ov->keypoints, ov->descriptors, ov->count, features);
-  if (!results) goto done;
+  if (!results) {
+    goto done;
+  }
 
   const int best = pick_best_level(results, features->count);
-  if (best < 0) goto done;
+  if (best < 0) {
+    goto done;
+  }
   res->level = best;
 
   const PcbImage* level_img = pyramid->images[best];
   const int n = results[best].count;
   res->matches = n;
-  if (n < 4) goto done;
+  if (n < 4) {
+    goto done;
+  }
 
   src = (Keypoint*)malloc(sizeof(Keypoint) * (size_t)n);
   dst = (Keypoint*)malloc(sizeof(Keypoint) * (size_t)n);
   H_work = gsl_matrix_alloc(3, 3);
-  if (!src || !dst || !H_work) goto done;
+  if (!src || !dst || !H_work) {
+    goto done;
+  }
   if (build_pairs(results[best].matches, n, features->levels[best].keypoints, ov->keypoints, src,
                   dst) < 0) {
     goto done;
   }
 
   const RansacParams params = ransac_default_params();
-  if (ransac_homography(src, dst, n, &params, H_work, &rr) != 0) goto done;
+  if (ransac_homography(src, dst, n, &params, H_work, &rr) != 0) {
+    goto done;
+  }
 
   res->inliers = rr.inlier_count;
   res->rmse = rr.rmse;
 
-  /* H_full = S_o^-1 * H_work * S_d  (S_* диагональные) */
   const double so[3] = {(double)ov->work->width / ov->raw_w, (double)ov->work->height / ov->raw_h,
                         1.0};
   const double sd[3] = {(double)level_img->width / raw->width,
@@ -233,17 +281,20 @@ int pcb_register(const PcbOverview* ov, const char* detail_path, RegistrationRes
     }
   }
 
-  /* на случай H[8] != 1 */
   if (res->H[8] != 0.0 && fabs(res->H[8] - 1.0) > 1e-12) {
     const double k = res->H[8];
-    for (int i = 0; i < 9; ++i) res->H[i] /= k;
+    for (int i = 0; i < 9; ++i) {
+      res->H[i] /= k;
+    }
   }
 
   res->ok = homography_usable(res->H, raw->width, raw->height);
 
 done:
   ransac_result_free(&rr);
-  if (H_work) gsl_matrix_free(H_work);
+  if (H_work) {
+    gsl_matrix_free(H_work);
+  }
   free(src);
   free(dst);
   free_levels_results(results, features ? features->count : 0);
