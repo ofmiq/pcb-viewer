@@ -9,7 +9,7 @@ static cairo_surface_t* half_size(cairo_surface_t* src) {
     return NULL;
   }
 
-  cairo_surface_t* dst = cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h);
+  cairo_surface_t* dst = cairo_image_surface_create(cairo_image_surface_get_format(src), w, h);
   if (cairo_surface_status(dst) != CAIRO_STATUS_SUCCESS) {
     cairo_surface_destroy(dst);
     return NULL;
@@ -28,13 +28,14 @@ static cairo_surface_t* half_size(cairo_surface_t* src) {
 
     for (int x = 0; x < w; ++x) {
       unsigned int p[4] = {top[2 * x], top[2 * x + 1], bottom[2 * x], bottom[2 * x + 1]};
-      unsigned int r = 0, g = 0, b = 0;
+      unsigned int r = 0, g = 0, b = 0, a = 0;
       for (int i = 0; i < 4; ++i) {
+        a += (p[i] >> 24) & 255;
         r += (p[i] >> 16) & 255;
         g += (p[i] >> 8) & 255;
         b += p[i] & 255;
       }
-      out[x] = ((r / 4) << 16) | ((g / 4) << 8) | (b / 4);
+      out[x] = ((a / 4) << 24) | ((r / 4) << 16) | ((g / 4) << 8) | (b / 4);
     }
   }
 

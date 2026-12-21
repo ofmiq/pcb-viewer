@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "blend.h"
 #include "cache.h"
 #include "image.h"
 #include "image_surface.h"
@@ -101,7 +102,8 @@ static int find_layer(const PcbScene* s, int id) {
   return -1;
 }
 
-int scene_prepare_layer(const char* path, const double H[9], int owner, Layer* out) {
+int scene_prepare_layer_blended(const char* path, const char* overview_path, const double H[9],
+                                int owner, Layer* out) {
   if (path == NULL || H == NULL || out == NULL) {
     return 0;
   }
@@ -148,6 +150,33 @@ int scene_prepare_layer(const char* path, const double H[9], int owner, Layer* o
     cairo_matrix_init(&matrix, h[0], h[3], h[1], h[4], h[2], h[5]);
   }
 
+  if (overview_path != NULL) {
+    int sw = cairo_image_surface_get_width(surface), sh = cairo_image_surface_get_height(surface);
+    cairo_surface_t* rgba = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, sw, sh);
+    if (cairo_surface_status(rgba) != CAIRO_STATUS_SUCCESS) {
+      cairo_surface_destroy(rgba);
+      cairo_surface_destroy(surface);
+      return 0;
+    }
+    cairo_t* cr = cairo_create(rgba);
+    cairo_set_source_surface(cr, surface, 0, 0);
+    cairo_paint(cr);
+    cairo_destroy(cr);
+    cairo_surface_destroy(surface);
+    cairo_surface_t* overview = NULL;
+    if (overview_path != NULL) {
+      PcbImage* oi = image_load(overview_path);
+      if (oi != NULL) {
+        overview = pcb_image_to_cairo_surface(oi);
+        image_free(oi);
+      }
+    }
+    blend_detail(rgba, overview, &matrix, perspective ? quad : NULL);
+    if (overview != NULL) {
+      cairo_surface_destroy(overview);
+    }
+    surface = rgba;
+  }
   Picture* picture = picture_create(surface, owner, NULL);
   if (picture == NULL) {
     return 0;
@@ -162,6 +191,10 @@ int scene_prepare_layer(const char* path, const double H[9], int owner, Layer* o
   out->perspective = perspective;
   memcpy(out->quad, quad, sizeof(quad));
   return 1;
+}
+
+int scene_prepare_layer(const char* path, const double H[9], int owner, Layer* out) {
+  return scene_prepare_layer_blended(path, NULL, H, owner, out);
 }
 
 int scene_commit_layer(PcbScene* s, Layer* prepared) {
@@ -414,7 +447,9 @@ static void draw_picture(cairo_t* cr, PcbScene* s, const Picture* p, double scal
           continue;
         }
         loader_request(s->loader, p, key);
-        draw_fallback(cr, s, p, key, &painted);
+        if (p->owner == OVERVIEW_OWNER) {
+          draw_fallback(cr, s, p, key, &painted);
+        }
       }
     }
   }
@@ -435,7 +470,14 @@ static void draw_picture(cairo_t* cr, PcbScene* s, const Picture* p, double scal
 
       int tx0, ty0, tx1, ty1;
       picture_tile_bounds(p, level, tx, ty, &tx0, &ty0, &tx1, &ty1);
+      int rx, ry, rw, rh;
+      tile_rect(tx, ty, picture_level_width(p, level), picture_level_height(p, level), &rx, &ry,
+                &rw, &rh);
+      cairo_save(cr);
+      cairo_rectangle(cr, rx, ry, rw, rh);
+      cairo_clip(cr);
       paint_tile(cr, tile, tx0, ty0, scale, s->fast);
+      cairo_restore(cr);
     }
   }
 

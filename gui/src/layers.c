@@ -417,6 +417,7 @@ typedef struct {
   GuiApp* app;
   guint generation, serial;
   char* path;
+  char* overview_path;
   double H[9];
   int owner;
   Layer prepared;
@@ -427,6 +428,7 @@ static void load_job_free(gpointer data) {
   LoadJob* job = data;
   picture_free(job->prepared.picture);
   g_free(job->path);
+  g_free(job->overview_path);
   g_free(job);
 }
 
@@ -434,7 +436,7 @@ static void load_thread(GTask* task, gpointer source, gpointer data, GCancellabl
   (void)source;
   (void)cancel;
   LoadJob* job = data;
-  job->ok = scene_prepare_layer(job->path, job->H, job->owner, &job->prepared);
+  job->ok = scene_prepare_layer_blended(job->path, job->overview_path, job->H, job->owner, &job->prepared);
   g_task_return_boolean(task, job->ok);
 }
 
@@ -475,6 +477,7 @@ static void load_layer(GuiLayers* layers, GuiLayerItem* item) {
   job->generation = app->generation;
   job->serial = item->serial;
   job->path = g_strdup(item->path);
+  job->overview_path = g_strdup(app->overview_path);
   memcpy(job->H, item->result.H, sizeof(job->H));
   job->owner = app->scene->next_id++;
   layers->loading = TRUE;
@@ -530,8 +533,7 @@ static gboolean update_tick(gpointer data) {
   layers->update_source = 0;
 
   double viewport[4];
-  if (app->closing || layers->loading || app->scene == NULL ||
-      !gui_canvas_get_viewport(app->canvas, viewport)) {
+  if (app->closing || layers->loading || app->scene == NULL || !gui_canvas_get_viewport(app->canvas, viewport)) {
     return G_SOURCE_REMOVE;
   }
 

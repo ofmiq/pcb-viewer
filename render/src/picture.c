@@ -6,7 +6,7 @@
 #include "tiles.h"
 
 static cairo_surface_t* make_tile(cairo_surface_t* level, int x, int y, int w, int h) {
-  cairo_surface_t* tile = cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h);
+  cairo_surface_t* tile = cairo_image_surface_create(cairo_image_surface_get_format(level), w, h);
   if (cairo_surface_status(tile) != CAIRO_STATUS_SUCCESS) {
     cairo_surface_destroy(tile);
     return NULL;
