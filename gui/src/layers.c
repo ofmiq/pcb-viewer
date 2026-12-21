@@ -1,6 +1,7 @@
 #include "layers.h"
 
 #include <float.h>
+#include <string.h>
 
 #include "canvas.h"
 #include "gui_config.h"
@@ -412,27 +413,77 @@ static void unload_layer(GuiLayers* layers, GuiLayerItem* item) {
   gui_canvas_queue_redraw(layers->app->canvas);
 }
 
+typedef struct {
+  GuiApp* app;
+  guint generation, serial;
+  char* path;
+  double H[9];
+  int owner;
+  Layer prepared;
+  gboolean ok;
+} LoadJob;
+
+static void load_job_free(gpointer data) {
+  LoadJob* job = data;
+  picture_free(job->prepared.picture);
+  g_free(job->path);
+  g_free(job);
+}
+
+static void load_thread(GTask* task, gpointer source, gpointer data, GCancellable* cancel) {
+  (void)source;
+  (void)cancel;
+  LoadJob* job = data;
+  job->ok = scene_prepare_layer(job->path, job->H, job->owner, &job->prepared);
+  g_task_return_boolean(task, job->ok);
+}
+
+static void load_done(GObject* source, GAsyncResult* result, gpointer data) {
+  (void)source;
+  LoadJob* job = data;
+  GuiApp* app = job->app;
+  g_task_propagate_boolean(G_TASK(result), NULL);
+  if (!app->closing && job->generation == app->generation) {
+    GuiLayers* layers = app->layers;
+    layers->loading = FALSE;
+    GuiLayerItem* item = gui_layers_find(layers, job->serial);
+    if (item != NULL && item->visible && item->state == LAYER_REGISTERED && item->id < 0) {
+      int id = job->ok ? scene_commit_layer(app->scene, &job->prepared) : -1;
+      if (id < 0) {
+        item->state = LAYER_FAILED;
+        gui_app_set_status(app, "Render rejected layer: %s", item->name);
+      } else {
+        item->id = id;
+        scene_set_layer_order(app->scene, id, scene_position(layers, item));
+        scene_set_layer_visible(app->scene, id, item->visible);
+        scene_set_layer_opacity(app->scene, id, item->opacity);
+        scene_set_layer_selected(app->scene, id, selected_layer(layers) == item);
+        gui_app_set_status(app, "Loaded %s", item->name);
+      }
+      refresh_list(layers);
+      gui_canvas_queue_redraw(app->canvas);
+    }
+    gui_layers_request_update(layers);
+  }
+  app->active_tasks--;
+}
+
 static void load_layer(GuiLayers* layers, GuiLayerItem* item) {
   GuiApp* app = layers->app;
-
-  int id = scene_add_layer(app->scene, item->path, item->result.H);
-  if (id < 0) {
-    item->state = LAYER_FAILED;
-    gui_app_set_status(app, "Render rejected layer: %s", item->name);
-    refresh_list(layers);
-    return;
-  }
-
-  item->id = id;
-  scene_set_layer_order(app->scene, id, scene_position(layers, item));
-  scene_set_layer_visible(app->scene, id, item->visible);
-  scene_set_layer_opacity(app->scene, id, item->opacity);
-  if (selected_layer(layers) == item) {
-    scene_set_layer_selected(app->scene, id, 1);
-  }
-  gui_app_set_status(app, "Loaded %s (%d layers in the scene)", item->name, loaded_count(layers));
-  refresh_list(layers);
-  gui_canvas_queue_redraw(app->canvas);
+  LoadJob* job = g_new0(LoadJob, 1);
+  job->app = app;
+  job->generation = app->generation;
+  job->serial = item->serial;
+  job->path = g_strdup(item->path);
+  memcpy(job->H, item->result.H, sizeof(job->H));
+  job->owner = app->scene->next_id++;
+  layers->loading = TRUE;
+  app->active_tasks++;
+  gui_app_set_status(app, "Loading %s...", item->name);
+  GTask* task = g_task_new(NULL, NULL, load_done, job);
+  g_task_set_task_data(task, job, load_job_free);
+  g_task_run_in_thread(task, load_thread);
+  g_object_unref(task);
 }
 
 static GuiLayerItem* pick_candidate(const GuiLayers* layers, const double load_rect[4],
@@ -479,7 +530,8 @@ static gboolean update_tick(gpointer data) {
   layers->update_source = 0;
 
   double viewport[4];
-  if (app->closing || app->scene == NULL || !gui_canvas_get_viewport(app->canvas, viewport)) {
+  if (app->closing || layers->loading || app->scene == NULL ||
+      !gui_canvas_get_viewport(app->canvas, viewport)) {
     return G_SOURCE_REMOVE;
   }
 

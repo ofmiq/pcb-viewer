@@ -29,6 +29,7 @@ struct GuiLayers {
   guint next_serial;
   guint update_source;
   guint announced;
+  gboolean loading;
 };
 
 GuiLayers* gui_layers_new(GuiApp* app);

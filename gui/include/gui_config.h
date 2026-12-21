@@ -1,7 +1,7 @@
 #ifndef GUI_CONFIG_H
 #define GUI_CONFIG_H
 
-#define USE_DISK_CACHE 1
+#define USE_DISK_CACHE 0
 #define CACHE_SUBDIR "pcb-viewer"
 
 #define ZOOM_STEP 1.15

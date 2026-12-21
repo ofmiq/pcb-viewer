@@ -29,6 +29,9 @@ typedef struct {
   gboolean register_busy;
   gboolean zoom_pending;
   int pending;
+  int active_tasks;
+  guint overview_request;
+  gboolean overview_loading;
   gint redraw_pending;
 } GuiApp;
 

@@ -113,7 +113,7 @@ static void on_details_chosen(GObject* source, GAsyncResult* result, gpointer us
 }
 
 void gui_dialog_add_details(GuiApp* app) {
-  if (app->overview_path == NULL) {
+  if (app->overview_loading || app->overview_path == NULL) {
     gui_app_set_status(app, "Please open an overview image first");
     return;
   }
@@ -167,7 +167,7 @@ static void on_details_folder_chosen(GObject* source, GAsyncResult* result, gpoi
 }
 
 void gui_dialog_add_details_folder(GuiApp* app) {
-  if (app->overview_path == NULL) {
+  if (app->overview_loading || app->overview_path == NULL) {
     gui_app_set_status(app, "Please open an overview image first");
     return;
   }

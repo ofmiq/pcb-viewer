@@ -104,6 +104,10 @@ int loader_request(Loader* l, const Picture* p, TileKey key) {
     known = same_key(l->jobs[i].key, key);
   }
 
+  for (int i = 0; i < l->done_count && !known; ++i) {
+    known = same_key(l->done[i].key, key);
+  }
+
   int added = 0;
   if (!known) {
     if (l->job_count == l->job_capacity) {

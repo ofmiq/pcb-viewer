@@ -150,6 +150,7 @@ static void on_register_done(GObject* source, GAsyncResult* result, gpointer use
     update_pending(app);
     pump(app);
   }
+  app->active_tasks--;
   register_job_free(job);
 }
 
@@ -182,6 +183,7 @@ static void pump(GuiApp* app) {
   update_pending(app);
   gui_app_set_status(app, "Registering %s...", item->name);
 
+  app->active_tasks++;
   GTask* task = g_task_new(NULL, NULL, on_register_done, job);
   g_task_set_task_data(task, job, NULL);
   g_task_run_in_thread(task, register_thread);

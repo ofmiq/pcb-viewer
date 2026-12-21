@@ -32,7 +32,12 @@ typedef struct {
 PcbScene* scene_create(const char* cache_dir);
 void scene_free(PcbScene* s);
 
+Picture* scene_prepare_overview(const char* path);
+void scene_commit_overview(PcbScene* s, Picture* picture);
 int scene_set_overview(PcbScene* s, const char* path);
+
+int scene_prepare_layer(const char* path, const double H[9], int owner, Layer* out);
+int scene_commit_layer(PcbScene* s, Layer* prepared);
 
 int scene_add_layer(PcbScene* s, const char* path, const double H[9]);
 

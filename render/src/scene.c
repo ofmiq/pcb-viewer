@@ -48,29 +48,44 @@ void scene_free(PcbScene* s) {
   free(s);
 }
 
-int scene_set_overview(PcbScene* s, const char* path) {
-  if (s == NULL || path == NULL) {
-    return -1;
+Picture* scene_prepare_overview(const char* path) {
+  if (path == NULL) {
+    return NULL;
   }
-
   PcbImage* img = image_load(path);
   if (img == NULL) {
-    return -1;
+    return NULL;
   }
-
   cairo_surface_t* surface = pcb_image_to_cairo_surface(img);
   image_free(img);
   if (surface == NULL) {
-    return -1;
+    return NULL;
   }
+  return picture_create(surface, OVERVIEW_OWNER, NULL);
+}
 
+void scene_commit_overview(PcbScene* s, Picture* picture) {
+  if (s == NULL || picture == NULL) {
+    return;
+  }
   if (s->loader != NULL) {
     loader_cancel_owner(s->loader, OVERVIEW_OWNER);
   }
   picture_free(s->overview);
   cache_remove_owner(s->cache, OVERVIEW_OWNER);
-  s->overview = picture_create(surface, OVERVIEW_OWNER, s->cache_dir);
-  return s->overview == NULL ? -1 : 0;
+  s->overview = picture;
+}
+
+int scene_set_overview(PcbScene* s, const char* path) {
+  if (s == NULL) {
+    return -1;
+  }
+  Picture* picture = scene_prepare_overview(path);
+  if (picture == NULL) {
+    return -1;
+  }
+  scene_commit_overview(s, picture);
+  return 0;
 }
 
 static int photo_width(const Layer* layer) { return picture_level_width(layer->picture, 0); }
@@ -86,12 +101,12 @@ static int find_layer(const PcbScene* s, int id) {
   return -1;
 }
 
-int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
-  if (s == NULL || path == NULL || H == NULL) {
-    return -1;
+int scene_prepare_layer(const char* path, const double H[9], int owner, Layer* out) {
+  if (path == NULL || H == NULL || out == NULL) {
+    return 0;
   }
   if (H[8] == 0) {
-    return -1;
+    return 0;
   }
 
   double h[9];
@@ -101,12 +116,12 @@ int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
 
   int perspective = !warp_is_affine(h);
   if (!perspective && h[0] * h[4] - h[1] * h[3] == 0) {
-    return -1;
+    return 0;
   }
 
   PcbImage* img = image_load(path);
   if (img == NULL) {
-    return -1;
+    return 0;
   }
 
   cairo_surface_t* surface = pcb_image_to_cairo_surface(img);
@@ -114,7 +129,7 @@ int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
   int photo_h = img->height;
   image_free(img);
   if (surface == NULL) {
-    return -1;
+    return 0;
   }
 
   cairo_matrix_t matrix;
@@ -126,37 +141,59 @@ int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
     }
     cairo_surface_destroy(surface);
     if (warped == NULL) {
-      return -1;
+      return 0;
     }
     surface = warped;
   } else {
     cairo_matrix_init(&matrix, h[0], h[3], h[1], h[4], h[2], h[5]);
   }
 
-  Picture* picture = picture_create(surface, s->next_id, s->cache_dir);
+  Picture* picture = picture_create(surface, owner, NULL);
   if (picture == NULL) {
-    return -1;
+    return 0;
   }
 
+  out->id = owner;
+  out->picture = picture;
+  out->matrix = matrix;
+  out->visible = 1;
+  out->opacity = 1;
+  out->selected = 0;
+  out->perspective = perspective;
+  memcpy(out->quad, quad, sizeof(quad));
+  return 1;
+}
+
+int scene_commit_layer(PcbScene* s, Layer* prepared) {
+  if (s == NULL || prepared == NULL || prepared->picture == NULL ||
+      find_layer(s, prepared->id) >= 0) {
+    return -1;
+  }
   Layer* bigger = realloc(s->layers, (s->layer_count + 1) * sizeof(Layer));
   if (bigger == NULL) {
-    picture_free(picture);
     return -1;
   }
   s->layers = bigger;
+  s->layers[s->layer_count++] = *prepared;
+  prepared->picture = NULL;
+  return prepared->id;
+}
 
-  Layer* layer = &s->layers[s->layer_count];
-  layer->id = s->next_id;
-  layer->picture = picture;
-  layer->matrix = matrix;
-  layer->visible = 1;
-  layer->opacity = 1;
-  layer->selected = 0;
-  layer->perspective = perspective;
-  memcpy(layer->quad, quad, sizeof(quad));
-
-  s->layer_count++;
-  return s->next_id++;
+int scene_add_layer(PcbScene* s, const char* path, const double H[9]) {
+  if (s == NULL) {
+    return -1;
+  }
+  Layer layer = {0};
+  int id = s->next_id;
+  if (!scene_prepare_layer(path, H, id, &layer)) {
+    return -1;
+  }
+  int result = scene_commit_layer(s, &layer);
+  picture_free(layer.picture);
+  if (result >= 0) {
+    s->next_id++;
+  }
+  return result;
 }
 
 void scene_remove_layer(PcbScene* s, int id) {
