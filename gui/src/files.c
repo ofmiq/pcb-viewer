@@ -6,7 +6,7 @@ static gboolean is_image_name(const char* name) {
   static const char* const kSuffixes[] = {".png", ".jpg", ".jpeg"};
   char* lower = g_ascii_strdown(name, -1);
   gboolean result = FALSE;
-  for (guint i = 0; i < G_N_ELEMENTS(kSuffixes) && !result; i++) {
+  for (guint i = 0; i < G_N_ELEMENTS(kSuffixes) && !result; ++i) {
     result = g_str_has_suffix(lower, kSuffixes[i]);
   }
   g_free(lower);
@@ -91,7 +91,7 @@ void gui_files_set_folder(GuiFiles* files, const char* folder_path) {
   g_dir_close(dir);
   g_ptr_array_sort(names, compare_names);
 
-  for (guint i = 0; i < names->len; i++) {
+  for (guint i = 0; i < names->len; ++i) {
     GtkWidget* label = gtk_label_new(g_ptr_array_index(names, i));
     gtk_label_set_xalign(GTK_LABEL(label), 0.0);
     gtk_widget_set_margin_start(label, 8);

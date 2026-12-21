@@ -1,5 +1,5 @@
-#ifndef CONFIG_H
-#define CONFIG_H
+#ifndef GUI_CONFIG_H
+#define GUI_CONFIG_H
 
 #define USE_DISK_CACHE 1
 #define CACHE_SUBDIR "pcb-viewer"
@@ -10,4 +10,14 @@
 
 #define SIDEBAR_WIDTH 260
 
-#endif  // CONFIG_H
+#define FIRST_DETAIL_FILL 0.9
+
+#define LOAD_MARGIN 0.25
+#define KEEP_MARGIN 1.0
+#define MAX_LOADED_LAYERS 8
+#define LAZY_DELAY_MS 120
+#define LAZY_STEP_MS 40
+
+#define PROJECT_SUBDIR "projects"
+
+#endif  // GUI_CONFIG_H

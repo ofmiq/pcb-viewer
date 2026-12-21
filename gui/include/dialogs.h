@@ -6,5 +6,6 @@
 void gui_dialog_open_overview(GuiApp* app);
 void gui_dialog_open_folder(GuiApp* app);
 void gui_dialog_add_details(GuiApp* app);
+void gui_dialog_add_details_folder(GuiApp* app);
 
 #endif  // DIALOGS_H

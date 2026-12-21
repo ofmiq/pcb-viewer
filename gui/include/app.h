@@ -9,6 +9,7 @@ typedef struct GuiCanvas GuiCanvas;
 typedef struct GuiFiles GuiFiles;
 typedef struct GuiLayers GuiLayers;
 typedef struct OverviewRef OverviewRef;
+typedef struct Project Project;
 
 typedef struct {
   GtkWidget* window;
@@ -24,6 +25,9 @@ typedef struct {
   char* overview_path;
   OverviewRef* overview;
   guint generation;
+  Project* project;
+  gboolean register_busy;
+  gboolean zoom_pending;
   int pending;
   gint redraw_pending;
 } GuiApp;

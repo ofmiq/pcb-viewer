@@ -1,17 +1,34 @@
 #include "registration.h"
 
-#include <gsl/gsl_linalg.h>
+#include <gsl/gsl_matrix.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "core_config.h"
+#include "corners.h"
 #include "feature_pyramid.h"
+#include "image.h"
 #include "image_pyramid.h"
 #include "levels_results.h"
 #include "matching.h"
 #include "preprocessing.h"
 #include "ransac.h"
+
+#ifndef REG_WORK_WIDTH
+#define REG_WORK_WIDTH 1200
+#endif
+#ifndef REG_DETAIL_BASE_FACTOR
+#define REG_DETAIL_BASE_FACTOR 1.0
+#endif
+
+struct PcbOverview {
+  int raw_w, raw_h;
+  PcbImage* work;
+  Keypoint* keypoints;
+  int count;
+  Descriptor* descriptors;
+};
 
 static PcbImage* work_pipeline(const PcbImage* rgb, int target_width) {
   PcbImage* scaled = NULL;
@@ -207,6 +224,8 @@ int pcb_register(const PcbOverview* ov, const char* detail_path, RegistrationRes
   if (!raw) {
     return -1;
   }
+  res->detail_w = raw->width;
+  res->detail_h = raw->height;
 
   const PcbImage* base_src = raw;
   const double s0 = (double)ov->work->width / ov->raw_w;

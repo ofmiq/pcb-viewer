@@ -22,6 +22,11 @@ static void on_add_details_clicked(GtkButton* button, gpointer user_data) {
   gui_dialog_add_details(user_data);
 }
 
+static void on_add_folder_clicked(GtkButton* button, gpointer user_data) {
+  (void)button;
+  gui_dialog_add_details_folder(user_data);
+}
+
 static void on_window_destroy(GtkWidget* widget, gpointer user_data) {
   (void)widget;
   GuiApp* app = user_data;
@@ -91,6 +96,8 @@ static void build_window(GuiApp* app, GtkApplication* gtk_app) {
                     G_CALLBACK(on_open_folder_clicked), app);
   add_header_button(header, "list-add-symbolic", "Add detail images (registration)",
                     G_CALLBACK(on_add_details_clicked), app);
+  add_header_button(header, "view-grid-symbolic", "Add all images from a folder as details",
+                    G_CALLBACK(on_add_folder_clicked), app);
 
   app->canvas = gui_canvas_new(app);
   app->files = gui_files_new(app);

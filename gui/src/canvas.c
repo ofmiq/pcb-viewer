@@ -35,6 +35,25 @@ static gboolean get_world_size(const GuiCanvas* canvas, double* width, double* h
   return *width > 0.0 && *height > 0.0;
 }
 
+static void apply_target(GuiCanvas* canvas, double world_w, double world_h, int width, int height) {
+  const double rect_w = canvas->target[2] - canvas->target[0];
+  const double rect_h = canvas->target[3] - canvas->target[1];
+  if (rect_w <= 0.0 || rect_h <= 0.0) {
+    return;
+  }
+
+  double min_zoom = MIN((double)width / world_w, (double)height / world_h);
+  double scale = FIRST_DETAIL_FILL * MIN(width / rect_w, height / rect_h);
+  canvas->view.scale = CLAMP(scale, min_zoom, MAX_ZOOM);
+
+  double center_x = (canvas->target[0] + canvas->target[2]) / 2.0;
+  double center_y = (canvas->target[1] + canvas->target[3]) / 2.0;
+  double now_x, now_y;
+  view_screen_to_world(&canvas->view, width / 2.0, height / 2.0, &now_x, &now_y);
+  view_pan(&canvas->view, (now_x - center_x) * canvas->view.scale,
+           (now_y - center_y) * canvas->view.scale);
+}
+
 static void on_draw(GtkDrawingArea* area, cairo_t* cr, int width, int height, gpointer user_data) {
   (void)area;
 
@@ -48,8 +67,14 @@ static void on_draw(GtkDrawingArea* area, cairo_t* cr, int width, int height, gp
     view_fit(&canvas->view, world_w, world_h, width, height);
     canvas->fitted = TRUE;
   }
+  if (canvas->has_target) {
+    apply_target(canvas, world_w, world_h, width, height);
+    canvas->has_target = FALSE;
+  }
   view_clamp(&canvas->view, world_w, world_h, width, height);
   scene_draw(canvas->app->scene, &canvas->view, cr, width, height);
+
+  gui_layers_request_update(canvas->app->layers);
 }
 
 static void on_motion(GtkEventControllerMotion* controller, double x, double y,
@@ -201,5 +226,39 @@ void gui_canvas_reset_view(GuiCanvas* canvas) {
     return;
   }
   canvas->fitted = FALSE;
+  canvas->has_target = FALSE;
   gui_canvas_queue_redraw(canvas);
+}
+
+void gui_canvas_zoom_to_rect(GuiCanvas* canvas, double x0, double y0, double x1, double y1) {
+  if (canvas == NULL) {
+    return;
+  }
+  canvas->target[0] = x0;
+  canvas->target[1] = y0;
+  canvas->target[2] = x1;
+  canvas->target[3] = y1;
+  canvas->has_target = TRUE;
+  canvas->fitted = TRUE;
+  gui_canvas_queue_redraw(canvas);
+}
+
+gboolean gui_canvas_get_viewport(const GuiCanvas* canvas, double out[4]) {
+  if (canvas == NULL || canvas->area == NULL || !canvas->fitted) {
+    return FALSE;
+  }
+  int width = gtk_widget_get_width(canvas->area);
+  int height = gtk_widget_get_height(canvas->area);
+  if (width <= 0 || height <= 0) {
+    return FALSE;
+  }
+
+  double x0, y0, x1, y1;
+  view_screen_to_world(&canvas->view, 0.0, 0.0, &x0, &y0);
+  view_screen_to_world(&canvas->view, width, height, &x1, &y1);
+  out[0] = MIN(x0, x1);
+  out[1] = MIN(y0, y1);
+  out[2] = MAX(x0, x1);
+  out[3] = MAX(y0, y1);
+  return TRUE;
 }

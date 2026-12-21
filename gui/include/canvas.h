@@ -8,6 +8,8 @@ struct GuiCanvas {
   GtkWidget* area;
   PcbView view;
   gboolean fitted;
+  gboolean has_target;
+  double target[4];
   double mouse_x;
   double mouse_y;
   double last_drag_x;
@@ -21,5 +23,9 @@ GtkWidget* gui_canvas_widget(const GuiCanvas* canvas);
 
 void gui_canvas_queue_redraw(GuiCanvas* canvas);
 void gui_canvas_reset_view(GuiCanvas* canvas);
+
+void gui_canvas_zoom_to_rect(GuiCanvas* canvas, double x0, double y0, double x1, double y1);
+
+gboolean gui_canvas_get_viewport(const GuiCanvas* canvas, double out[4]);
 
 #endif  // CANVAS_H

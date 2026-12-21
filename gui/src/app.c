@@ -6,6 +6,7 @@
 #include "files.h"
 #include "gui_config.h"
 #include "layers.h"
+#include "project.h"
 #include "register.h"
 
 static gboolean redraw_idle(gpointer data) {
@@ -51,6 +52,7 @@ void gui_app_free(GuiApp* app) {
   gui_files_free(app->files);
   gui_canvas_free(app->canvas);
   overview_ref_release(app->overview);
+  project_free(app->project);
   g_free(app->overview_path);
   g_free(app);
 }
@@ -63,10 +65,16 @@ gboolean gui_app_load_overview(GuiApp* app, const char* path) {
 
   gui_layers_clear(app->layers);
   app->generation++;
+  app->register_busy = FALSE;
+  app->zoom_pending = FALSE;
+  app->pending = 0;
+  gui_app_update_busy(app);
   overview_ref_release(app->overview);
   app->overview = NULL;
   g_free(app->overview_path);
   app->overview_path = g_strdup(path);
+  project_free(app->project);
+  app->project = project_open(path);
 
   gui_canvas_reset_view(app->canvas);
 
