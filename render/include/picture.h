@@ -18,6 +18,7 @@ typedef struct {
 
 Picture* picture_create(cairo_surface_t* base, int owner, const char* dir);
 void picture_free(Picture* p);
+void picture_enable_disk(Picture* p, const char* dir);
 
 int picture_owner(const Picture* p);
 int picture_level_count(const Picture* p);

@@ -75,6 +75,7 @@ void scene_commit_overview(PcbScene* s, Picture* picture) {
   picture_free(s->overview);
   cache_remove_owner(s->cache, OVERVIEW_OWNER);
   s->overview = picture;
+  picture_enable_disk(picture, s->cache_dir);
 }
 
 int scene_set_overview(PcbScene* s, const char* path) {
@@ -207,6 +208,7 @@ int scene_commit_layer(PcbScene* s, Layer* prepared) {
     return -1;
   }
   s->layers = bigger;
+  picture_enable_disk(prepared->picture, s->cache_dir);
   s->layers[s->layer_count++] = *prepared;
   prepared->picture = NULL;
   return prepared->id;
@@ -367,6 +369,7 @@ void scene_get_world_size(const PcbScene* s, double* w, double* h) {
 
 static void paint_tile(cairo_t* cr, cairo_surface_t* tile, int x0, int y0, double scale, int fast) {
   cairo_set_source_surface(cr, tile, x0, y0);
+  cairo_pattern_set_extend(cairo_get_source(cr), CAIRO_EXTEND_PAD);
   if (scale >= 2) {
     cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
   } else if (fast) {
@@ -375,21 +378,11 @@ static void paint_tile(cairo_t* cr, cairo_surface_t* tile, int x0, int y0, doubl
   cairo_paint(cr);
 }
 
-#define MAX_PAINTED 64
-
-typedef struct {
-  TileKey keys[MAX_PAINTED];
-  int count;
-} Painted;
-
-static int same_key(TileKey a, TileKey b) {
-  return a.owner == b.owner && a.level == b.level && a.tx == b.tx && a.ty == b.ty;
-}
-
-static void draw_fallback(cairo_t* cr, PcbScene* s, const Picture* p, TileKey key,
-                          Painted* painted) {
+static void draw_fallback(cairo_t* cr, PcbScene* s, const Picture* p, TileKey key) {
   int last = picture_level_count(p) - 1;
-
+  int rx, ry, rw, rh;
+  tile_rect(key.tx, key.ty, picture_level_width(p, key.level), picture_level_height(p, key.level),
+            &rx, &ry, &rw, &rh);
   for (int level = key.level + 1; level <= last; ++level) {
     int shift = level - key.level;
     TileKey coarse = {key.owner, level, key.tx >> shift, key.ty >> shift};
@@ -397,25 +390,17 @@ static void draw_fallback(cairo_t* cr, PcbScene* s, const Picture* p, TileKey ke
     if (tile == NULL) {
       continue;
     }
-
-    for (int i = 0; i < painted->count; ++i) {
-      if (same_key(painted->keys[i], coarse)) {
-        return;
-      }
-    }
-    if (painted->count < MAX_PAINTED) {
-      painted->keys[painted->count++] = coarse;
-    }
-
     int x0, y0, x1, y1;
     picture_tile_bounds(p, level, coarse.tx, coarse.ty, &x0, &y0, &x1, &y1);
     cairo_save(cr);
+    cairo_set_antialias(cr, CAIRO_ANTIALIAS_NONE);
+    cairo_rectangle(cr, rx, ry, rw, rh);
+    cairo_clip(cr);
     cairo_scale(cr, 1 << shift, 1 << shift);
-    paint_tile(cr, tile, x0, y0, 1, 0);
+    paint_tile(cr, tile, x0, y0, 1, s->fast);
     cairo_restore(cr);
     return;
   }
-
   if (last > key.level) {
     TileKey whole = {key.owner, last, 0, 0};
     loader_request(s->loader, p, whole);
@@ -439,7 +424,6 @@ static void draw_picture(cairo_t* cr, PcbScene* s, const Picture* p, double scal
   }
 
   if (s->loader != NULL) {
-    Painted painted = {{{0}}, 0};
     for (int ty = r.ty0; ty <= r.ty1; ++ty) {
       for (int tx = r.tx0; tx <= r.tx1; ++tx) {
         TileKey key = {picture_owner(p), level, tx, ty};
@@ -447,9 +431,7 @@ static void draw_picture(cairo_t* cr, PcbScene* s, const Picture* p, double scal
           continue;
         }
         loader_request(s->loader, p, key);
-        if (p->owner == OVERVIEW_OWNER) {
-          draw_fallback(cr, s, p, key, &painted);
-        }
+        draw_fallback(cr, s, p, key);
       }
     }
   }
@@ -474,6 +456,7 @@ static void draw_picture(cairo_t* cr, PcbScene* s, const Picture* p, double scal
       tile_rect(tx, ty, picture_level_width(p, level), picture_level_height(p, level), &rx, &ry,
                 &rw, &rh);
       cairo_save(cr);
+      cairo_set_antialias(cr, CAIRO_ANTIALIAS_NONE);
       cairo_rectangle(cr, rx, ry, rw, rh);
       cairo_clip(cr);
       paint_tile(cr, tile, tx0, ty0, scale, s->fast);

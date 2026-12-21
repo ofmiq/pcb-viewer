@@ -105,6 +105,21 @@ Picture* picture_create(cairo_surface_t* base, int owner, const char* dir) {
   return p;
 }
 
+void picture_enable_disk(Picture* p, const char* dir) {
+  if (p == NULL || dir == NULL || p->pyramid == NULL) {
+    return;
+  }
+  p->dir = dir;
+  store_remove_owner(dir, p->owner);
+  if (save_all_tiles(p)) {
+    pyramid_free(p->pyramid);
+    p->pyramid = NULL;
+  } else {
+    store_remove_owner(dir, p->owner);
+    p->dir = NULL;
+  }
+}
+
 void picture_free(Picture* p) {
   if (p == NULL) {
     return;

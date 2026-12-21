@@ -58,7 +58,9 @@ int store_save(const char* dir, TileKey key, cairo_surface_t* tile) {
   cairo_surface_flush(tile);
   unsigned char* data = cairo_image_surface_get_data(tile);
 
-  int ok = fwrite(&w, sizeof(int), 1, f) == 1 && fwrite(&h, sizeof(int), 1, f) == 1;
+  int format = (int)cairo_image_surface_get_format(tile);
+  int ok = fwrite(&w, sizeof(int), 1, f) == 1 && fwrite(&h, sizeof(int), 1, f) == 1 &&
+           fwrite(&format, sizeof(int), 1, f) == 1;
   for (int y = 0; ok && y < h; ++y) {
     ok = fwrite(data + y * stride, 4, w, f) == (size_t)w;
   }
@@ -82,14 +84,16 @@ cairo_surface_t* store_load(const char* dir, TileKey key) {
     return NULL;
   }
 
-  int w, h;
-  if (fread(&w, sizeof(int), 1, f) != 1 || fread(&h, sizeof(int), 1, f) != 1 || w < 1 || h < 1 ||
+  int w, h, format;
+  if (fread(&w, sizeof(int), 1, f) != 1 || fread(&h, sizeof(int), 1, f) != 1 ||
+      fread(&format, sizeof(int), 1, f) != 1 ||
+      (format != CAIRO_FORMAT_RGB24 && format != CAIRO_FORMAT_ARGB32) || w < 1 || h < 1 ||
       w > MAX_TILE_SIDE || h > MAX_TILE_SIDE) {
     fclose(f);
     return NULL;
   }
 
-  cairo_surface_t* tile = cairo_image_surface_create(CAIRO_FORMAT_RGB24, w, h);
+  cairo_surface_t* tile = cairo_image_surface_create((cairo_format_t)format, w, h);
   if (cairo_surface_status(tile) != CAIRO_STATUS_SUCCESS) {
     cairo_surface_destroy(tile);
     fclose(f);
