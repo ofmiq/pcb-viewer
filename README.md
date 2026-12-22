@@ -24,3 +24,53 @@ The project focuses on image registration and large-image visualization, providi
 - **Numerical computations:** GNU Scientific Library (GSL)
 - **Concurrency:** POSIX Threads
 - **Image processing:** ORB, BRIEF, image pyramids, RANSAC
+
+## Dependencies
+
+- GCC (C99)
+- CMake
+- GNU Make
+- pkg-config
+- GTK4
+- Cairo
+- GNU Scientific Library (GSL)
+- POSIX Threads
+
+## Build & Run
+
+**Release (default)**
+
+Builds only the application. Tests and demo are excluded.
+
+```bash
+cmake -S . -B build_release -DCMAKE_BUILD_TYPE=Release
+cmake --build build_release -j$(nproc)
+./build_release/gui/pcb_viewer
+```
+
+**Debug**
+
+Builds the application, all test executables, and `render_demo`.
+
+```bash
+cmake -S . -B build_debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build_debug -j$(nproc)
+./build_debug/gui/pcb_viewer
+```
+
+**Run tests (Debug only)**
+
+```bash
+ctest --test-dir build_debug --output-on-failure
+```
+
+**Optional sanitizers (AddressSanitizer + UBSan, Debug only)**
+
+```bash
+cmake -S . -B build_asan \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DPCB_ENABLE_SANITIZERS=ON
+
+cmake --build build_asan -j$(nproc)
+ctest --test-dir build_asan --output-on-failure
+```
