@@ -1,0 +1,82 @@
+\doxysection{preprocessing.\+c File Reference}
+\hypertarget{preprocessing_8c}{}\label{preprocessing_8c}\index{preprocessing.c@{preprocessing.c}}
+
+
+Image processing and feature-\/based registration implementation.  
+
+
+{\ttfamily \#include "{}preprocessing.\+h"{}}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{preprocessing_8c_a1b74f3030453781b5ff16d9071854092}{preprocess\+\_\+grayscale}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}src)
+\begin{DoxyCompactList}\small\item\em Convert an image to grayscale for feature extraction. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{preprocessing_8c_a0cd40f8a3c7edbb84f11fa711023e6a2}{preprocess\+\_\+downscale}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}src, const int target\+\_\+width)
+\begin{DoxyCompactList}\small\item\em Resize an image to the requested width. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{preprocessing_8c_ae5bbe9e4ecfb89dece22a9e5f68bd589}{preprocess\+\_\+gaussian\+\_\+blur}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}src)
+\begin{DoxyCompactList}\small\item\em Apply Gaussian smoothing to an image. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image processing and feature-\/based registration implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{preprocessing_8c_a0cd40f8a3c7edbb84f11fa711023e6a2}\label{preprocessing_8c_a0cd40f8a3c7edbb84f11fa711023e6a2} 
+\index{preprocessing.c@{preprocessing.c}!preprocess\_downscale@{preprocess\_downscale}}
+\index{preprocess\_downscale@{preprocess\_downscale}!preprocessing.c@{preprocessing.c}}
+\doxysubsubsection{\texorpdfstring{preprocess\_downscale()}{preprocess\_downscale()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} preprocess\+\_\+downscale (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{src,  }\item[{const int}]{target\+\_\+width }\end{DoxyParamCaption})}
+
+
+
+Resize an image to the requested width. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em target\+\_\+width} & Image dimension in pixels. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{preprocessing_8c_ae5bbe9e4ecfb89dece22a9e5f68bd589}\label{preprocessing_8c_ae5bbe9e4ecfb89dece22a9e5f68bd589} 
+\index{preprocessing.c@{preprocessing.c}!preprocess\_gaussian\_blur@{preprocess\_gaussian\_blur}}
+\index{preprocess\_gaussian\_blur@{preprocess\_gaussian\_blur}!preprocessing.c@{preprocessing.c}}
+\doxysubsubsection{\texorpdfstring{preprocess\_gaussian\_blur()}{preprocess\_gaussian\_blur()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} preprocess\+\_\+gaussian\+\_\+blur (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{src }\end{DoxyParamCaption})}
+
+
+
+Apply Gaussian smoothing to an image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{preprocessing_8c_a1b74f3030453781b5ff16d9071854092}\label{preprocessing_8c_a1b74f3030453781b5ff16d9071854092} 
+\index{preprocessing.c@{preprocessing.c}!preprocess\_grayscale@{preprocess\_grayscale}}
+\index{preprocess\_grayscale@{preprocess\_grayscale}!preprocessing.c@{preprocessing.c}}
+\doxysubsubsection{\texorpdfstring{preprocess\_grayscale()}{preprocess\_grayscale()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} preprocess\+\_\+grayscale (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{src }\end{DoxyParamCaption})}
+
+
+
+Convert an image to grayscale for feature extraction. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

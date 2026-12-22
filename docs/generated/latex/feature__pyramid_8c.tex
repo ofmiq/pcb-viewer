@@ -1,0 +1,68 @@
+\doxysection{feature\+\_\+pyramid.\+c File Reference}
+\hypertarget{feature__pyramid_8c}{}\label{feature__pyramid_8c}\index{feature\_pyramid.c@{feature\_pyramid.c}}
+
+
+Image processing and feature-\/based registration implementation.  
+
+
+{\ttfamily \#include "{}feature\+\_\+pyramid.\+h"{}}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{structFeatureSet}{Feature\+Set}} \mbox{\hyperlink{feature__pyramid_8c_a7ceed4af2d7a26efe3af264cdf893a12}{detect\+\_\+level}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img)
+\item 
+\mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{feature__pyramid_8c_a10aac8a9e760b1c99d8eef7c1503146f}{build\+\_\+feature\+\_\+pyramid}} (const \mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}} \texorpdfstring{$\ast$}{*}image\+\_\+pyramid)
+\begin{DoxyCompactList}\small\item\em Extract keypoints and descriptors at every image-\/pyramid level. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{feature__pyramid_8c_a0234bf052f11d2655cc6ab1fff3a7bbf}{free\+\_\+feature\+\_\+pyramid}} (\mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*}feature\+\_\+pyramid)
+\begin{DoxyCompactList}\small\item\em Release a feature pyramid and its descriptors. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image processing and feature-\/based registration implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{feature__pyramid_8c_a10aac8a9e760b1c99d8eef7c1503146f}\label{feature__pyramid_8c_a10aac8a9e760b1c99d8eef7c1503146f} 
+\index{feature\_pyramid.c@{feature\_pyramid.c}!build\_feature\_pyramid@{build\_feature\_pyramid}}
+\index{build\_feature\_pyramid@{build\_feature\_pyramid}!feature\_pyramid.c@{feature\_pyramid.c}}
+\doxysubsubsection{\texorpdfstring{build\_feature\_pyramid()}{build\_feature\_pyramid()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*} build\+\_\+feature\+\_\+pyramid (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{image\+\_\+pyramid }\end{DoxyParamCaption})}
+
+
+
+Extract keypoints and descriptors at every image-\/pyramid level. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em image\+\_\+pyramid} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{feature__pyramid_8c_a7ceed4af2d7a26efe3af264cdf893a12}\label{feature__pyramid_8c_a7ceed4af2d7a26efe3af264cdf893a12} 
+\index{feature\_pyramid.c@{feature\_pyramid.c}!detect\_level@{detect\_level}}
+\index{detect\_level@{detect\_level}!feature\_pyramid.c@{feature\_pyramid.c}}
+\doxysubsubsection{\texorpdfstring{detect\_level()}{detect\_level()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{structFeatureSet}{Feature\+Set}} detect\+\_\+level (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{feature__pyramid_8c_a0234bf052f11d2655cc6ab1fff3a7bbf}\label{feature__pyramid_8c_a0234bf052f11d2655cc6ab1fff3a7bbf} 
+\index{feature\_pyramid.c@{feature\_pyramid.c}!free\_feature\_pyramid@{free\_feature\_pyramid}}
+\index{free\_feature\_pyramid@{free\_feature\_pyramid}!feature\_pyramid.c@{feature\_pyramid.c}}
+\doxysubsubsection{\texorpdfstring{free\_feature\_pyramid()}{free\_feature\_pyramid()}}
+{\footnotesize\ttfamily void free\+\_\+feature\+\_\+pyramid (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{feature\+\_\+pyramid }\end{DoxyParamCaption})}
+
+
+
+Release a feature pyramid and its descriptors. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em feature\+\_\+pyramid} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

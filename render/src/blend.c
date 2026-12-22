@@ -1,3 +1,9 @@
+/**
+ * @file blend.c
+ * @brief Tiled image rendering and scene management implementation.
+ * @ingroup render
+ */
+
 #include "blend.h"
 
 #include <math.h>

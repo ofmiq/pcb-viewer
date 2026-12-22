@@ -1,3 +1,9 @@
+/**
+ * @file matching.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #include "matching.h"
 
 #include <limits.h>

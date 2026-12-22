@@ -1,0 +1,554 @@
+\doxysection{layers.\+c File Reference}
+\hypertarget{layers_8c}{}\label{layers_8c}\index{layers.c@{layers.c}}
+
+
+GTK application and user-\/interface implementation.  
+
+
+{\ttfamily \#include "{}layers.\+h"{}}\newline
+{\ttfamily \#include $<$float.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}canvas.\+h"{}}\newline
+{\ttfamily \#include "{}gui\+\_\+config.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structLoadJob}{Load\+Job}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{layers_8c_a516972e33e89917ffcf6873ded9fbec6}{layer\+\_\+free}} (gpointer data)
+\item 
+static int \mbox{\hyperlink{layers_8c_ae310f1c70944537139ed3f09a611ae1f}{selected\+\_\+index}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\item 
+static \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_ac799b8105e1662b8fcb1d9985e131395}{selected\+\_\+layer}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\item 
+static void \mbox{\hyperlink{layers_8c_acf7c1764d3bbe9ae7d7d80081c59212f}{rebuild\+\_\+list}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, int select\+\_\+index)
+\item 
+static void \mbox{\hyperlink{layers_8c_afd8681b1895080e848af01739d8c9252}{refresh\+\_\+list}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\item 
+static int \mbox{\hyperlink{layers_8c_a922a77cbb0a4fb936c62defa315c57b0}{scene\+\_\+position}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, const \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_ab1be408f5a1a13e550465cfbc4bf865b}{state\+\_\+text}} (\mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69a}{Layer\+State}} state)
+\item 
+static void \mbox{\hyperlink{layers_8c_aea3aedcdfc24d342b841a80d89a80b31}{on\+\_\+visible\+\_\+toggled}} (Gtk\+Check\+Button \texorpdfstring{$\ast$}{*}check, gpointer user\+\_\+data)
+\item 
+static Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_a44b94a3f526d836222aff024899f4845}{make\+\_\+row}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}layer)
+\item 
+static void \mbox{\hyperlink{layers_8c_acd8b3a935ae354c4b938d0ad7c543d2c}{on\+\_\+opacity\+\_\+changed}} (Gtk\+Range \texorpdfstring{$\ast$}{*}range, gpointer user\+\_\+data)
+\item 
+static void \mbox{\hyperlink{layers_8c_add6224ddc26cda24e53b4e9fe9392412}{on\+\_\+row\+\_\+selected}} (Gtk\+List\+Box \texorpdfstring{$\ast$}{*}list, Gtk\+List\+Box\+Row \texorpdfstring{$\ast$}{*}row, gpointer user\+\_\+data)
+\item 
+static void \mbox{\hyperlink{layers_8c_ac8a3b7a6bd7afb524b094d1b8a2c8261}{on\+\_\+remove\+\_\+clicked}} (Gtk\+Button \texorpdfstring{$\ast$}{*}button, gpointer user\+\_\+data)
+\item 
+static void \mbox{\hyperlink{layers_8c_a61ade6c3cc1dc39f1db78e2a570841d0}{on\+\_\+move\+\_\+clicked}} (Gtk\+Button \texorpdfstring{$\ast$}{*}button, gpointer user\+\_\+data)
+\item 
+static Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_a6214a8cc3006066edc31f96e3659e12e}{make\+\_\+tool\+\_\+button}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, const char \texorpdfstring{$\ast$}{*}icon, const char \texorpdfstring{$\ast$}{*}tooltip, GCallback callback, gpointer data)
+\item 
+\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_a013862aca4417c89c79bcc5b3c58d2a0}{gui\+\_\+layers\+\_\+new}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Create the layer panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8c_a1f7fc622ab72d0c941661d6dac038cb5}{gui\+\_\+layers\+\_\+free}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Release the layer panel and its items. \end{DoxyCompactList}\item 
+Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_add34b7ab10fd20e2a21b1d9a9eee88f8}{gui\+\_\+layers\+\_\+widget}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Return the GTK widget owned by the layer panel. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{layers_8c_a6105d86d42efe5e6b89b3ab03161788d}{compute\+\_\+quad}} (\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\item 
+\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_a99c0b01d997b56c2624f17f296ec0c5b}{gui\+\_\+layers\+\_\+enqueue}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Add a detail image to the registration queue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_a23476eead71661514c1aedf756ad7f3f}{gui\+\_\+layers\+\_\+find}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, guint serial)
+\begin{DoxyCompactList}\small\item\em Find a queued layer by its serial number. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_a84b477818a87616860a147ed2472b077}{gui\+\_\+layers\+\_\+next\+\_\+queued}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Get the next layer waiting for registration. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8c_a3ab2366569aa9239546457bc31f43837}{gui\+\_\+layers\+\_\+set\+\_\+registering}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\begin{DoxyCompactList}\small\item\em Mark a layer as currently registering. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8c_a90f187d935f381bb5bcfde4f301824b3}{gui\+\_\+layers\+\_\+set\+\_\+registered}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item, const \mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}result)
+\begin{DoxyCompactList}\small\item\em Store registration results and mark a layer registered. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8c_ad34eb79d6c1f99b496f668bcda11f2f3}{gui\+\_\+layers\+\_\+set\+\_\+failed}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\begin{DoxyCompactList}\small\item\em Mark a layer registration as failed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8c_a07dd89c231df18003cf5edffc02c4c7d}{gui\+\_\+layers\+\_\+fail\+\_\+waiting}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Mark all waiting layers as failed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8c_aa5ee9d64a2075af1c1bb86225e00f548}{gui\+\_\+layers\+\_\+counts}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, int \texorpdfstring{$\ast$}{*}registered, int \texorpdfstring{$\ast$}{*}failed, int \texorpdfstring{$\ast$}{*}waiting, int \texorpdfstring{$\ast$}{*}total)
+\begin{DoxyCompactList}\small\item\em Get counts of layers grouped by registration state. \end{DoxyCompactList}\item 
+static gboolean \mbox{\hyperlink{layers_8c_ac719519ee7f9b871f41a442a9c3ab2a6}{rects\+\_\+intersect}} (const double a\mbox{[}4\mbox{]}, const double b\mbox{[}4\mbox{]})
+\item 
+static void \mbox{\hyperlink{layers_8c_a21e3f65cd8c33f6bc167f934f68583e7}{grow\+\_\+rect}} (const double rect\mbox{[}4\mbox{]}, double margin, double out\mbox{[}4\mbox{]})
+\item 
+static double \mbox{\hyperlink{layers_8c_a60ba742d6ab322661632629588a26c7e}{center\+\_\+distance}} (const double a\mbox{[}4\mbox{]}, const double b\mbox{[}4\mbox{]})
+\item 
+static int \mbox{\hyperlink{layers_8c_ac438aa3402379e13594cf19c3b78c80d}{loaded\+\_\+count}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\item 
+static void \mbox{\hyperlink{layers_8c_a10eed000b95a927e58d0ce53fcd5e853}{unload\+\_\+layer}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\item 
+static void \mbox{\hyperlink{layers_8c_a9369d938563c60f213f7fd1541123549}{load\+\_\+job\+\_\+free}} (gpointer data)
+\item 
+static void \mbox{\hyperlink{layers_8c_a93f40511ea6923b1431225d223c9f7f9}{load\+\_\+thread}} (GTask \texorpdfstring{$\ast$}{*}task, gpointer source, gpointer data, GCancellable \texorpdfstring{$\ast$}{*}cancel)
+\item 
+static void \mbox{\hyperlink{layers_8c_ad2f936c9e9c28bf08e95b9e436b39d56}{load\+\_\+done}} (GObject \texorpdfstring{$\ast$}{*}source, GAsync\+Result \texorpdfstring{$\ast$}{*}result, gpointer data)
+\item 
+static void \mbox{\hyperlink{layers_8c_a66c552d8e5b1c8dd2ee4d46f5f5f5593}{load\+\_\+layer}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\item 
+static \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_a477c861a6103b2dab365be60a08be9a8}{pick\+\_\+candidate}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, const double load\+\_\+rect\mbox{[}4\mbox{]}, const double viewport\mbox{[}4\mbox{]})
+\item 
+static \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8c_a39c67a9a4ef02d2e54e6b64cc58eedcf}{pick\+\_\+victim}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, const double viewport\mbox{[}4\mbox{]})
+\item 
+static void \mbox{\hyperlink{layers_8c_a75808bd62e965d4afcb7c83503b79a5f}{schedule\+\_\+update}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, guint delay\+\_\+ms)
+\item 
+static gboolean \mbox{\hyperlink{layers_8c_ab6e878db864c2a7b61ab8489a337bb48}{update\+\_\+tick}} (gpointer data)
+\item 
+void \mbox{\hyperlink{layers_8c_a5adbef6f053a040f126b7235dbb48a0c}{gui\+\_\+layers\+\_\+request\+\_\+update}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Schedule a layer-\/panel update. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8c_a4e929633c56fc520ff11faf5994e8d2a}{gui\+\_\+layers\+\_\+clear}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Remove all items from the layer panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8c_a64313f3c20afd0b3dc6eafa9b2108c9f}{gui\+\_\+layers\+\_\+select\+\_\+by\+\_\+id}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, int id)
+\begin{DoxyCompactList}\small\item\em Select a layer by its scene identifier. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GTK application and user-\/interface implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{layers_8c_a60ba742d6ab322661632629588a26c7e}\label{layers_8c_a60ba742d6ab322661632629588a26c7e} 
+\index{layers.c@{layers.c}!center\_distance@{center\_distance}}
+\index{center\_distance@{center\_distance}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{center\_distance()}{center\_distance()}}
+{\footnotesize\ttfamily static double center\+\_\+distance (\begin{DoxyParamCaption}\item[{const double}]{a\mbox{[}4\mbox{]},  }\item[{const double}]{b\mbox{[}4\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a6105d86d42efe5e6b89b3ab03161788d}\label{layers_8c_a6105d86d42efe5e6b89b3ab03161788d} 
+\index{layers.c@{layers.c}!compute\_quad@{compute\_quad}}
+\index{compute\_quad@{compute\_quad}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{compute\_quad()}{compute\_quad()}}
+{\footnotesize\ttfamily static void compute\+\_\+quad (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a21e3f65cd8c33f6bc167f934f68583e7}\label{layers_8c_a21e3f65cd8c33f6bc167f934f68583e7} 
+\index{layers.c@{layers.c}!grow\_rect@{grow\_rect}}
+\index{grow\_rect@{grow\_rect}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{grow\_rect()}{grow\_rect()}}
+{\footnotesize\ttfamily static void grow\+\_\+rect (\begin{DoxyParamCaption}\item[{const double}]{rect\mbox{[}4\mbox{]},  }\item[{double}]{margin,  }\item[{double}]{out\mbox{[}4\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a4e929633c56fc520ff11faf5994e8d2a}\label{layers_8c_a4e929633c56fc520ff11faf5994e8d2a} 
+\index{layers.c@{layers.c}!gui\_layers\_clear@{gui\_layers\_clear}}
+\index{gui\_layers\_clear@{gui\_layers\_clear}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_clear()}{gui\_layers\_clear()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+clear (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Remove all items from the layer panel. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_aa5ee9d64a2075af1c1bb86225e00f548}\label{layers_8c_aa5ee9d64a2075af1c1bb86225e00f548} 
+\index{layers.c@{layers.c}!gui\_layers\_counts@{gui\_layers\_counts}}
+\index{gui\_layers\_counts@{gui\_layers\_counts}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_counts()}{gui\_layers\_counts()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+counts (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{int \texorpdfstring{$\ast$}{*}}]{registered,  }\item[{int \texorpdfstring{$\ast$}{*}}]{failed,  }\item[{int \texorpdfstring{$\ast$}{*}}]{waiting,  }\item[{int \texorpdfstring{$\ast$}{*}}]{total }\end{DoxyParamCaption})}
+
+
+
+Get counts of layers grouped by registration state. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ out}}  & {\em registered} & Receives the number of registered layers. \\
+\hline
+\mbox{\texttt{ out}}  & {\em failed} & Receives the number of failed layers. \\
+\hline
+\mbox{\texttt{ out}}  & {\em waiting} & Receives the number of waiting layers. \\
+\hline
+\mbox{\texttt{ out}}  & {\em total} & Receives the total number of layers. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a99c0b01d997b56c2624f17f296ec0c5b}\label{layers_8c_a99c0b01d997b56c2624f17f296ec0c5b} 
+\index{layers.c@{layers.c}!gui\_layers\_enqueue@{gui\_layers\_enqueue}}
+\index{gui\_layers\_enqueue@{gui\_layers\_enqueue}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_enqueue()}{gui\_layers\_enqueue()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+enqueue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{path }\end{DoxyParamCaption})}
+
+
+
+Add a detail image to the registration queue. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a07dd89c231df18003cf5edffc02c4c7d}\label{layers_8c_a07dd89c231df18003cf5edffc02c4c7d} 
+\index{layers.c@{layers.c}!gui\_layers\_fail\_waiting@{gui\_layers\_fail\_waiting}}
+\index{gui\_layers\_fail\_waiting@{gui\_layers\_fail\_waiting}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_fail\_waiting()}{gui\_layers\_fail\_waiting()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+fail\+\_\+waiting (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Mark all waiting layers as failed. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a23476eead71661514c1aedf756ad7f3f}\label{layers_8c_a23476eead71661514c1aedf756ad7f3f} 
+\index{layers.c@{layers.c}!gui\_layers\_find@{gui\_layers\_find}}
+\index{gui\_layers\_find@{gui\_layers\_find}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_find()}{gui\_layers\_find()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+find (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{guint}]{serial }\end{DoxyParamCaption})}
+
+
+
+Find a queued layer by its serial number. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em serial} & \doxylink{structLayer}{Layer} request serial number. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a1f7fc622ab72d0c941661d6dac038cb5}\label{layers_8c_a1f7fc622ab72d0c941661d6dac038cb5} 
+\index{layers.c@{layers.c}!gui\_layers\_free@{gui\_layers\_free}}
+\index{gui\_layers\_free@{gui\_layers\_free}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_free()}{gui\_layers\_free()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Release the layer panel and its items. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a013862aca4417c89c79bcc5b3c58d2a0}\label{layers_8c_a013862aca4417c89c79bcc5b3c58d2a0} 
+\index{layers.c@{layers.c}!gui\_layers\_new@{gui\_layers\_new}}
+\index{gui\_layers\_new@{gui\_layers\_new}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_new()}{gui\_layers\_new()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+new (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Create the layer panel. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a84b477818a87616860a147ed2472b077}\label{layers_8c_a84b477818a87616860a147ed2472b077} 
+\index{layers.c@{layers.c}!gui\_layers\_next\_queued@{gui\_layers\_next\_queued}}
+\index{gui\_layers\_next\_queued@{gui\_layers\_next\_queued}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_next\_queued()}{gui\_layers\_next\_queued()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+next\+\_\+queued (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Get the next layer waiting for registration. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a5adbef6f053a040f126b7235dbb48a0c}\label{layers_8c_a5adbef6f053a040f126b7235dbb48a0c} 
+\index{layers.c@{layers.c}!gui\_layers\_request\_update@{gui\_layers\_request\_update}}
+\index{gui\_layers\_request\_update@{gui\_layers\_request\_update}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_request\_update()}{gui\_layers\_request\_update()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+request\+\_\+update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Schedule a layer-\/panel update. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a64313f3c20afd0b3dc6eafa9b2108c9f}\label{layers_8c_a64313f3c20afd0b3dc6eafa9b2108c9f} 
+\index{layers.c@{layers.c}!gui\_layers\_select\_by\_id@{gui\_layers\_select\_by\_id}}
+\index{gui\_layers\_select\_by\_id@{gui\_layers\_select\_by\_id}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_select\_by\_id()}{gui\_layers\_select\_by\_id()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+select\+\_\+by\+\_\+id (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Select a layer by its scene identifier. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em id} & \doxylink{structLayer}{Layer} identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_ad34eb79d6c1f99b496f668bcda11f2f3}\label{layers_8c_ad34eb79d6c1f99b496f668bcda11f2f3} 
+\index{layers.c@{layers.c}!gui\_layers\_set\_failed@{gui\_layers\_set\_failed}}
+\index{gui\_layers\_set\_failed@{gui\_layers\_set\_failed}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_set\_failed()}{gui\_layers\_set\_failed()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+set\+\_\+failed (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})}
+
+
+
+Mark a layer registration as failed. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em item} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a90f187d935f381bb5bcfde4f301824b3}\label{layers_8c_a90f187d935f381bb5bcfde4f301824b3} 
+\index{layers.c@{layers.c}!gui\_layers\_set\_registered@{gui\_layers\_set\_registered}}
+\index{gui\_layers\_set\_registered@{gui\_layers\_set\_registered}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_set\_registered()}{gui\_layers\_set\_registered()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+set\+\_\+registered (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item,  }\item[{const \mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}}]{result }\end{DoxyParamCaption})}
+
+
+
+Store registration results and mark a layer registered. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em item} & Input value used by the operation. \\
+\hline
+\mbox{\texttt{ in}}  & {\em result} & Receives or identifies the operation result. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a3ab2366569aa9239546457bc31f43837}\label{layers_8c_a3ab2366569aa9239546457bc31f43837} 
+\index{layers.c@{layers.c}!gui\_layers\_set\_registering@{gui\_layers\_set\_registering}}
+\index{gui\_layers\_set\_registering@{gui\_layers\_set\_registering}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_set\_registering()}{gui\_layers\_set\_registering()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+set\+\_\+registering (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})}
+
+
+
+Mark a layer as currently registering. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em item} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_add34b7ab10fd20e2a21b1d9a9eee88f8}\label{layers_8c_add34b7ab10fd20e2a21b1d9a9eee88f8} 
+\index{layers.c@{layers.c}!gui\_layers\_widget@{gui\_layers\_widget}}
+\index{gui\_layers\_widget@{gui\_layers\_widget}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_widget()}{gui\_layers\_widget()}}
+{\footnotesize\ttfamily Gtk\+Widget \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+widget (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Return the GTK widget owned by the layer panel. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8c_a516972e33e89917ffcf6873ded9fbec6}\label{layers_8c_a516972e33e89917ffcf6873ded9fbec6} 
+\index{layers.c@{layers.c}!layer\_free@{layer\_free}}
+\index{layer\_free@{layer\_free}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{layer\_free()}{layer\_free()}}
+{\footnotesize\ttfamily static void layer\+\_\+free (\begin{DoxyParamCaption}\item[{gpointer}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_ad2f936c9e9c28bf08e95b9e436b39d56}\label{layers_8c_ad2f936c9e9c28bf08e95b9e436b39d56} 
+\index{layers.c@{layers.c}!load\_done@{load\_done}}
+\index{load\_done@{load\_done}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{load\_done()}{load\_done()}}
+{\footnotesize\ttfamily static void load\+\_\+done (\begin{DoxyParamCaption}\item[{GObject \texorpdfstring{$\ast$}{*}}]{source,  }\item[{GAsync\+Result \texorpdfstring{$\ast$}{*}}]{result,  }\item[{gpointer}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a9369d938563c60f213f7fd1541123549}\label{layers_8c_a9369d938563c60f213f7fd1541123549} 
+\index{layers.c@{layers.c}!load\_job\_free@{load\_job\_free}}
+\index{load\_job\_free@{load\_job\_free}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{load\_job\_free()}{load\_job\_free()}}
+{\footnotesize\ttfamily static void load\+\_\+job\+\_\+free (\begin{DoxyParamCaption}\item[{gpointer}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a66c552d8e5b1c8dd2ee4d46f5f5f5593}\label{layers_8c_a66c552d8e5b1c8dd2ee4d46f5f5f5593} 
+\index{layers.c@{layers.c}!load\_layer@{load\_layer}}
+\index{load\_layer@{load\_layer}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{load\_layer()}{load\_layer()}}
+{\footnotesize\ttfamily static void load\+\_\+layer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a93f40511ea6923b1431225d223c9f7f9}\label{layers_8c_a93f40511ea6923b1431225d223c9f7f9} 
+\index{layers.c@{layers.c}!load\_thread@{load\_thread}}
+\index{load\_thread@{load\_thread}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{load\_thread()}{load\_thread()}}
+{\footnotesize\ttfamily static void load\+\_\+thread (\begin{DoxyParamCaption}\item[{GTask \texorpdfstring{$\ast$}{*}}]{task,  }\item[{gpointer}]{source,  }\item[{gpointer}]{data,  }\item[{GCancellable \texorpdfstring{$\ast$}{*}}]{cancel }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_ac438aa3402379e13594cf19c3b78c80d}\label{layers_8c_ac438aa3402379e13594cf19c3b78c80d} 
+\index{layers.c@{layers.c}!loaded\_count@{loaded\_count}}
+\index{loaded\_count@{loaded\_count}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{loaded\_count()}{loaded\_count()}}
+{\footnotesize\ttfamily static int loaded\+\_\+count (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a44b94a3f526d836222aff024899f4845}\label{layers_8c_a44b94a3f526d836222aff024899f4845} 
+\index{layers.c@{layers.c}!make\_row@{make\_row}}
+\index{make\_row@{make\_row}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{make\_row()}{make\_row()}}
+{\footnotesize\ttfamily static Gtk\+Widget \texorpdfstring{$\ast$}{*} make\+\_\+row (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a6214a8cc3006066edc31f96e3659e12e}\label{layers_8c_a6214a8cc3006066edc31f96e3659e12e} 
+\index{layers.c@{layers.c}!make\_tool\_button@{make\_tool\_button}}
+\index{make\_tool\_button@{make\_tool\_button}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{make\_tool\_button()}{make\_tool\_button()}}
+{\footnotesize\ttfamily static Gtk\+Widget \texorpdfstring{$\ast$}{*} make\+\_\+tool\+\_\+button (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{icon,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{tooltip,  }\item[{GCallback}]{callback,  }\item[{gpointer}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a61ade6c3cc1dc39f1db78e2a570841d0}\label{layers_8c_a61ade6c3cc1dc39f1db78e2a570841d0} 
+\index{layers.c@{layers.c}!on\_move\_clicked@{on\_move\_clicked}}
+\index{on\_move\_clicked@{on\_move\_clicked}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{on\_move\_clicked()}{on\_move\_clicked()}}
+{\footnotesize\ttfamily static void on\+\_\+move\+\_\+clicked (\begin{DoxyParamCaption}\item[{Gtk\+Button \texorpdfstring{$\ast$}{*}}]{button,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_acd8b3a935ae354c4b938d0ad7c543d2c}\label{layers_8c_acd8b3a935ae354c4b938d0ad7c543d2c} 
+\index{layers.c@{layers.c}!on\_opacity\_changed@{on\_opacity\_changed}}
+\index{on\_opacity\_changed@{on\_opacity\_changed}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{on\_opacity\_changed()}{on\_opacity\_changed()}}
+{\footnotesize\ttfamily static void on\+\_\+opacity\+\_\+changed (\begin{DoxyParamCaption}\item[{Gtk\+Range \texorpdfstring{$\ast$}{*}}]{range,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_ac8a3b7a6bd7afb524b094d1b8a2c8261}\label{layers_8c_ac8a3b7a6bd7afb524b094d1b8a2c8261} 
+\index{layers.c@{layers.c}!on\_remove\_clicked@{on\_remove\_clicked}}
+\index{on\_remove\_clicked@{on\_remove\_clicked}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{on\_remove\_clicked()}{on\_remove\_clicked()}}
+{\footnotesize\ttfamily static void on\+\_\+remove\+\_\+clicked (\begin{DoxyParamCaption}\item[{Gtk\+Button \texorpdfstring{$\ast$}{*}}]{button,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_add6224ddc26cda24e53b4e9fe9392412}\label{layers_8c_add6224ddc26cda24e53b4e9fe9392412} 
+\index{layers.c@{layers.c}!on\_row\_selected@{on\_row\_selected}}
+\index{on\_row\_selected@{on\_row\_selected}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{on\_row\_selected()}{on\_row\_selected()}}
+{\footnotesize\ttfamily static void on\+\_\+row\+\_\+selected (\begin{DoxyParamCaption}\item[{Gtk\+List\+Box \texorpdfstring{$\ast$}{*}}]{list,  }\item[{Gtk\+List\+Box\+Row \texorpdfstring{$\ast$}{*}}]{row,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_aea3aedcdfc24d342b841a80d89a80b31}\label{layers_8c_aea3aedcdfc24d342b841a80d89a80b31} 
+\index{layers.c@{layers.c}!on\_visible\_toggled@{on\_visible\_toggled}}
+\index{on\_visible\_toggled@{on\_visible\_toggled}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{on\_visible\_toggled()}{on\_visible\_toggled()}}
+{\footnotesize\ttfamily static void on\+\_\+visible\+\_\+toggled (\begin{DoxyParamCaption}\item[{Gtk\+Check\+Button \texorpdfstring{$\ast$}{*}}]{check,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a477c861a6103b2dab365be60a08be9a8}\label{layers_8c_a477c861a6103b2dab365be60a08be9a8} 
+\index{layers.c@{layers.c}!pick\_candidate@{pick\_candidate}}
+\index{pick\_candidate@{pick\_candidate}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{pick\_candidate()}{pick\_candidate()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} pick\+\_\+candidate (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{const double}]{load\+\_\+rect\mbox{[}4\mbox{]},  }\item[{const double}]{viewport\mbox{[}4\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a39c67a9a4ef02d2e54e6b64cc58eedcf}\label{layers_8c_a39c67a9a4ef02d2e54e6b64cc58eedcf} 
+\index{layers.c@{layers.c}!pick\_victim@{pick\_victim}}
+\index{pick\_victim@{pick\_victim}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{pick\_victim()}{pick\_victim()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} pick\+\_\+victim (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{const double}]{viewport\mbox{[}4\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_acf7c1764d3bbe9ae7d7d80081c59212f}\label{layers_8c_acf7c1764d3bbe9ae7d7d80081c59212f} 
+\index{layers.c@{layers.c}!rebuild\_list@{rebuild\_list}}
+\index{rebuild\_list@{rebuild\_list}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{rebuild\_list()}{rebuild\_list()}}
+{\footnotesize\ttfamily static void rebuild\+\_\+list (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{int}]{select\+\_\+index }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_ac719519ee7f9b871f41a442a9c3ab2a6}\label{layers_8c_ac719519ee7f9b871f41a442a9c3ab2a6} 
+\index{layers.c@{layers.c}!rects\_intersect@{rects\_intersect}}
+\index{rects\_intersect@{rects\_intersect}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{rects\_intersect()}{rects\_intersect()}}
+{\footnotesize\ttfamily static gboolean rects\+\_\+intersect (\begin{DoxyParamCaption}\item[{const double}]{a\mbox{[}4\mbox{]},  }\item[{const double}]{b\mbox{[}4\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_afd8681b1895080e848af01739d8c9252}\label{layers_8c_afd8681b1895080e848af01739d8c9252} 
+\index{layers.c@{layers.c}!refresh\_list@{refresh\_list}}
+\index{refresh\_list@{refresh\_list}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{refresh\_list()}{refresh\_list()}}
+{\footnotesize\ttfamily static void refresh\+\_\+list (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a922a77cbb0a4fb936c62defa315c57b0}\label{layers_8c_a922a77cbb0a4fb936c62defa315c57b0} 
+\index{layers.c@{layers.c}!scene\_position@{scene\_position}}
+\index{scene\_position@{scene\_position}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{scene\_position()}{scene\_position()}}
+{\footnotesize\ttfamily static int scene\+\_\+position (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{const \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a75808bd62e965d4afcb7c83503b79a5f}\label{layers_8c_a75808bd62e965d4afcb7c83503b79a5f} 
+\index{layers.c@{layers.c}!schedule\_update@{schedule\_update}}
+\index{schedule\_update@{schedule\_update}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{schedule\_update()}{schedule\_update()}}
+{\footnotesize\ttfamily static void schedule\+\_\+update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{guint}]{delay\+\_\+ms }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_ae310f1c70944537139ed3f09a611ae1f}\label{layers_8c_ae310f1c70944537139ed3f09a611ae1f} 
+\index{layers.c@{layers.c}!selected\_index@{selected\_index}}
+\index{selected\_index@{selected\_index}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{selected\_index()}{selected\_index()}}
+{\footnotesize\ttfamily static int selected\+\_\+index (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_ac799b8105e1662b8fcb1d9985e131395}\label{layers_8c_ac799b8105e1662b8fcb1d9985e131395} 
+\index{layers.c@{layers.c}!selected\_layer@{selected\_layer}}
+\index{selected\_layer@{selected\_layer}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{selected\_layer()}{selected\_layer()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} selected\+\_\+layer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_ab1be408f5a1a13e550465cfbc4bf865b}\label{layers_8c_ab1be408f5a1a13e550465cfbc4bf865b} 
+\index{layers.c@{layers.c}!state\_text@{state\_text}}
+\index{state\_text@{state\_text}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{state\_text()}{state\_text()}}
+{\footnotesize\ttfamily static const char \texorpdfstring{$\ast$}{*} state\+\_\+text (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69a}{Layer\+State}}}]{state }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_a10eed000b95a927e58d0ce53fcd5e853}\label{layers_8c_a10eed000b95a927e58d0ce53fcd5e853} 
+\index{layers.c@{layers.c}!unload\_layer@{unload\_layer}}
+\index{unload\_layer@{unload\_layer}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{unload\_layer()}{unload\_layer()}}
+{\footnotesize\ttfamily static void unload\+\_\+layer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{layers_8c_ab6e878db864c2a7b61ab8489a337bb48}\label{layers_8c_ab6e878db864c2a7b61ab8489a337bb48} 
+\index{layers.c@{layers.c}!update\_tick@{update\_tick}}
+\index{update\_tick@{update\_tick}!layers.c@{layers.c}}
+\doxysubsubsection{\texorpdfstring{update\_tick()}{update\_tick()}}
+{\footnotesize\ttfamily static gboolean update\+\_\+tick (\begin{DoxyParamCaption}\item[{gpointer}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

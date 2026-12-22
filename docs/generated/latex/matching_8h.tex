@@ -1,0 +1,79 @@
+\doxysection{matching.\+h File Reference}
+\hypertarget{matching_8h}{}\label{matching_8h}\index{matching.h@{matching.h}}
+
+
+BRIEF descriptor distance and matching.  
+
+
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}corners.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structMatch}{Match}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{matching_8h_aed1e8269000a8759683bc2a39725f816}{brief\+\_\+hamming\+\_\+distance}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}lhs, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}rhs)
+\begin{DoxyCompactList}\small\item\em Calculate the Hamming distance between two BRIEF descriptors. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structMatch}{Match}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{matching_8h_a887379b96bc8696431eac6d7104230e3}{brief\+\_\+match\+\_\+descriptors}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keys1, const \mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*}desc1, int count1, const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keys2, const \mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*}desc2, int count2, int \texorpdfstring{$\ast$}{*}out\+\_\+count)
+\begin{DoxyCompactList}\small\item\em \doxylink{structMatch}{Match} BRIEF descriptors between two images. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+BRIEF descriptor distance and matching. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{matching_8h_aed1e8269000a8759683bc2a39725f816}\label{matching_8h_aed1e8269000a8759683bc2a39725f816} 
+\index{matching.h@{matching.h}!brief\_hamming\_distance@{brief\_hamming\_distance}}
+\index{brief\_hamming\_distance@{brief\_hamming\_distance}!matching.h@{matching.h}}
+\doxysubsubsection{\texorpdfstring{brief\_hamming\_distance()}{brief\_hamming\_distance()}}
+{\footnotesize\ttfamily int brief\+\_\+hamming\+\_\+distance (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{lhs,  }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{rhs }\end{DoxyParamCaption})}
+
+
+
+Calculate the Hamming distance between two BRIEF descriptors. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em lhs} & Input value used by the operation. \\
+\hline
+\mbox{\texttt{ in}}  & {\em rhs} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Hamming distance between the descriptors. 
+\end{DoxyReturn}
+\Hypertarget{matching_8h_a887379b96bc8696431eac6d7104230e3}\label{matching_8h_a887379b96bc8696431eac6d7104230e3} 
+\index{matching.h@{matching.h}!brief\_match\_descriptors@{brief\_match\_descriptors}}
+\index{brief\_match\_descriptors@{brief\_match\_descriptors}!matching.h@{matching.h}}
+\doxysubsubsection{\texorpdfstring{brief\_match\_descriptors()}{brief\_match\_descriptors()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMatch}{Match}} \texorpdfstring{$\ast$}{*} brief\+\_\+match\+\_\+descriptors (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keys1,  }\item[{const \mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*}}]{desc1,  }\item[{int}]{count1,  }\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keys2,  }\item[{const \mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*}}]{desc2,  }\item[{int}]{count2,  }\item[{int \texorpdfstring{$\ast$}{*}}]{out\+\_\+count }\end{DoxyParamCaption})}
+
+
+
+\doxylink{structMatch}{Match} BRIEF descriptors between two images. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em keys1} & Keypoints from the first image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em desc1} & Descriptors from the first image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count1} & Number of elements in the first input array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em keys2} & Keypoints from the second image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em desc2} & Descriptors from the second image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count2} & Number of elements in the second input array. \\
+\hline
+\mbox{\texttt{ out}}  & {\em out\+\_\+count} & Receives the number of output elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

@@ -1,0 +1,129 @@
+\doxysection{pyramid.\+h File Reference}
+\hypertarget{pyramid_8h}{}\label{pyramid_8h}\index{pyramid.h@{pyramid.h}}
+
+
+Cairo image pyramid construction and level selection.  
+
+
+{\ttfamily \#include $<$cairo.\+h$>$}\newline
+{\ttfamily \#include "{}render\+\_\+config.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}}
+\begin{DoxyCompactList}\small\item\em Cairo surfaces representing successive image resolutions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pyramid_8h_ac28781ea3181596feb444c91bf7319e3}{pyramid\+\_\+create}} (cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}base)
+\begin{DoxyCompactList}\small\item\em Build a Cairo image pyramid from a base surface. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pyramid_8h_a85fb73be3a98d07799e8104340527adb}{pyramid\+\_\+free}} (\mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Release all levels in an image pyramid. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pyramid_8h_a32f74fe10e4e77992e2c4f8fe08c3ab7}{pyramid\+\_\+level\+\_\+count}} (const \mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Return the number of pyramid levels. \end{DoxyCompactList}\item 
+cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{pyramid_8h_a129366ea9cbf48f0ca48c3fa97db666d}{pyramid\+\_\+get\+\_\+level}} (const \mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}} \texorpdfstring{$\ast$}{*}p, int level)
+\begin{DoxyCompactList}\small\item\em Get a surface at the requested pyramid level. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{pyramid_8h_a111a64bb96b3874795f6a8bce70d6ab4}{pyramid\+\_\+pick\+\_\+level}} (int level\+\_\+count, double scale)
+\begin{DoxyCompactList}\small\item\em Select a pyramid level suitable for the current scale. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Cairo image pyramid construction and level selection. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{pyramid_8h_ac28781ea3181596feb444c91bf7319e3}\label{pyramid_8h_ac28781ea3181596feb444c91bf7319e3} 
+\index{pyramid.h@{pyramid.h}!pyramid\_create@{pyramid\_create}}
+\index{pyramid\_create@{pyramid\_create}!pyramid.h@{pyramid.h}}
+\doxysubsubsection{\texorpdfstring{pyramid\_create()}{pyramid\_create()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}} \texorpdfstring{$\ast$}{*} pyramid\+\_\+create (\begin{DoxyParamCaption}\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{base }\end{DoxyParamCaption})}
+
+
+
+Build a Cairo image pyramid from a base surface. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em base} & Base image surface. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{pyramid_8h_a85fb73be3a98d07799e8104340527adb}\label{pyramid_8h_a85fb73be3a98d07799e8104340527adb} 
+\index{pyramid.h@{pyramid.h}!pyramid\_free@{pyramid\_free}}
+\index{pyramid\_free@{pyramid\_free}!pyramid.h@{pyramid.h}}
+\doxysubsubsection{\texorpdfstring{pyramid\_free()}{pyramid\_free()}}
+{\footnotesize\ttfamily void pyramid\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Release all levels in an image pyramid. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{pyramid_8h_a129366ea9cbf48f0ca48c3fa97db666d}\label{pyramid_8h_a129366ea9cbf48f0ca48c3fa97db666d} 
+\index{pyramid.h@{pyramid.h}!pyramid\_get\_level@{pyramid\_get\_level}}
+\index{pyramid\_get\_level@{pyramid\_get\_level}!pyramid.h@{pyramid.h}}
+\doxysubsubsection{\texorpdfstring{pyramid\_get\_level()}{pyramid\_get\_level()}}
+{\footnotesize\ttfamily cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} pyramid\+\_\+get\+\_\+level (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{level }\end{DoxyParamCaption})}
+
+
+
+Get a surface at the requested pyramid level. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\mbox{\texttt{ in}}  & {\em level} & Pyramid level index. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{pyramid_8h_a32f74fe10e4e77992e2c4f8fe08c3ab7}\label{pyramid_8h_a32f74fe10e4e77992e2c4f8fe08c3ab7} 
+\index{pyramid.h@{pyramid.h}!pyramid\_level\_count@{pyramid\_level\_count}}
+\index{pyramid\_level\_count@{pyramid\_level\_count}!pyramid.h@{pyramid.h}}
+\doxysubsubsection{\texorpdfstring{pyramid\_level\_count()}{pyramid\_level\_count()}}
+{\footnotesize\ttfamily int pyramid\+\_\+level\+\_\+count (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbPyramid}{Pcb\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Return the number of pyramid levels. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{pyramid_8h_a111a64bb96b3874795f6a8bce70d6ab4}\label{pyramid_8h_a111a64bb96b3874795f6a8bce70d6ab4} 
+\index{pyramid.h@{pyramid.h}!pyramid\_pick\_level@{pyramid\_pick\_level}}
+\index{pyramid\_pick\_level@{pyramid\_pick\_level}!pyramid.h@{pyramid.h}}
+\doxysubsubsection{\texorpdfstring{pyramid\_pick\_level()}{pyramid\_pick\_level()}}
+{\footnotesize\ttfamily int pyramid\+\_\+pick\+\_\+level (\begin{DoxyParamCaption}\item[{int}]{level\+\_\+count,  }\item[{double}]{scale }\end{DoxyParamCaption})}
+
+
+
+Select a pyramid level suitable for the current scale. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em level\+\_\+count} & Number of pyramid levels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em scale} & Current view scale. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}

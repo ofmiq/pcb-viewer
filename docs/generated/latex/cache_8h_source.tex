@@ -1,0 +1,44 @@
+\doxysection{cache.\+h}
+\hypertarget{cache_8h_source}{}\label{cache_8h_source}\index{cache.h@{cache.h}}
+\mbox{\hyperlink{cache_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PCB\_CACHE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PCB\_CACHE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cairo.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{int}\ owner,\ \mbox{\hyperlink{structTileKey_a23da34963617f1df735ceb8a91b17990}{level}},\ tx,\ ty;}
+\DoxyCodeLine{00015\ \}\ \mbox{\hyperlink{structTileKey}{TileKey}};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00019\ \ \ \mbox{\hyperlink{structTileKey}{TileKey}}\ \mbox{\hyperlink{structEntry_a6280bf2101e0d72041741f8eae9dbc11}{key}};}
+\DoxyCodeLine{00020\ \ \ cairo\_surface\_t*\ \mbox{\hyperlink{structEntry_a5cd7eb5e125566f8762e01ba7afed4c0}{surface}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structEntry_ac6816c44f35b2bb90a38ee1e4096c1a5}{bytes}};}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structEntry_afe71904811e59bdac1f55bf46b1068b0}{last\_used}};}
+\DoxyCodeLine{00023\ \}\ \mbox{\hyperlink{structEntry}{Entry}};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00027\ \ \ \mbox{\hyperlink{structEntry}{Entry}}*\ \mbox{\hyperlink{structTileCache_ae9f1d21f4d1e452d77e204c5adeb415d}{entries}};}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structTileCache_ac2bed78b2724f845aee3c89300543038}{count}};}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structTileCache_a4190e96dd1f04119d472b4e15b15ef82}{capacity}};}
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structTileCache_a624e0346c713dfa46252b7c45ee619d2}{bytes}};}
+\DoxyCodeLine{00031\ \ \ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structTileCache_a32ee2f0b8f08eeb52198168090991cbc}{max\_bytes}};}
+\DoxyCodeLine{00032\ \ \ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{structTileCache_a06cceef91728345750c55c0fc8f4f4e8}{tick}};}
+\DoxyCodeLine{00033\ \}\ \mbox{\hyperlink{structTileCache}{TileCache}};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00039\ \mbox{\hyperlink{structTileCache}{TileCache}}*\ \mbox{\hyperlink{cache_8h_a9f225793766f95b9c048319beb86843e}{cache\_create}}(\textcolor{keywordtype}{long}\ max\_bytes);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{cache_8h_a62d18ea58dd827127ea2fc28432549d7}{cache\_free}}(\mbox{\hyperlink{structTileCache}{TileCache}}*\ c);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00052\ cairo\_surface\_t*\ \mbox{\hyperlink{cache_8h_ac1f522b7ace0c70fb6f94b7f463b2568}{cache\_get}}(\mbox{\hyperlink{structTileCache}{TileCache}}*\ c,\ \mbox{\hyperlink{structTileKey}{TileKey}}\ key);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{cache_8h_ad31aaa676082087d69ad245b6f367d44}{cache\_put}}(\mbox{\hyperlink{structTileCache}{TileCache}}*\ c,\ \mbox{\hyperlink{structTileKey}{TileKey}}\ key,\ cairo\_surface\_t*\ surface);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{cache_8h_add35b8bbe074e39503d30df10d918771}{cache\_remove\_owner}}(\mbox{\hyperlink{structTileCache}{TileCache}}*\ c,\ \textcolor{keywordtype}{int}\ owner);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{cache_8h_a996f8d800314e766eddb0e12ce7af603}{cache\_bytes}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structTileCache}{TileCache}}*\ c);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

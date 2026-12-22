@@ -1,0 +1,23 @@
+\doxysection{levels\+\_\+results.\+h}
+\hypertarget{levels__results_8h_source}{}\label{levels__results_8h_source}\index{levels\_results.h@{levels\_results.h}}
+\mbox{\hyperlink{levels__results_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ LEVELS\_RESULTS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ LEVELS\_RESULTS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{feature__pyramid_8h}{feature\_pyramid.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{matching_8h}{matching.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00015\ \ \ \mbox{\hyperlink{structMatch}{Match}}*\ \mbox{\hyperlink{structLevelResult_a03b500f7cde7056151349e66ccf69bb3}{matches}};}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLevelResult_ad3a4cca959e6093cd2013a9a83b6331c}{count}};}
+\DoxyCodeLine{00017\ \}\ \mbox{\hyperlink{structLevelResult}{LevelResult}};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00026\ \mbox{\hyperlink{structLevelResult}{LevelResult}}*\ \mbox{\hyperlink{levels__results_8h_a2d4605875d4f5ceabc924edbe55a2986}{compute\_levels\_results}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ keypoints,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDescriptor}{Descriptor}}*\ descriptors,}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ size,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structFeaturePyramid}{FeaturePyramid}}*\ feature\_pyramid);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00034\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{levels__results_8h_a89d00e085833e971f7410993156a9054}{free\_levels\_results}}(\mbox{\hyperlink{structLevelResult}{LevelResult}}*\ levels\_result,\ \textcolor{keywordtype}{int}\ count);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ LEVELS\_RESULTS\_H}}
+
+\end{DoxyCode}

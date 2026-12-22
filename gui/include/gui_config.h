@@ -1,6 +1,12 @@
 #ifndef GUI_CONFIG_H
 #define GUI_CONFIG_H
 
+/**
+ * @file gui_config.h
+ * @brief Configuration constants for the GTK interface.
+ * @ingroup gui
+ */
+
 #define USE_DISK_CACHE 0
 #define CACHE_SUBDIR "pcb-viewer"
 

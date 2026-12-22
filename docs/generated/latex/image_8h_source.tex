@@ -1,0 +1,26 @@
+\doxysection{image.\+h}
+\hypertarget{image_8h_source}{}\label{image_8h_source}\index{image.h@{image.h}}
+\mbox{\hyperlink{image_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IMAGE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IMAGE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPcbImage_a8730c0d952e2b4cd1cd9a7475bf442c3}{width}};}
+\DoxyCodeLine{00015\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPcbImage_a00351ccfe7e375386cb7cbdeb87ea1fc}{height}};}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPcbImage_ab709d1996a769680655c2ced6224cce5}{channels}};}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPcbImage_a273ec7a38a176c5e17c369b928436843}{stride}};\ \ \textcolor{comment}{//\ assumed:\ stride\ =\ width\ *\ channels}}
+\DoxyCodeLine{00018\ \ \ uint8\_t*\ \mbox{\hyperlink{structPcbImage_afe4a6afa605035153d8eb86e2c141d98}{data}};}
+\DoxyCodeLine{00019\ \}\ \mbox{\hyperlink{structPcbImage}{PcbImage}};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00025\ \mbox{\hyperlink{structPcbImage}{PcbImage}}*\ \mbox{\hyperlink{image_8h_a0c7139ccf6372d6b6f1566c8316676cb}{image\_load}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{image_8h_a92da60232d24e9132d3da92e1fdef3f9}{image\_free}}(\mbox{\hyperlink{structPcbImage}{PcbImage}}*\ img);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{image_8h_a93b0e0f570b887748965feb728959d1f}{image\_save\_png}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbImage}{PcbImage}}*\ img,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ filename);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ IMAGE\_H}}
+
+\end{DoxyCode}

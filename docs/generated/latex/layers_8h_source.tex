@@ -1,0 +1,71 @@
+\doxysection{layers.\+h}
+\hypertarget{layers_8h_source}{}\label{layers_8h_source}\index{layers.h@{layers.h}}
+\mbox{\hyperlink{layers_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ LAYERS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ LAYERS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{app_8h}{app.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{registration_8h}{registration.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{\ \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69aa0b29d45a4dc4097e9825b9e516c7b7d1}{LAYER\_QUEUED}},\ \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69aa42fc4f845aac1064792a6bf455b5c73c}{LAYER\_REGISTERING}},\ \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69aa451dc3e2aa5f2d231eb1d1f178ffd1f5}{LAYER\_REGISTERED}},\ \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69aa31d0da768c6be2ff8464619813b43046}{LAYER\_FAILED}}\ \}\ \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69a}{LayerState}};}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00018\ \ \ guint\ \mbox{\hyperlink{structGuiLayerItem_aee61d77c74fdf564259480589401c89d}{serial}};}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structGuiLayerItem_aa268d2a86ba6e58d44b5e7bb08098d81}{id}};}
+\DoxyCodeLine{00020\ \ \ \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69a}{LayerState}}\ \mbox{\hyperlink{structGuiLayerItem_a784985f8ef1dfe6bd0b6207485720f96}{state}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structGuiLayerItem_a9a8861ae36d30b18439de95d51db6520}{path}};}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structGuiLayerItem_a394e8643d112c7585f80c2efe5b00ec4}{name}};}
+\DoxyCodeLine{00023\ \ \ \mbox{\hyperlink{structRegistrationResult}{RegistrationResult}}\ \mbox{\hyperlink{structGuiLayerItem_a923e04266c946c31210cd9fc1788a8ea}{result}};}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{double}\ quad[8];}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{double}\ bbox[4];}
+\DoxyCodeLine{00026\ \ \ gboolean\ \mbox{\hyperlink{structGuiLayerItem_a3df814c855d8707fa0983f5cf45dc72e}{visible}};}
+\DoxyCodeLine{00027\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structGuiLayerItem_a8008b449193549b418981964256201be}{opacity}};}
+\DoxyCodeLine{00028\ \}\ \mbox{\hyperlink{structGuiLayerItem}{GuiLayerItem}};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structGuiLayers}{GuiLayers}}\ \{}
+\DoxyCodeLine{00031\ \ \ \mbox{\hyperlink{structGuiApp}{GuiApp}}*\ \mbox{\hyperlink{structGuiLayers_a5a6067b1293832da188990f1a538368f}{app}};}
+\DoxyCodeLine{00032\ \ \ GtkWidget*\ \mbox{\hyperlink{structGuiLayers_aa7db4d36756e3dd805f0af53ef1f6acd}{box}};}
+\DoxyCodeLine{00033\ \ \ GtkWidget*\ \mbox{\hyperlink{structGuiLayers_a64fb8a70a0548713556a7649ab5f8274}{list}};}
+\DoxyCodeLine{00034\ \ \ GtkWidget*\ \mbox{\hyperlink{structGuiLayers_aee0789dde705396981694e12901aacdc}{opacity\_scale}};}
+\DoxyCodeLine{00035\ \ \ gulong\ \mbox{\hyperlink{structGuiLayers_add6e3bcfdfce4b2d7e482a8d1daa2cbd}{opacity\_changed\_handler}};}
+\DoxyCodeLine{00036\ \ \ GPtrArray*\ \mbox{\hyperlink{structGuiLayers_af6c686e5cef03c65fd385fac8394f5bb}{items}};}
+\DoxyCodeLine{00037\ \ \ guint\ \mbox{\hyperlink{structGuiLayers_a1d39df75dc2ce74429e712bb4186905d}{next\_serial}};}
+\DoxyCodeLine{00038\ \ \ guint\ \mbox{\hyperlink{structGuiLayers_adcfff55400820f3de176e650c07782a7}{update\_source}};}
+\DoxyCodeLine{00039\ \ \ guint\ \mbox{\hyperlink{structGuiLayers_ada2f4f5ab6755e8740411757e119536d}{announced}};}
+\DoxyCodeLine{00040\ \ \ gboolean\ \mbox{\hyperlink{structGuiLayers_aba8f1adfa8d3d159ca5c953ee053e7a8}{loading}};}
+\DoxyCodeLine{00041\ \};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00047\ \mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ \mbox{\hyperlink{layers_8h_a013862aca4417c89c79bcc5b3c58d2a0}{gui\_layers\_new}}(\mbox{\hyperlink{structGuiApp}{GuiApp}}*\ app);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_a1f7fc622ab72d0c941661d6dac038cb5}{gui\_layers\_free}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00059\ GtkWidget*\ \mbox{\hyperlink{layers_8h_add34b7ab10fd20e2a21b1d9a9eee88f8}{gui\_layers\_widget}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00066\ \mbox{\hyperlink{structGuiLayerItem}{GuiLayerItem}}*\ \mbox{\hyperlink{layers_8h_a99c0b01d997b56c2624f17f296ec0c5b}{gui\_layers\_enqueue}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00073\ \mbox{\hyperlink{structGuiLayerItem}{GuiLayerItem}}*\ \mbox{\hyperlink{layers_8h_a23476eead71661514c1aedf756ad7f3f}{gui\_layers\_find}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers,\ guint\ serial);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00079\ \mbox{\hyperlink{structGuiLayerItem}{GuiLayerItem}}*\ \mbox{\hyperlink{layers_8h_a84b477818a87616860a147ed2472b077}{gui\_layers\_next\_queued}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00086\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_a3ab2366569aa9239546457bc31f43837}{gui\_layers\_set\_registering}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers,\ \mbox{\hyperlink{structGuiLayerItem}{GuiLayerItem}}*\ item);}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00094\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_a90f187d935f381bb5bcfde4f301824b3}{gui\_layers\_set\_registered}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers,\ \mbox{\hyperlink{structGuiLayerItem}{GuiLayerItem}}*\ item,}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structRegistrationResult}{RegistrationResult}}*\ result);}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00102\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_ad34eb79d6c1f99b496f668bcda11f2f3}{gui\_layers\_set\_failed}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers,\ \mbox{\hyperlink{structGuiLayerItem}{GuiLayerItem}}*\ item);}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00108\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_a07dd89c231df18003cf5edffc02c4c7d}{gui\_layers\_fail\_waiting}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers);}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00118\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_aa5ee9d64a2075af1c1bb86225e00f548}{gui\_layers\_counts}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers,\ \textcolor{keywordtype}{int}*\ registered,\ \textcolor{keywordtype}{int}*\ failed,\ \textcolor{keywordtype}{int}*\ waiting,}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}*\ total);}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00125\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_a5adbef6f053a040f126b7235dbb48a0c}{gui\_layers\_request\_update}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00131\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_a4e929633c56fc520ff11faf5994e8d2a}{gui\_layers\_clear}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers);}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00138\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{layers_8h_a64313f3c20afd0b3dc6eafa9b2108c9f}{gui\_layers\_select\_by\_id}}(\mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ layers,\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ LAYERS\_H}}
+
+\end{DoxyCode}

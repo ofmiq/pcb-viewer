@@ -1,0 +1,30 @@
+\doxysection{project.\+h}
+\hypertarget{project_8h_source}{}\label{project_8h_source}\index{project.h@{project.h}}
+\mbox{\hyperlink{project_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PROJECT\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PROJECT\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <glib.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{app_8h}{app.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{registration_8h}{registration.h}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structProject}{Project}}\ \{}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structProject_a409246fff9b039f3a65a672658656e29}{file}};}
+\DoxyCodeLine{00017\ \ \ GKeyFile*\ \mbox{\hyperlink{structProject_a11353a714b1d1bb40d27db6f7d4c0526}{keys}};}
+\DoxyCodeLine{00018\ \ \ gint64\ \mbox{\hyperlink{structProject_a3ec8e21bf66754e69b8e01a73bcd906d}{overview\_size}};}
+\DoxyCodeLine{00019\ \ \ gint64\ \mbox{\hyperlink{structProject_a0a3c3fc1ec90e593033a2c4ca6e94555}{overview\_mtime}};}
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00026\ \mbox{\hyperlink{structProject}{Project}}*\ \mbox{\hyperlink{project_8h_a15a686e7bd38f05732653921e39af066}{project\_open}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ overview\_path);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00032\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{project_8h_a3e955c92e20411f16021e46eef54698a}{project\_free}}(\mbox{\hyperlink{structProject}{Project}}*\ \mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}});}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00040\ gboolean\ \mbox{\hyperlink{project_8h_ab7fd46d6b3a36728765bbb9ffca55a7a}{project\_lookup}}(\mbox{\hyperlink{structProject}{Project}}*\ \mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ detail\_path,\ \mbox{\hyperlink{structRegistrationResult}{RegistrationResult}}*\ result);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{project_8h_afbbc0eec3933151993069a90383aa3a8}{project\_store}}(\mbox{\hyperlink{structProject}{Project}}*\ \mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ detail\_path,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structRegistrationResult}{RegistrationResult}}*\ result);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ PROJECT\_H}}
+
+\end{DoxyCode}

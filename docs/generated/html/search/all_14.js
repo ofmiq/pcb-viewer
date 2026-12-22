@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['t_0',['T',['../structNormalization.html#a9ec459d5ebc2f996930f52344404bbdb',1,'Normalization']]],
+  ['t_5finverse_1',['T_inverse',['../structNormalization.html#ac8a9a59858abae49444de262d2dad6f8',1,'Normalization']]],
+  ['take_5floaded_5ftiles_2',['take_loaded_tiles',['../scene_8c.html#a63c1ffacaca9db7afa5d2bf5b8fb9cfc',1,'scene.c']]],
+  ['target_3',['target',['../structGuiCanvas.html#a6459ff0d640f8b79cd1ae44aeedda1e8',1,'GuiCanvas']]],
+  ['the_20documentation_4',['Building the documentation',['../group__gui.html#build_docs',1,'']]],
+  ['thread_5',['thread',['../structLoader.html#a69f0301b04fe68813fcad7da37c691cc',1,'Loader']]],
+  ['threshold_6',['threshold',['../structRansacParams.html#ab7854973f230f7cdcd38c3b928f38eb3',1,'RansacParams::threshold'],['../core__config_8h.html#a4679d8ea8690999a6c6c7c0cb245c879',1,'THRESHOLD:&#160;core_config.h']]],
+  ['tick_7',['tick',['../structTileCache.html#a06cceef91728345750c55c0fc8f4f4e8',1,'TileCache']]],
+  ['tile_5frect_8',['tile_rect',['../tiles_8c.html#a3a63061801f3347e10114ce08c5e00c8',1,'tile_rect(int tx, int ty, int level_w, int level_h, int *x, int *y, int *w, int *h):&#160;tiles.c'],['../tiles_8h.html#a3a63061801f3347e10114ce08c5e00c8',1,'tile_rect(int tx, int ty, int level_w, int level_h, int *x, int *y, int *w, int *h):&#160;tiles.c']]],
+  ['tile_5fsize_9',['TILE_SIZE',['../render__config_8h.html#a62ecd70800687eb2d625af180c4210d7',1,'render_config.h']]],
+  ['tilecache_10',['TileCache',['../structTileCache.html',1,'']]],
+  ['tilekey_11',['TileKey',['../structTileKey.html',1,'']]],
+  ['tilerange_12',['TileRange',['../structTileRange.html',1,'']]],
+  ['tiles_2ec_13',['tiles.c',['../tiles_8c.html',1,'']]],
+  ['tiles_2eh_14',['tiles.h',['../tiles_8h.html',1,'']]],
+  ['tiles_5fvisible_15',['tiles_visible',['../tiles_8c.html#a6432850164eccd446a2c6cd464d55da0',1,'tiles_visible(double x0, double y0, double x1, double y1, int level_w, int level_h):&#160;tiles.c'],['../tiles_8h.html#a6432850164eccd446a2c6cd464d55da0',1,'tiles_visible(double x0, double y0, double x1, double y1, int level_w, int level_h):&#160;tiles.c']]],
+  ['time_5fexec_16',['TIME_EXEC',['../debug_8h.html#a806c1474c325b69fdbb14b14d69a5d68',1,'debug.h']]],
+  ['top_5fk_5fselect_17',['top_k_select',['../corners_8c.html#aef3705556d50ca89aa22901ed944b4f7',1,'top_k_select(const Keypoint *keypoints, int count, int k, int *out_count):&#160;corners.c'],['../corners_8h.html#aef3705556d50ca89aa22901ed944b4f7',1,'top_k_select(const Keypoint *keypoints, int count, int k, int *out_count):&#160;corners.c']]],
+  ['train_5fidx_18',['train_idx',['../structMatch.html#afa6baa99578efe27238b3a56b85d9a4b',1,'Match']]],
+  ['tx_19',['tx',['../structTileKey.html#a58e681ae324b6ddf73b3e479b7245800',1,'TileKey::tx'],['../structPcbView.html#a57f32ac70339be423f4c8f8f9e65c102',1,'PcbView::tx']]],
+  ['tx0_20',['tx0',['../structTileRange.html#a4d9dd542853a6ef8aadbc56d67e36e64',1,'TileRange']]],
+  ['tx1_21',['tx1',['../structTileRange.html#ac4ae94855cad34b2c6e36aa70d29725b',1,'TileRange']]],
+  ['ty_22',['ty',['../structPcbView.html#a26f88a953f218d0e1e780465d453623f',1,'PcbView::ty'],['../structTileKey.html#a4841740a4e84da30f49a7f7177a15dd2',1,'TileKey::ty']]],
+  ['ty0_23',['ty0',['../structTileRange.html#a7395abc05c6d2c27647fddb18fb967e0',1,'TileRange']]],
+  ['ty1_24',['ty1',['../structTileRange.html#ad73b77599f7d6cf2bdf58f2c2d7074f5',1,'TileRange']]]
+];

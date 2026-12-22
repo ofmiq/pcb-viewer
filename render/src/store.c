@@ -1,3 +1,9 @@
+/**
+ * @file store.c
+ * @brief Tiled image rendering and scene management implementation.
+ * @ingroup render
+ */
+
 #include "store.h"
 
 #include <dirent.h>

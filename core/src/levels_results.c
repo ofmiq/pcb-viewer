@@ -1,3 +1,9 @@
+/**
+ * @file levels_results.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #include "levels_results.h"
 
 #include <stdlib.h>

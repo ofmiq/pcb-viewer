@@ -1,0 +1,156 @@
+\doxysection{app.\+c File Reference}
+\hypertarget{app_8c}{}\label{app_8c}\index{app.c@{app.c}}
+
+
+GTK application and user-\/interface implementation.  
+
+
+{\ttfamily \#include "{}app.\+h"{}}\newline
+{\ttfamily \#include $<$stdarg.\+h$>$}\newline
+{\ttfamily \#include "{}canvas.\+h"{}}\newline
+{\ttfamily \#include "{}files.\+h"{}}\newline
+{\ttfamily \#include "{}gui\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}layers.\+h"{}}\newline
+{\ttfamily \#include "{}project.\+h"{}}\newline
+{\ttfamily \#include "{}register.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structOverviewJob}{Overview\+Job}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static gboolean \mbox{\hyperlink{app_8c_af7bdb4a2683e622575a31b73afb66ff2}{redraw\+\_\+idle}} (gpointer data)
+\item 
+static void \mbox{\hyperlink{app_8c_a5f3189bd3f9cf4e17743e4524a8bda44}{on\+\_\+scene\+\_\+changed}} (void \texorpdfstring{$\ast$}{*}user)
+\item 
+\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{app_8c_a72c71adf25e2e03a2f218b50327d4132}{gui\+\_\+app\+\_\+new}} (void)
+\begin{DoxyCompactList}\small\item\em Create and initialize application state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{app_8c_ac91a7ae604c49b5a045017bfd0022cd3}{gui\+\_\+app\+\_\+free}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Release application state and owned resources. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{app_8c_a891c7008662ff51963e58b66656b6cd4}{overview\+\_\+job\+\_\+free}} (gpointer data)
+\item 
+static void \mbox{\hyperlink{app_8c_a9726709365a5727a25eef4375997a2fe}{overview\+\_\+thread}} (GTask \texorpdfstring{$\ast$}{*}task, gpointer source, gpointer data, GCancellable \texorpdfstring{$\ast$}{*}cancel)
+\item 
+static void \mbox{\hyperlink{app_8c_a1d81cf595be6ac8da6ba1efd74631b04}{overview\+\_\+done}} (GObject \texorpdfstring{$\ast$}{*}source, GAsync\+Result \texorpdfstring{$\ast$}{*}result, gpointer data)
+\item 
+gboolean \mbox{\hyperlink{app_8c_aa802e771969860b3d5a924c44c00f866}{gui\+\_\+app\+\_\+load\+\_\+overview}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Load an overview image into the application. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{app_8c_ab30e966e7763f2092146db968c6173d1}{gui\+\_\+app\+\_\+set\+\_\+status}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, const char \texorpdfstring{$\ast$}{*}format,...)
+\item 
+void \mbox{\hyperlink{app_8c_a2a9beed3bc958c11259cfc298f179a46}{gui\+\_\+app\+\_\+update\+\_\+busy}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Refresh the application busy indicator. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GTK application and user-\/interface implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{app_8c_ac91a7ae604c49b5a045017bfd0022cd3}\label{app_8c_ac91a7ae604c49b5a045017bfd0022cd3} 
+\index{app.c@{app.c}!gui\_app\_free@{gui\_app\_free}}
+\index{gui\_app\_free@{gui\_app\_free}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{gui\_app\_free()}{gui\_app\_free()}}
+{\footnotesize\ttfamily void gui\+\_\+app\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Release application state and owned resources. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{app_8c_aa802e771969860b3d5a924c44c00f866}\label{app_8c_aa802e771969860b3d5a924c44c00f866} 
+\index{app.c@{app.c}!gui\_app\_load\_overview@{gui\_app\_load\_overview}}
+\index{gui\_app\_load\_overview@{gui\_app\_load\_overview}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{gui\_app\_load\_overview()}{gui\_app\_load\_overview()}}
+{\footnotesize\ttfamily gboolean gui\+\_\+app\+\_\+load\+\_\+overview (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{path }\end{DoxyParamCaption})}
+
+
+
+Load an overview image into the application. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE on success; otherwise FALSE. 
+\end{DoxyReturn}
+\Hypertarget{app_8c_a72c71adf25e2e03a2f218b50327d4132}\label{app_8c_a72c71adf25e2e03a2f218b50327d4132} 
+\index{app.c@{app.c}!gui\_app\_new@{gui\_app\_new}}
+\index{gui\_app\_new@{gui\_app\_new}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{gui\_app\_new()}{gui\_app\_new()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*} gui\+\_\+app\+\_\+new (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Create and initialize application state. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{app_8c_ab30e966e7763f2092146db968c6173d1}\label{app_8c_ab30e966e7763f2092146db968c6173d1} 
+\index{app.c@{app.c}!gui\_app\_set\_status@{gui\_app\_set\_status}}
+\index{gui\_app\_set\_status@{gui\_app\_set\_status}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{gui\_app\_set\_status()}{gui\_app\_set\_status()}}
+{\footnotesize\ttfamily void gui\+\_\+app\+\_\+set\+\_\+status (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{format,  }\item[{}]{... }\end{DoxyParamCaption})}
+
+\Hypertarget{app_8c_a2a9beed3bc958c11259cfc298f179a46}\label{app_8c_a2a9beed3bc958c11259cfc298f179a46} 
+\index{app.c@{app.c}!gui\_app\_update\_busy@{gui\_app\_update\_busy}}
+\index{gui\_app\_update\_busy@{gui\_app\_update\_busy}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{gui\_app\_update\_busy()}{gui\_app\_update\_busy()}}
+{\footnotesize\ttfamily void gui\+\_\+app\+\_\+update\+\_\+busy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Refresh the application busy indicator. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{app_8c_a5f3189bd3f9cf4e17743e4524a8bda44}\label{app_8c_a5f3189bd3f9cf4e17743e4524a8bda44} 
+\index{app.c@{app.c}!on\_scene\_changed@{on\_scene\_changed}}
+\index{on\_scene\_changed@{on\_scene\_changed}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{on\_scene\_changed()}{on\_scene\_changed()}}
+{\footnotesize\ttfamily static void on\+\_\+scene\+\_\+changed (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{user }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{app_8c_a1d81cf595be6ac8da6ba1efd74631b04}\label{app_8c_a1d81cf595be6ac8da6ba1efd74631b04} 
+\index{app.c@{app.c}!overview\_done@{overview\_done}}
+\index{overview\_done@{overview\_done}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{overview\_done()}{overview\_done()}}
+{\footnotesize\ttfamily static void overview\+\_\+done (\begin{DoxyParamCaption}\item[{GObject \texorpdfstring{$\ast$}{*}}]{source,  }\item[{GAsync\+Result \texorpdfstring{$\ast$}{*}}]{result,  }\item[{gpointer}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{app_8c_a891c7008662ff51963e58b66656b6cd4}\label{app_8c_a891c7008662ff51963e58b66656b6cd4} 
+\index{app.c@{app.c}!overview\_job\_free@{overview\_job\_free}}
+\index{overview\_job\_free@{overview\_job\_free}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{overview\_job\_free()}{overview\_job\_free()}}
+{\footnotesize\ttfamily static void overview\+\_\+job\+\_\+free (\begin{DoxyParamCaption}\item[{gpointer}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{app_8c_a9726709365a5727a25eef4375997a2fe}\label{app_8c_a9726709365a5727a25eef4375997a2fe} 
+\index{app.c@{app.c}!overview\_thread@{overview\_thread}}
+\index{overview\_thread@{overview\_thread}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{overview\_thread()}{overview\_thread()}}
+{\footnotesize\ttfamily static void overview\+\_\+thread (\begin{DoxyParamCaption}\item[{GTask \texorpdfstring{$\ast$}{*}}]{task,  }\item[{gpointer}]{source,  }\item[{gpointer}]{data,  }\item[{GCancellable \texorpdfstring{$\ast$}{*}}]{cancel }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{app_8c_af7bdb4a2683e622575a31b73afb66ff2}\label{app_8c_af7bdb4a2683e622575a31b73afb66ff2} 
+\index{app.c@{app.c}!redraw\_idle@{redraw\_idle}}
+\index{redraw\_idle@{redraw\_idle}!app.c@{app.c}}
+\doxysubsubsection{\texorpdfstring{redraw\_idle()}{redraw\_idle()}}
+{\footnotesize\ttfamily static gboolean redraw\+\_\+idle (\begin{DoxyParamCaption}\item[{gpointer}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

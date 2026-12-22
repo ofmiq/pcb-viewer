@@ -1,3 +1,9 @@
+/**
+ * @file preprocessing.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #include "preprocessing.h"
 
 #include <stdlib.h>

@@ -1,0 +1,200 @@
+\doxysection{register.\+c File Reference}
+\hypertarget{register_8c}{}\label{register_8c}\index{register.c@{register.c}}
+
+
+GTK application and user-\/interface implementation.  
+
+
+{\ttfamily \#include "{}register.\+h"{}}\newline
+{\ttfamily \#include "{}canvas.\+h"{}}\newline
+{\ttfamily \#include "{}layers.\+h"{}}\newline
+{\ttfamily \#include "{}project.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{register_8c_ab578376bf21d89d5677583854d899054}{overview\+\_\+ref\+\_\+new}} (\mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}overview)
+\begin{DoxyCompactList}\small\item\em Create a reference-\/counted overview handle. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{register_8c_a2323a6c7553722310e3f73cec64d303b}{overview\+\_\+ref\+\_\+acquire}} (\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}ref)
+\begin{DoxyCompactList}\small\item\em Acquire another reference to an overview handle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{register_8c_aac81b01aaddc9520290db0d65e4fb256}{overview\+\_\+ref\+\_\+release}} (\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}ref)
+\begin{DoxyCompactList}\small\item\em Release an overview handle reference. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{register_8c_ad2681842a95d46fe73efd68a6da3cb02}{register\+\_\+job\+\_\+free}} (\mbox{\hyperlink{structRegisterJob}{Register\+Job}} \texorpdfstring{$\ast$}{*}job)
+\item 
+static void \mbox{\hyperlink{register_8c_af5442de07d181591d33bb74101274f83}{update\+\_\+pending}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\item 
+static void \mbox{\hyperlink{register_8c_a90bca84355a35c424396f5defda57168}{report\+\_\+progress}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, const char \texorpdfstring{$\ast$}{*}last)
+\item 
+static void \mbox{\hyperlink{register_8c_a3e52ab6f13cc60bfade4d8cf71a8c236}{on\+\_\+item\+\_\+registered}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, const \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\item 
+static void \mbox{\hyperlink{register_8c_a8749b4f9397cc6608b5fe81300b6f975}{pump}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\item 
+static void \mbox{\hyperlink{register_8c_acea0befde8663b120f4a76641e97ee4d}{register\+\_\+thread}} (GTask \texorpdfstring{$\ast$}{*}task, gpointer source, gpointer task\+\_\+data, GCancellable \texorpdfstring{$\ast$}{*}cancellable)
+\item 
+static gboolean \mbox{\hyperlink{register_8c_aa206bbcf7bb59e57bf9859fcdcabe032}{verify\+\_\+overview}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, \mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}ref)
+\item 
+static void \mbox{\hyperlink{register_8c_a117d6df96a9daba8cedf05908e6e1114}{handle\+\_\+result}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, \mbox{\hyperlink{structRegisterJob}{Register\+Job}} \texorpdfstring{$\ast$}{*}job)
+\item 
+static void \mbox{\hyperlink{register_8c_aee9774c6506c4b008248c26e175fed01}{on\+\_\+register\+\_\+done}} (GObject \texorpdfstring{$\ast$}{*}source, GAsync\+Result \texorpdfstring{$\ast$}{*}result, gpointer user\+\_\+data)
+\item 
+static \mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{register_8c_ab4c13c57c6cc6f56efef9966baec6f8a}{ensure\+\_\+overview\+\_\+ref}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\item 
+void \mbox{\hyperlink{register_8c_ad549c6989b3b1b60564432e48f15e280}{gui\+\_\+register\+\_\+details}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}paths, guint count)
+\begin{DoxyCompactList}\small\item\em Start registration jobs for the selected detail images. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static GMutex \mbox{\hyperlink{register_8c_aec1066b61a0b4fa352993f037f8787bb}{register\+\_\+lock}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GTK application and user-\/interface implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{register_8c_ab4c13c57c6cc6f56efef9966baec6f8a}\label{register_8c_ab4c13c57c6cc6f56efef9966baec6f8a} 
+\index{register.c@{register.c}!ensure\_overview\_ref@{ensure\_overview\_ref}}
+\index{ensure\_overview\_ref@{ensure\_overview\_ref}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{ensure\_overview\_ref()}{ensure\_overview\_ref()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} ensure\+\_\+overview\+\_\+ref (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_ad549c6989b3b1b60564432e48f15e280}\label{register_8c_ad549c6989b3b1b60564432e48f15e280} 
+\index{register.c@{register.c}!gui\_register\_details@{gui\_register\_details}}
+\index{gui\_register\_details@{gui\_register\_details}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{gui\_register\_details()}{gui\_register\_details()}}
+{\footnotesize\ttfamily void gui\+\_\+register\+\_\+details (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{paths,  }\item[{guint}]{count }\end{DoxyParamCaption})}
+
+
+
+Start registration jobs for the selected detail images. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\mbox{\texttt{ in}}  & {\em paths} & File system path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{register_8c_a117d6df96a9daba8cedf05908e6e1114}\label{register_8c_a117d6df96a9daba8cedf05908e6e1114} 
+\index{register.c@{register.c}!handle\_result@{handle\_result}}
+\index{handle\_result@{handle\_result}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{handle\_result()}{handle\_result()}}
+{\footnotesize\ttfamily static void handle\+\_\+result (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{\mbox{\hyperlink{structRegisterJob}{Register\+Job}} \texorpdfstring{$\ast$}{*}}]{job }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_a3e52ab6f13cc60bfade4d8cf71a8c236}\label{register_8c_a3e52ab6f13cc60bfade4d8cf71a8c236} 
+\index{register.c@{register.c}!on\_item\_registered@{on\_item\_registered}}
+\index{on\_item\_registered@{on\_item\_registered}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{on\_item\_registered()}{on\_item\_registered()}}
+{\footnotesize\ttfamily static void on\+\_\+item\+\_\+registered (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{const \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_aee9774c6506c4b008248c26e175fed01}\label{register_8c_aee9774c6506c4b008248c26e175fed01} 
+\index{register.c@{register.c}!on\_register\_done@{on\_register\_done}}
+\index{on\_register\_done@{on\_register\_done}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{on\_register\_done()}{on\_register\_done()}}
+{\footnotesize\ttfamily static void on\+\_\+register\+\_\+done (\begin{DoxyParamCaption}\item[{GObject \texorpdfstring{$\ast$}{*}}]{source,  }\item[{GAsync\+Result \texorpdfstring{$\ast$}{*}}]{result,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_a2323a6c7553722310e3f73cec64d303b}\label{register_8c_a2323a6c7553722310e3f73cec64d303b} 
+\index{register.c@{register.c}!overview\_ref\_acquire@{overview\_ref\_acquire}}
+\index{overview\_ref\_acquire@{overview\_ref\_acquire}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{overview\_ref\_acquire()}{overview\_ref\_acquire()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} overview\+\_\+ref\+\_\+acquire (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}}]{ref }\end{DoxyParamCaption})}
+
+
+
+Acquire another reference to an overview handle. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ref} & Reference-\/counted overview handle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{register_8c_ab578376bf21d89d5677583854d899054}\label{register_8c_ab578376bf21d89d5677583854d899054} 
+\index{register.c@{register.c}!overview\_ref\_new@{overview\_ref\_new}}
+\index{overview\_ref\_new@{overview\_ref\_new}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{overview\_ref\_new()}{overview\_ref\_new()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} overview\+\_\+ref\+\_\+new (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}}]{overview }\end{DoxyParamCaption})}
+
+
+
+Create a reference-\/counted overview handle. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em overview} & Reference overview image or object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{register_8c_aac81b01aaddc9520290db0d65e4fb256}\label{register_8c_aac81b01aaddc9520290db0d65e4fb256} 
+\index{register.c@{register.c}!overview\_ref\_release@{overview\_ref\_release}}
+\index{overview\_ref\_release@{overview\_ref\_release}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{overview\_ref\_release()}{overview\_ref\_release()}}
+{\footnotesize\ttfamily void overview\+\_\+ref\+\_\+release (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}}]{ref }\end{DoxyParamCaption})}
+
+
+
+Release an overview handle reference. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ref} & Reference-\/counted overview handle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{register_8c_a8749b4f9397cc6608b5fe81300b6f975}\label{register_8c_a8749b4f9397cc6608b5fe81300b6f975} 
+\index{register.c@{register.c}!pump@{pump}}
+\index{pump@{pump}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{pump()}{pump()}}
+{\footnotesize\ttfamily static void pump (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_ad2681842a95d46fe73efd68a6da3cb02}\label{register_8c_ad2681842a95d46fe73efd68a6da3cb02} 
+\index{register.c@{register.c}!register\_job\_free@{register\_job\_free}}
+\index{register\_job\_free@{register\_job\_free}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{register\_job\_free()}{register\_job\_free()}}
+{\footnotesize\ttfamily static void register\+\_\+job\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structRegisterJob}{Register\+Job}} \texorpdfstring{$\ast$}{*}}]{job }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_acea0befde8663b120f4a76641e97ee4d}\label{register_8c_acea0befde8663b120f4a76641e97ee4d} 
+\index{register.c@{register.c}!register\_thread@{register\_thread}}
+\index{register\_thread@{register\_thread}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{register\_thread()}{register\_thread()}}
+{\footnotesize\ttfamily static void register\+\_\+thread (\begin{DoxyParamCaption}\item[{GTask \texorpdfstring{$\ast$}{*}}]{task,  }\item[{gpointer}]{source,  }\item[{gpointer}]{task\+\_\+data,  }\item[{GCancellable \texorpdfstring{$\ast$}{*}}]{cancellable }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_a90bca84355a35c424396f5defda57168}\label{register_8c_a90bca84355a35c424396f5defda57168} 
+\index{register.c@{register.c}!report\_progress@{report\_progress}}
+\index{report\_progress@{report\_progress}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{report\_progress()}{report\_progress()}}
+{\footnotesize\ttfamily static void report\+\_\+progress (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{last }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_af5442de07d181591d33bb74101274f83}\label{register_8c_af5442de07d181591d33bb74101274f83} 
+\index{register.c@{register.c}!update\_pending@{update\_pending}}
+\index{update\_pending@{update\_pending}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{update\_pending()}{update\_pending()}}
+{\footnotesize\ttfamily static void update\+\_\+pending (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{register_8c_aa206bbcf7bb59e57bf9859fcdcabe032}\label{register_8c_aa206bbcf7bb59e57bf9859fcdcabe032} 
+\index{register.c@{register.c}!verify\_overview@{verify\_overview}}
+\index{verify\_overview@{verify\_overview}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{verify\_overview()}{verify\_overview()}}
+{\footnotesize\ttfamily static gboolean verify\+\_\+overview (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}}]{ref }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{register_8c_aec1066b61a0b4fa352993f037f8787bb}\label{register_8c_aec1066b61a0b4fa352993f037f8787bb} 
+\index{register.c@{register.c}!register\_lock@{register\_lock}}
+\index{register\_lock@{register\_lock}!register.c@{register.c}}
+\doxysubsubsection{\texorpdfstring{register\_lock}{register\_lock}}
+{\footnotesize\ttfamily GMutex register\+\_\+lock\hspace{0.3cm}{\ttfamily [static]}}
+

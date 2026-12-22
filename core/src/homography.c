@@ -1,3 +1,9 @@
+/**
+ * @file homography.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #include "homography.h"
 
 #include <gsl/gsl_blas.h>

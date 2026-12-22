@@ -1,0 +1,233 @@
+\doxysection{picture.\+h File Reference}
+\hypertarget{picture_8h}{}\label{picture_8h}\index{picture.h@{picture.h}}
+
+
+Image pyramid and tile access for a scene picture.  
+
+
+{\ttfamily \#include $<$cairo.\+h$>$}\newline
+{\ttfamily \#include "{}cache.\+h"{}}\newline
+{\ttfamily \#include "{}pyramid.\+h"{}}\newline
+{\ttfamily \#include "{}render\+\_\+config.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPicture}{Picture}}
+\begin{DoxyCompactList}\small\item\em Image pyramid and tile-\/storage metadata for one scene image. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{picture_8h_ae3d0e148b8f2aa8b301e702189372d74}{picture\+\_\+create}} (cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}base, int owner, const char \texorpdfstring{$\ast$}{*}dir)
+\begin{DoxyCompactList}\small\item\em Create a picture and its image pyramid from a Cairo surface. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{picture_8h_a8b32e87b92798516c13ae676597567e0}{picture\+\_\+free}} (\mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Release a picture and its pyramid. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{picture_8h_a050ea9fabc56dc1fb27b52c21a31cbea}{picture\+\_\+enable\+\_\+disk}} (\mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p, const char \texorpdfstring{$\ast$}{*}dir)
+\begin{DoxyCompactList}\small\item\em Enable persistent tile storage for a picture. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{picture_8h_ac4f92031757becf1d753fe0df31bada1}{picture\+\_\+owner}} (const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Return the picture owner identifier. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{picture_8h_a821a34eb77deb3ecc25958a8362d56b7}{picture\+\_\+level\+\_\+count}} (const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Return the number of available pyramid levels. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{picture_8h_a4d1a0c3d242d7fa1eb438603e36dc678}{picture\+\_\+level\+\_\+width}} (const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p, int level)
+\begin{DoxyCompactList}\small\item\em Return the width of a pyramid level. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{picture_8h_ad8adcf4cb84966262d358272f31869d3}{picture\+\_\+level\+\_\+height}} (const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p, int level)
+\begin{DoxyCompactList}\small\item\em Return the height of a pyramid level. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{picture_8h_aae1195d647293aec9f124be68ed907cb}{picture\+\_\+tile\+\_\+bounds}} (const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p, int level, int tx, int ty, int \texorpdfstring{$\ast$}{*}x0, int \texorpdfstring{$\ast$}{*}y0, int \texorpdfstring{$\ast$}{*}x1, int \texorpdfstring{$\ast$}{*}y1)
+\begin{DoxyCompactList}\small\item\em Get the image-\/space bounds of a tile. \end{DoxyCompactList}\item 
+cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{picture_8h_a967ebf88f068801d9b8f9e3b6203e7b5}{picture\+\_\+get\+\_\+tile}} (const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p, \mbox{\hyperlink{structTileKey}{Tile\+Key}} key)
+\begin{DoxyCompactList}\small\item\em Get a tile from the picture pyramid. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image pyramid and tile access for a scene picture. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{picture_8h_ae3d0e148b8f2aa8b301e702189372d74}\label{picture_8h_ae3d0e148b8f2aa8b301e702189372d74} 
+\index{picture.h@{picture.h}!picture\_create@{picture\_create}}
+\index{picture\_create@{picture\_create}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_create()}{picture\_create()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*} picture\+\_\+create (\begin{DoxyParamCaption}\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{base,  }\item[{int}]{owner,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{dir }\end{DoxyParamCaption})}
+
+
+
+Create a picture and its image pyramid from a Cairo surface. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em base} & Base image surface. \\
+\hline
+\mbox{\texttt{ in}}  & {\em owner} & Owner identifier used to group or remove tiles. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dir} & Storage directory path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{picture_8h_a050ea9fabc56dc1fb27b52c21a31cbea}\label{picture_8h_a050ea9fabc56dc1fb27b52c21a31cbea} 
+\index{picture.h@{picture.h}!picture\_enable\_disk@{picture\_enable\_disk}}
+\index{picture\_enable\_disk@{picture\_enable\_disk}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_enable\_disk()}{picture\_enable\_disk()}}
+{\footnotesize\ttfamily void picture\+\_\+enable\+\_\+disk (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{dir }\end{DoxyParamCaption})}
+
+
+
+Enable persistent tile storage for a picture. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dir} & Storage directory path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{picture_8h_a8b32e87b92798516c13ae676597567e0}\label{picture_8h_a8b32e87b92798516c13ae676597567e0} 
+\index{picture.h@{picture.h}!picture\_free@{picture\_free}}
+\index{picture\_free@{picture\_free}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_free()}{picture\_free()}}
+{\footnotesize\ttfamily void picture\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Release a picture and its pyramid. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{picture_8h_a967ebf88f068801d9b8f9e3b6203e7b5}\label{picture_8h_a967ebf88f068801d9b8f9e3b6203e7b5} 
+\index{picture.h@{picture.h}!picture\_get\_tile@{picture\_get\_tile}}
+\index{picture\_get\_tile@{picture\_get\_tile}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_get\_tile()}{picture\_get\_tile()}}
+{\footnotesize\ttfamily cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} picture\+\_\+get\+\_\+tile (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}}}]{key }\end{DoxyParamCaption})}
+
+
+
+Get a tile from the picture pyramid. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Tile key; receives the key of the completed tile when used as output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{picture_8h_a821a34eb77deb3ecc25958a8362d56b7}\label{picture_8h_a821a34eb77deb3ecc25958a8362d56b7} 
+\index{picture.h@{picture.h}!picture\_level\_count@{picture\_level\_count}}
+\index{picture\_level\_count@{picture\_level\_count}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_level\_count()}{picture\_level\_count()}}
+{\footnotesize\ttfamily int picture\+\_\+level\+\_\+count (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Return the number of available pyramid levels. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{picture_8h_ad8adcf4cb84966262d358272f31869d3}\label{picture_8h_ad8adcf4cb84966262d358272f31869d3} 
+\index{picture.h@{picture.h}!picture\_level\_height@{picture\_level\_height}}
+\index{picture\_level\_height@{picture\_level\_height}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_level\_height()}{picture\_level\_height()}}
+{\footnotesize\ttfamily int picture\+\_\+level\+\_\+height (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{level }\end{DoxyParamCaption})}
+
+
+
+Return the height of a pyramid level. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\mbox{\texttt{ in}}  & {\em level} & Pyramid level index. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{picture_8h_a4d1a0c3d242d7fa1eb438603e36dc678}\label{picture_8h_a4d1a0c3d242d7fa1eb438603e36dc678} 
+\index{picture.h@{picture.h}!picture\_level\_width@{picture\_level\_width}}
+\index{picture\_level\_width@{picture\_level\_width}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_level\_width()}{picture\_level\_width()}}
+{\footnotesize\ttfamily int picture\+\_\+level\+\_\+width (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{level }\end{DoxyParamCaption})}
+
+
+
+Return the width of a pyramid level. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\mbox{\texttt{ in}}  & {\em level} & Pyramid level index. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{picture_8h_ac4f92031757becf1d753fe0df31bada1}\label{picture_8h_ac4f92031757becf1d753fe0df31bada1} 
+\index{picture.h@{picture.h}!picture\_owner@{picture\_owner}}
+\index{picture\_owner@{picture\_owner}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_owner()}{picture\_owner()}}
+{\footnotesize\ttfamily int picture\+\_\+owner (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Return the picture owner identifier. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{picture_8h_aae1195d647293aec9f124be68ed907cb}\label{picture_8h_aae1195d647293aec9f124be68ed907cb} 
+\index{picture.h@{picture.h}!picture\_tile\_bounds@{picture\_tile\_bounds}}
+\index{picture\_tile\_bounds@{picture\_tile\_bounds}!picture.h@{picture.h}}
+\doxysubsubsection{\texorpdfstring{picture\_tile\_bounds()}{picture\_tile\_bounds()}}
+{\footnotesize\ttfamily void picture\+\_\+tile\+\_\+bounds (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{int}]{level,  }\item[{int}]{tx,  }\item[{int}]{ty,  }\item[{int \texorpdfstring{$\ast$}{*}}]{x0,  }\item[{int \texorpdfstring{$\ast$}{*}}]{y0,  }\item[{int \texorpdfstring{$\ast$}{*}}]{x1,  }\item[{int \texorpdfstring{$\ast$}{*}}]{y1 }\end{DoxyParamCaption})}
+
+
+
+Get the image-\/space bounds of a tile. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\mbox{\texttt{ in}}  & {\em level} & Pyramid level index. \\
+\hline
+\mbox{\texttt{ in}}  & {\em tx} & Tile column index. \\
+\hline
+\mbox{\texttt{ in}}  & {\em ty} & Tile row index. \\
+\hline
+\mbox{\texttt{ out}}  & {\em x0} & Left coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ out}}  & {\em y0} & Top coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ out}}  & {\em x1} & Right coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ out}}  & {\em y1} & Bottom coordinate of the rectangle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

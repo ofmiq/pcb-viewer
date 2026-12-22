@@ -1,0 +1,40 @@
+\doxysection{canvas.\+h}
+\hypertarget{canvas_8h_source}{}\label{canvas_8h_source}\index{canvas.h@{canvas.h}}
+\mbox{\hyperlink{canvas_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CANVAS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CANVAS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{app_8h}{app.h}}"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}\ \{}
+\DoxyCodeLine{00013\ \ \ \mbox{\hyperlink{structGuiApp}{GuiApp}}*\ \mbox{\hyperlink{structGuiCanvas_a2fac550f214e03ebf2e02bf48349e271}{app}};}
+\DoxyCodeLine{00014\ \ \ GtkWidget*\ \mbox{\hyperlink{structGuiCanvas_ae3ad27b82fb0586810c3771d74001b70}{area}};}
+\DoxyCodeLine{00015\ \ \ \mbox{\hyperlink{structPcbView}{PcbView}}\ \mbox{\hyperlink{structGuiCanvas_aacc25234b6644395fda6e5a6e66eacae}{view}};}
+\DoxyCodeLine{00016\ \ \ gboolean\ \mbox{\hyperlink{structGuiCanvas_ab5024299108a00d98091f6c4798ef34f}{fitted}};}
+\DoxyCodeLine{00017\ \ \ gboolean\ \mbox{\hyperlink{structGuiCanvas_a9b78977095ce12bd71e7c74f115bc426}{has\_target}};}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structGuiCanvas_a6459ff0d640f8b79cd1ae44aeedda1e8}{target}}[4];}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structGuiCanvas_ae4406e58350725c8ece619995b6c55d7}{mouse\_x}};}
+\DoxyCodeLine{00020\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structGuiCanvas_a13759d3c9121c68d8560fb7cb39cdf77}{mouse\_y}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structGuiCanvas_a098eb625f37df4ab22d8e1add1ee4112}{last\_drag\_x}};}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structGuiCanvas_a0444f237d723063906383a824a8b6017}{last\_drag\_y}};}
+\DoxyCodeLine{00023\ \ \ guint\ \mbox{\hyperlink{structGuiCanvas_a8c767a54a7a312b46a66cae399d7a9ce}{fast\_timeout}};}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00030\ \mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}*\ \mbox{\hyperlink{canvas_8h_a992b34755c2140a3a785d1049079cb02}{gui\_canvas\_new}}(\mbox{\hyperlink{structGuiApp}{GuiApp}}*\ app);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00036\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{canvas_8h_ab43ab6723ee4077eb80f9ce4c75c718e}{gui\_canvas\_free}}(\mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}*\ canvas);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00042\ GtkWidget*\ \mbox{\hyperlink{canvas_8h_afe6b11af4b6ca19c02276126fee42d9f}{gui\_canvas\_widget}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}*\ canvas);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{canvas_8h_a62e985be5250c2f26a95b5f2d11ef5b9}{gui\_canvas\_queue\_redraw}}(\mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}*\ canvas);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{canvas_8h_a1113723987fef1653a5d1cd8e1892133}{gui\_canvas\_reset\_view}}(\mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}*\ canvas);}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{canvas_8h_acfb92217b0f53268d13caf3bf9c98cb0}{gui\_canvas\_zoom\_to\_rect}}(\mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}*\ canvas,\ \textcolor{keywordtype}{double}\ x0,\ \textcolor{keywordtype}{double}\ y0,\ \textcolor{keywordtype}{double}\ x1,\ \textcolor{keywordtype}{double}\ y1);}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00071\ gboolean\ \mbox{\hyperlink{canvas_8h_ac9199c81999fff4f5390f4b7cabff30c}{gui\_canvas\_get\_viewport}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}*\ canvas,\ \textcolor{keywordtype}{double}\ out[4]);}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CANVAS\_H}}
+
+\end{DoxyCode}

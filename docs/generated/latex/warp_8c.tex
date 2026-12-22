@@ -1,0 +1,147 @@
+\doxysection{warp.\+c File Reference}
+\hypertarget{warp_8c}{}\label{warp_8c}\index{warp.c@{warp.c}}
+
+
+Tiled image rendering and scene management implementation.  
+
+
+{\ttfamily \#include "{}warp.\+h"{}}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}render\+\_\+config.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{warp_8c_a6f3dacf1d62df848c6446780bb5fb273}{warp\+\_\+is\+\_\+affine}} (const double H\mbox{[}9\mbox{]})
+\begin{DoxyCompactList}\small\item\em Check whether a homography represents an affine transform. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{warp_8c_afa5700bb15a78e010736fdecd1e9e2f8}{warp\+\_\+project}} (const double H\mbox{[}9\mbox{]}, double x, double y, double \texorpdfstring{$\ast$}{*}wx, double \texorpdfstring{$\ast$}{*}wy)
+\begin{DoxyCompactList}\small\item\em \doxylink{structProject}{Project} a point through a homography. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{warp_8c_a7012bd60806270654629eeeedd7b0db8}{warp\+\_\+quad}} (const double H\mbox{[}9\mbox{]}, int width, int height, double quad\mbox{[}8\mbox{]})
+\begin{DoxyCompactList}\small\item\em \doxylink{structProject}{Project} the four image corners through a homography. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{warp_8c_a5daca30f3e66acad20b0131b3deb4b1e}{invert}} (const double m\mbox{[}9\mbox{]}, double inv\mbox{[}9\mbox{]})
+\item 
+static double \mbox{\hyperlink{warp_8c_a04a566656725375e7fe19b7e1af7568d}{quad\+\_\+area}} (const double q\mbox{[}8\mbox{]})
+\item 
+static uint32\+\_\+t \mbox{\hyperlink{warp_8c_af4fcc2d438ba75cd8c735b621f220069}{sample}} (const unsigned char \texorpdfstring{$\ast$}{*}data, int stride, int w, int h, double x, double y)
+\item 
+cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{warp_8c_af84a31d623fb4cc1aeef83f31d1806bf}{warp\+\_\+surface}} (cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}src, const double H\mbox{[}9\mbox{]}, const double quad\mbox{[}8\mbox{]}, cairo\+\_\+matrix\+\_\+t \texorpdfstring{$\ast$}{*}placement)
+\begin{DoxyCompactList}\small\item\em Warp a Cairo surface and calculate its placement. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Tiled image rendering and scene management implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{warp_8c_a5daca30f3e66acad20b0131b3deb4b1e}\label{warp_8c_a5daca30f3e66acad20b0131b3deb4b1e} 
+\index{warp.c@{warp.c}!invert@{invert}}
+\index{invert@{invert}!warp.c@{warp.c}}
+\doxysubsubsection{\texorpdfstring{invert()}{invert()}}
+{\footnotesize\ttfamily static int invert (\begin{DoxyParamCaption}\item[{const double}]{m\mbox{[}9\mbox{]},  }\item[{double}]{inv\mbox{[}9\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{warp_8c_a04a566656725375e7fe19b7e1af7568d}\label{warp_8c_a04a566656725375e7fe19b7e1af7568d} 
+\index{warp.c@{warp.c}!quad\_area@{quad\_area}}
+\index{quad\_area@{quad\_area}!warp.c@{warp.c}}
+\doxysubsubsection{\texorpdfstring{quad\_area()}{quad\_area()}}
+{\footnotesize\ttfamily static double quad\+\_\+area (\begin{DoxyParamCaption}\item[{const double}]{q\mbox{[}8\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{warp_8c_af4fcc2d438ba75cd8c735b621f220069}\label{warp_8c_af4fcc2d438ba75cd8c735b621f220069} 
+\index{warp.c@{warp.c}!sample@{sample}}
+\index{sample@{sample}!warp.c@{warp.c}}
+\doxysubsubsection{\texorpdfstring{sample()}{sample()}}
+{\footnotesize\ttfamily static uint32\+\_\+t sample (\begin{DoxyParamCaption}\item[{const unsigned char \texorpdfstring{$\ast$}{*}}]{data,  }\item[{int}]{stride,  }\item[{int}]{w,  }\item[{int}]{h,  }\item[{double}]{x,  }\item[{double}]{y }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{warp_8c_a6f3dacf1d62df848c6446780bb5fb273}\label{warp_8c_a6f3dacf1d62df848c6446780bb5fb273} 
+\index{warp.c@{warp.c}!warp\_is\_affine@{warp\_is\_affine}}
+\index{warp\_is\_affine@{warp\_is\_affine}!warp.c@{warp.c}}
+\doxysubsubsection{\texorpdfstring{warp\_is\_affine()}{warp\_is\_affine()}}
+{\footnotesize\ttfamily int warp\+\_\+is\+\_\+affine (\begin{DoxyParamCaption}\item[{const double}]{H\mbox{[}9\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Check whether a homography represents an affine transform. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em H} & Receives the height in world coordinates. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{warp_8c_afa5700bb15a78e010736fdecd1e9e2f8}\label{warp_8c_afa5700bb15a78e010736fdecd1e9e2f8} 
+\index{warp.c@{warp.c}!warp\_project@{warp\_project}}
+\index{warp\_project@{warp\_project}!warp.c@{warp.c}}
+\doxysubsubsection{\texorpdfstring{warp\_project()}{warp\_project()}}
+{\footnotesize\ttfamily int warp\+\_\+project (\begin{DoxyParamCaption}\item[{const double}]{H\mbox{[}9\mbox{]},  }\item[{double}]{x,  }\item[{double}]{y,  }\item[{double \texorpdfstring{$\ast$}{*}}]{wx,  }\item[{double \texorpdfstring{$\ast$}{*}}]{wy }\end{DoxyParamCaption})}
+
+
+
+\doxylink{structProject}{Project} a point through a homography. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em H} & Receives the height in world coordinates. \\
+\hline
+\mbox{\texttt{ in}}  & {\em x} & X coordinate. \\
+\hline
+\mbox{\texttt{ in}}  & {\em y} & Y coordinate. \\
+\hline
+\mbox{\texttt{ out}}  & {\em wx} & Receives the world-\/space X coordinate. \\
+\hline
+\mbox{\texttt{ out}}  & {\em wy} & Receives the world-\/space Y coordinate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{warp_8c_a7012bd60806270654629eeeedd7b0db8}\label{warp_8c_a7012bd60806270654629eeeedd7b0db8} 
+\index{warp.c@{warp.c}!warp\_quad@{warp\_quad}}
+\index{warp\_quad@{warp\_quad}!warp.c@{warp.c}}
+\doxysubsubsection{\texorpdfstring{warp\_quad()}{warp\_quad()}}
+{\footnotesize\ttfamily int warp\+\_\+quad (\begin{DoxyParamCaption}\item[{const double}]{H\mbox{[}9\mbox{]},  }\item[{int}]{width,  }\item[{int}]{height,  }\item[{double}]{quad\mbox{[}8\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+\doxylink{structProject}{Project} the four image corners through a homography. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em H} & Receives the height in world coordinates. \\
+\hline
+\mbox{\texttt{ in}}  & {\em width} & Receives or specifies the image width in pixels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em height} & Receives or specifies the image height in pixels. \\
+\hline
+\mbox{\texttt{ out}}  & {\em quad} & Receives or contains the projected quadrilateral. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{warp_8c_af84a31d623fb4cc1aeef83f31d1806bf}\label{warp_8c_af84a31d623fb4cc1aeef83f31d1806bf} 
+\index{warp.c@{warp.c}!warp\_surface@{warp\_surface}}
+\index{warp\_surface@{warp\_surface}!warp.c@{warp.c}}
+\doxysubsubsection{\texorpdfstring{warp\_surface()}{warp\_surface()}}
+{\footnotesize\ttfamily cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} warp\+\_\+surface (\begin{DoxyParamCaption}\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{src,  }\item[{const double}]{H\mbox{[}9\mbox{]},  }\item[{const double}]{quad\mbox{[}8\mbox{]},  }\item[{cairo\+\_\+matrix\+\_\+t \texorpdfstring{$\ast$}{*}}]{placement }\end{DoxyParamCaption})}
+
+
+
+Warp a Cairo surface and calculate its placement. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em H} & Receives the height in world coordinates. \\
+\hline
+\mbox{\texttt{ out}}  & {\em quad} & Receives or contains the projected quadrilateral. \\
+\hline
+\mbox{\texttt{ out}}  & {\em placement} & Receives the surface placement transform. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

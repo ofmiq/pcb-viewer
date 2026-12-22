@@ -1,6 +1,12 @@
 #ifndef CORE_CONFIG_H
 #define CORE_CONFIG_H
 
+/**
+ * @file core_config.h
+ * @brief Configuration constants for image registration.
+ * @ingroup core
+ */
+
 #define PYRAMID_MAX_LEVELS 12
 #define PYRAMID_SCALE_STEP 0.84
 

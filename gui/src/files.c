@@ -1,3 +1,9 @@
+/**
+ * @file files.c
+ * @brief GTK application and user-interface implementation.
+ * @ingroup gui
+ */
+
 #include "files.h"
 
 #include <string.h>

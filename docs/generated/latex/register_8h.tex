@@ -1,0 +1,111 @@
+\doxysection{register.\+h File Reference}
+\hypertarget{register_8h}{}\label{register_8h}\index{register.h@{register.h}}
+
+
+Background registration jobs and overview lifetime management.  
+
+
+{\ttfamily \#include "{}app.\+h"{}}\newline
+{\ttfamily \#include "{}registration.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structOverviewRef}{Overview\+Ref}}
+\item 
+struct \mbox{\hyperlink{structRegisterJob}{Register\+Job}}
+\begin{DoxyCompactList}\small\item\em Input and result state for one background registration task. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{register_8h_ab578376bf21d89d5677583854d899054}{overview\+\_\+ref\+\_\+new}} (\mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}overview)
+\begin{DoxyCompactList}\small\item\em Create a reference-\/counted overview handle. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{register_8h_a2323a6c7553722310e3f73cec64d303b}{overview\+\_\+ref\+\_\+acquire}} (\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}ref)
+\begin{DoxyCompactList}\small\item\em Acquire another reference to an overview handle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{register_8h_aac81b01aaddc9520290db0d65e4fb256}{overview\+\_\+ref\+\_\+release}} (\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}ref)
+\begin{DoxyCompactList}\small\item\em Release an overview handle reference. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{register_8h_ad549c6989b3b1b60564432e48f15e280}{gui\+\_\+register\+\_\+details}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}paths, guint count)
+\begin{DoxyCompactList}\small\item\em Start registration jobs for the selected detail images. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Background registration jobs and overview lifetime management. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{register_8h_ad549c6989b3b1b60564432e48f15e280}\label{register_8h_ad549c6989b3b1b60564432e48f15e280} 
+\index{register.h@{register.h}!gui\_register\_details@{gui\_register\_details}}
+\index{gui\_register\_details@{gui\_register\_details}!register.h@{register.h}}
+\doxysubsubsection{\texorpdfstring{gui\_register\_details()}{gui\_register\_details()}}
+{\footnotesize\ttfamily void gui\+\_\+register\+\_\+details (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{paths,  }\item[{guint}]{count }\end{DoxyParamCaption})}
+
+
+
+Start registration jobs for the selected detail images. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\mbox{\texttt{ in}}  & {\em paths} & File system path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{register_8h_a2323a6c7553722310e3f73cec64d303b}\label{register_8h_a2323a6c7553722310e3f73cec64d303b} 
+\index{register.h@{register.h}!overview\_ref\_acquire@{overview\_ref\_acquire}}
+\index{overview\_ref\_acquire@{overview\_ref\_acquire}!register.h@{register.h}}
+\doxysubsubsection{\texorpdfstring{overview\_ref\_acquire()}{overview\_ref\_acquire()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} overview\+\_\+ref\+\_\+acquire (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}}]{ref }\end{DoxyParamCaption})}
+
+
+
+Acquire another reference to an overview handle. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ref} & Reference-\/counted overview handle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{register_8h_ab578376bf21d89d5677583854d899054}\label{register_8h_ab578376bf21d89d5677583854d899054} 
+\index{register.h@{register.h}!overview\_ref\_new@{overview\_ref\_new}}
+\index{overview\_ref\_new@{overview\_ref\_new}!register.h@{register.h}}
+\doxysubsubsection{\texorpdfstring{overview\_ref\_new()}{overview\_ref\_new()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} overview\+\_\+ref\+\_\+new (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}}]{overview }\end{DoxyParamCaption})}
+
+
+
+Create a reference-\/counted overview handle. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em overview} & Reference overview image or object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{register_8h_aac81b01aaddc9520290db0d65e4fb256}\label{register_8h_aac81b01aaddc9520290db0d65e4fb256} 
+\index{register.h@{register.h}!overview\_ref\_release@{overview\_ref\_release}}
+\index{overview\_ref\_release@{overview\_ref\_release}!register.h@{register.h}}
+\doxysubsubsection{\texorpdfstring{overview\_ref\_release()}{overview\_ref\_release()}}
+{\footnotesize\ttfamily void overview\+\_\+ref\+\_\+release (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structOverviewRef}{Overview\+Ref}} \texorpdfstring{$\ast$}{*}}]{ref }\end{DoxyParamCaption})}
+
+
+
+Release an overview handle reference. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ref} & Reference-\/counted overview handle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

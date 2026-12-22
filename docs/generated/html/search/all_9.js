@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['id_0',['id',['../structGuiLayerItem.html#aa268d2a86ba6e58d44b5e7bb08098d81',1,'GuiLayerItem::id'],['../structLayer.html#ad8c4d484a5efce0cbbd0cf81b3958d17',1,'Layer::id']]],
+  ['image_2ec_1',['image.c',['../image_8c.html',1,'']]],
+  ['image_2eh_2',['image.h',['../image_8h.html',1,'']]],
+  ['image_5ffree_3',['image_free',['../image_8h.html#a92da60232d24e9132d3da92e1fdef3f9',1,'image_free(PcbImage *img):&#160;image.c'],['../image_8c.html#a92da60232d24e9132d3da92e1fdef3f9',1,'image_free(PcbImage *img):&#160;image.c']]],
+  ['image_5fload_4',['image_load',['../image_8c.html#a0c7139ccf6372d6b6f1566c8316676cb',1,'image_load(const char *filename):&#160;image.c'],['../image_8h.html#a0c7139ccf6372d6b6f1566c8316676cb',1,'image_load(const char *filename):&#160;image.c']]],
+  ['image_5fpyramid_2ec_5',['image_pyramid.c',['../image__pyramid_8c.html',1,'']]],
+  ['image_5fpyramid_2eh_6',['image_pyramid.h',['../image__pyramid_8h.html',1,'']]],
+  ['image_5fsave_5fpng_7',['image_save_png',['../image_8c.html#a93b0e0f570b887748965feb728959d1f',1,'image_save_png(const PcbImage *img, const char *filename):&#160;image.c'],['../image_8h.html#a93b0e0f570b887748965feb728959d1f',1,'image_save_png(const PcbImage *img, const char *filename):&#160;image.c']]],
+  ['image_5fsurface_2ec_8',['image_surface.c',['../image__surface_8c.html',1,'']]],
+  ['image_5fsurface_2eh_9',['image_surface.h',['../image__surface_8h.html',1,'']]],
+  ['image_5futils_2ec_10',['image_utils.c',['../image__utils_8c.html',1,'']]],
+  ['image_5futils_2eh_11',['image_utils.h',['../image__utils_8h.html',1,'']]],
+  ['imagepyramid_12',['ImagePyramid',['../structImagePyramid.html',1,'']]],
+  ['images_13',['images',['../structImagePyramid.html#a157b9d27538666f6d5de60d5d2dd2d25',1,'ImagePyramid']]],
+  ['inlier_5fcount_14',['inlier_count',['../structRansacResult.html#a24424bc0455d9776bbd418cab20f78c0',1,'RansacResult']]],
+  ['inlier_5fidx_15',['inlier_idx',['../structRansacResult.html#a2a3fa0cdcd7b30a9d149a8d8b3d6d813',1,'RansacResult']]],
+  ['inliers_16',['inliers',['../structRegistrationResult.html#a23a93b9988b27ea523951e0e915c7eeb',1,'RegistrationResult']]],
+  ['invert_17',['invert',['../warp_8c.html#a5daca30f3e66acad20b0131b3deb4b1e',1,'warp.c']]],
+  ['is_5fdegenerate_18',['is_degenerate',['../ransac_8c.html#a2d4b116f7ccf109ac54bb88bc63d74ef',1,'ransac.c']]],
+  ['is_5fimage_5fname_19',['is_image_name',['../dialogs_8c.html#ad433a8651d6a76d303415bc20cb61dfc',1,'is_image_name(const char *name):&#160;dialogs.c'],['../files_8c.html#ad433a8651d6a76d303415bc20cb61dfc',1,'is_image_name(const char *name):&#160;files.c']]],
+  ['items_20',['items',['../structGuiLayers.html#af6c686e5cef03c65fd385fac8394f5bb',1,'GuiLayers']]],
+  ['iterations_21',['iterations',['../structRansacResult.html#af9d1484bec4589932bd44d0fdaa35fa7',1,'RansacResult']]]
+];

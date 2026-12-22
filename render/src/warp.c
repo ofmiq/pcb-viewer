@@ -1,3 +1,9 @@
+/**
+ * @file warp.c
+ * @brief Tiled image rendering and scene management implementation.
+ * @ingroup render
+ */
+
 #include "warp.h"
 
 #include <math.h>

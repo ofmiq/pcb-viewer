@@ -1,0 +1,23 @@
+\doxysection{image\+\_\+pyramid.\+h}
+\hypertarget{image__pyramid_8h_source}{}\label{image__pyramid_8h_source}\index{image\_pyramid.h@{image\_pyramid.h}}
+\mbox{\hyperlink{image__pyramid_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ IMAGE\_PYRAMID}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ IMAGE\_PYRAMID}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{core__config_8h}{core\_config.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{image_8h}{image.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00015\ \ \ \mbox{\hyperlink{structPcbImage}{PcbImage}}*\ images[\mbox{\hyperlink{core__config_8h_aa644f50da095ef2bd1dd563f8aa5589a}{PYRAMID\_MAX\_LEVELS}}];}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{double}\ scale\_factors[\mbox{\hyperlink{core__config_8h_aa644f50da095ef2bd1dd563f8aa5589a}{PYRAMID\_MAX\_LEVELS}}];}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structImagePyramid_a95c3355380c75c9c9c0b9909c17b9b03}{count}};}
+\DoxyCodeLine{00018\ \}\ \mbox{\hyperlink{structImagePyramid}{ImagePyramid}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00024\ \mbox{\hyperlink{structImagePyramid}{ImagePyramid}}*\ \mbox{\hyperlink{image__pyramid_8h_a01866956d88dd953757b9bdf72eeee36}{build\_image\_pyramid}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbImage}{PcbImage}}*\ src);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00030\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{image__pyramid_8h_a544cfd7e0efa80289c827bc7ac86b91a}{free\_image\_pyramid}}(\mbox{\hyperlink{structImagePyramid}{ImagePyramid}}*\ image\_pyramidp);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ IMAGE\_PYRAMID}}
+
+\end{DoxyCode}

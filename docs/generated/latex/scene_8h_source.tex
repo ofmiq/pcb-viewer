@@ -1,0 +1,78 @@
+\doxysection{scene.\+h}
+\hypertarget{scene_8h_source}{}\label{scene_8h_source}\index{scene.h@{scene.h}}
+\mbox{\hyperlink{scene_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PCB\_SCENE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PCB\_SCENE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cairo.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{loader_8h}{loader.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{picture_8h}{picture.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{view_8h}{view.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLayer_ad8c4d484a5efce0cbbd0cf81b3958d17}{id}};}
+\DoxyCodeLine{00019\ \ \ \mbox{\hyperlink{structPicture}{Picture}}*\ \mbox{\hyperlink{structLayer_a794b94f1921a6e338c7520fbdc67aeab}{picture}};}
+\DoxyCodeLine{00020\ \ \ cairo\_matrix\_t\ \mbox{\hyperlink{structLayer_a931bb9b0ac9fef6e020186e7c6adc8c9}{matrix}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLayer_a7fdec0963fb202b024e227051883a23f}{visible}};}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structLayer_a55df0d9765ddd80bf6eb7ffb5e5aeddd}{opacity}};}
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLayer_a15706df07c2cb8b1c9df423bc851c00b}{selected}};}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLayer_ada5dd2d6dcc6604703fdd6409ca6506d}{perspective}};}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{double}\ quad[8];}
+\DoxyCodeLine{00026\ \}\ \mbox{\hyperlink{structLayer}{Layer}};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structPcbScene_a795f8a1e3f3e6942ff93e5fcb1d21cd4}{cache\_dir}};}
+\DoxyCodeLine{00031\ \ \ \mbox{\hyperlink{structTileCache}{TileCache}}*\ \mbox{\hyperlink{structPcbScene_acd02b7686fc6504212b810dbd0d570bf}{cache}};}
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{structLoader}{Loader}}*\ \mbox{\hyperlink{structPcbScene_a9714735e1774750c522a96658d7cfc46}{loader}};}
+\DoxyCodeLine{00033\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPcbScene_a2901a4d0c6ca624bf9a6f60e57502e4a}{fast}};}
+\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{structPicture}{Picture}}*\ \mbox{\hyperlink{structPcbScene_a16e397c09b11a145480f08503b7915e6}{overview}};}
+\DoxyCodeLine{00035\ \ \ \mbox{\hyperlink{structLayer}{Layer}}*\ \mbox{\hyperlink{structPcbScene_a47635f0148a256ddae01609e44b5eb59}{layers}};}
+\DoxyCodeLine{00036\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPcbScene_a1a4c1d8463e0edaaf81e1c6ccd51ab88}{layer\_count}};}
+\DoxyCodeLine{00037\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPcbScene_a22b227ebdf9ea792a1577c3a5b1078f5}{next\_id}};}
+\DoxyCodeLine{00038\ \}\ \mbox{\hyperlink{structPcbScene}{PcbScene}};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00044\ \mbox{\hyperlink{structPcbScene}{PcbScene}}*\ \mbox{\hyperlink{scene_8h_a10350af06cd5632f2a99d4966f8f0dfb}{scene\_create}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ cache\_dir);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00050\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_a4b10b11365952b6778dd6a6225368530}{scene\_free}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00056\ \mbox{\hyperlink{structPicture}{Picture}}*\ \mbox{\hyperlink{scene_8h_aba6b38078e3f131e99d3614ed742a177}{scene\_prepare\_overview}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_ab599c818de16d762dc83e153cadafdec}{scene\_commit\_overview}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \mbox{\hyperlink{structPicture}{Picture}}*\ picture);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00070\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{scene_8h_af238b9a4be37ad606f2befd2f696c59b}{scene\_set\_overview}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{scene_8h_a44e921bd80b5fb169538699a8015da35}{scene\_prepare\_layer}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ H[9],\ \textcolor{keywordtype}{int}\ owner,\ \mbox{\hyperlink{structLayer}{Layer}}*\ out);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00089\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{scene_8h_af1b3253396bbe7a93356af21be23e525}{scene\_prepare\_layer\_blended}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ overview\_path,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ H[9],\ \textcolor{keywordtype}{int}\ owner,\ \mbox{\hyperlink{structLayer}{Layer}}*\ out);}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00096\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{scene_8h_ace7da81b6103bc41cd95de042ef14c92}{scene\_commit\_layer}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \mbox{\hyperlink{structLayer}{Layer}}*\ prepared);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00104\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{scene_8h_a894ea26d9a26f6ea10c629ce1bd2af8d}{scene\_add\_layer}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ H[9]);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00111\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_a44e7046e067e736bf2161d512673d081}{scene\_remove\_layer}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00119\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_a712d5039f2795dabce79813ece6a11fe}{scene\_set\_layer\_visible}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{int}\ visible);}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00127\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_a6f81d1a93d86dbcec78b2a15e159a4f4}{scene\_set\_layer\_opacity}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{double}\ alpha);}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00135\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_aebfae5057d569b1cee9700d5ce81b3da}{scene\_set\_layer\_selected}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{int}\ selected);}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00143\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_aebcd9632d4792c6ad785827d8d26d7b0}{scene\_set\_layer\_order}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{int}\ position);}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00151\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{scene_8h_a28179ca324d744724b00c4f214d445a3}{scene\_layer\_at}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{double}\ wx,\ \textcolor{keywordtype}{double}\ wy);}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00159\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_a1d4003e834ba910437a5a7a5d12f5d52}{scene\_get\_world\_size}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{double}*\ w,\ \textcolor{keywordtype}{double}*\ h);}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00165\ \textcolor{keywordtype}{long}\ \mbox{\hyperlink{scene_8h_a2676148316a7468e64e0f06880e3a839}{scene\_cache\_bytes}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s);}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00172\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_a35191ba648b9fe4fbdb03d7cb0af26dc}{scene\_set\_fast}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{int}\ fast);}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00180\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_a3a1ba4d4892e1b4144f5a484777f121c}{scene\_set\_redraw\_callback}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keywordtype}{void}\ (*cb)(\textcolor{keywordtype}{void}*\ user),\ \textcolor{keywordtype}{void}*\ user);}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00190\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{scene_8h_a39b2ff382307e61a7f333f5aad69ce30}{scene\_draw}}(\mbox{\hyperlink{structPcbScene}{PcbScene}}*\ s,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbView}{PcbView}}*\ v,\ cairo\_t*\ cr,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height);}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

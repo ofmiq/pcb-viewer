@@ -1,0 +1,44 @@
+\doxysection{picture.\+h}
+\hypertarget{picture_8h_source}{}\label{picture_8h_source}\index{picture.h@{picture.h}}
+\mbox{\hyperlink{picture_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PCB\_PICTURE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PCB\_PICTURE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cairo.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{cache_8h}{cache.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{pyramid_8h}{pyramid.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{render__config_8h}{render\_config.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPicture_afaee1f23032e5555afd720d162bde64e}{owner}};}
+\DoxyCodeLine{00019\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structPicture_a1b1bd8e1bbaf797d1588638e1f4ed01d}{dir}};}
+\DoxyCodeLine{00020\ \ \ \mbox{\hyperlink{structPcbPyramid}{PcbPyramid}}*\ \mbox{\hyperlink{structPicture_a0deeec7fdae0dc8ae7476e690daef6e4}{pyramid}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPicture_adf3a76e1c1d824c7cfefeaa8f044bd1a}{count}};}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{int}\ widths[\mbox{\hyperlink{render__config_8h_add784659439a8dd6b1423406171414d3}{MAX\_LEVELS}}];}
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{int}\ heights[\mbox{\hyperlink{render__config_8h_add784659439a8dd6b1423406171414d3}{MAX\_LEVELS}}];}
+\DoxyCodeLine{00024\ \}\ \mbox{\hyperlink{structPicture}{Picture}};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00032\ \mbox{\hyperlink{structPicture}{Picture}}*\ \mbox{\hyperlink{picture_8h_ae3d0e148b8f2aa8b301e702189372d74}{picture\_create}}(cairo\_surface\_t*\ base,\ \textcolor{keywordtype}{int}\ owner,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dir);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{picture_8h_a8b32e87b92798516c13ae676597567e0}{picture\_free}}(\mbox{\hyperlink{structPicture}{Picture}}*\ p);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{picture_8h_a050ea9fabc56dc1fb27b52c21a31cbea}{picture\_enable\_disk}}(\mbox{\hyperlink{structPicture}{Picture}}*\ p,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dir);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00051\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{picture_8h_ac4f92031757becf1d753fe0df31bada1}{picture\_owner}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPicture}{Picture}}*\ p);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{picture_8h_a821a34eb77deb3ecc25958a8362d56b7}{picture\_level\_count}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPicture}{Picture}}*\ p);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{picture_8h_a4d1a0c3d242d7fa1eb438603e36dc678}{picture\_level\_width}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPicture}{Picture}}*\ p,\ \textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00071\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{picture_8h_ad8adcf4cb84966262d358272f31869d3}{picture\_level\_height}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPicture}{Picture}}*\ p,\ \textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00084\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{picture_8h_aae1195d647293aec9f124be68ed907cb}{picture\_tile\_bounds}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPicture}{Picture}}*\ p,\ \textcolor{keywordtype}{int}\ level,\ \textcolor{keywordtype}{int}\ tx,\ \textcolor{keywordtype}{int}\ ty,\ \textcolor{keywordtype}{int}*\ x0,\ \textcolor{keywordtype}{int}*\ y0,\ \textcolor{keywordtype}{int}*\ x1,}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}*\ y1);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00092\ cairo\_surface\_t*\ \mbox{\hyperlink{picture_8h_a967ebf88f068801d9b8f9e3b6203e7b5}{picture\_get\_tile}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPicture}{Picture}}*\ p,\ \mbox{\hyperlink{structTileKey}{TileKey}}\ key);}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

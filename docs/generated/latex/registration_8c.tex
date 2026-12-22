@@ -1,0 +1,195 @@
+\doxysection{registration.\+c File Reference}
+\hypertarget{registration_8c}{}\label{registration_8c}\index{registration.c@{registration.c}}
+
+
+Image processing and feature-\/based registration implementation.  
+
+
+{\ttfamily \#include "{}registration.\+h"{}}\newline
+{\ttfamily \#include $<$gsl/gsl\+\_\+matrix.\+h$>$}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}core\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}corners.\+h"{}}\newline
+{\ttfamily \#include "{}feature\+\_\+pyramid.\+h"{}}\newline
+{\ttfamily \#include "{}image.\+h"{}}\newline
+{\ttfamily \#include "{}image\+\_\+pyramid.\+h"{}}\newline
+{\ttfamily \#include "{}levels\+\_\+results.\+h"{}}\newline
+{\ttfamily \#include "{}matching.\+h"{}}\newline
+{\ttfamily \#include "{}preprocessing.\+h"{}}\newline
+{\ttfamily \#include "{}ransac.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{registration_8c_ae81565f91add427aa02e8b0bbb9df555}{REG\+\_\+\+WORK\+\_\+\+WIDTH}}~1200
+\item 
+\#define \mbox{\hyperlink{registration_8c_a0b0c78e47d135619d3f8fa85c4fb8e32}{REG\+\_\+\+DETAIL\+\_\+\+BASE\+\_\+\+FACTOR}}~1.\+0
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{registration_8c_a499c1db551c2e24b3d0698e95e0ccc07}{work\+\_\+pipeline}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}rgb, int target\+\_\+width)
+\item 
+static \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{registration_8c_a8235ab5953661ae71fd3937525e30573}{find\+\_\+keypoints}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img, int \texorpdfstring{$\ast$}{*}out\+\_\+size)
+\item 
+static int \mbox{\hyperlink{registration_8c_a5aad22a0666834efbc8accec9ca8e080}{pick\+\_\+best\+\_\+level}} (const \mbox{\hyperlink{structLevelResult}{Level\+Result}} \texorpdfstring{$\ast$}{*}lr, int levels)
+\item 
+static int \mbox{\hyperlink{registration_8c_a931a5dbb85d791ddff98f6ab6cbfe01c}{build\+\_\+pairs}} (const \mbox{\hyperlink{structMatch}{Match}} \texorpdfstring{$\ast$}{*}matches, int count, const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}detail\+\_\+kps, const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}overview\+\_\+kps, \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}src, \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}dst)
+\item 
+static int \mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}} (const double H\mbox{[}9\mbox{]}, double x, double y, double \texorpdfstring{$\ast$}{*}ox, double \texorpdfstring{$\ast$}{*}oy)
+\item 
+static int \mbox{\hyperlink{registration_8c_a880c46f8a0c9b47cfcfab2e337c89ca2}{homography\+\_\+usable}} (const double H\mbox{[}9\mbox{]}, int w, int h)
+\item 
+void \mbox{\hyperlink{registration_8c_ad89f665c58f3e52ce74eef68bf125ca7}{pcb\+\_\+overview\+\_\+free}} (\mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}ov)
+\begin{DoxyCompactList}\small\item\em Release a prepared overview image. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{registration_8c_a7aff7d1dfc8e7c2232f34c7c886ba16c}{pcb\+\_\+overview\+\_\+create}} (const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Load and prepare the reference overview image. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{registration_8c_a7e49446fd355e656df64aee06cb5b17a}{pcb\+\_\+overview\+\_\+get\+\_\+size}} (const \mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}ov, int \texorpdfstring{$\ast$}{*}width, int \texorpdfstring{$\ast$}{*}height)
+\begin{DoxyCompactList}\small\item\em Get the dimensions of the overview image. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{registration_8c_aeadc08432fb62221d2a655928a8ffe08}{pcb\+\_\+register}} (const \mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}ov, const char \texorpdfstring{$\ast$}{*}detail\+\_\+path, \mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}res)
+\begin{DoxyCompactList}\small\item\em Register a detail image against the overview. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image processing and feature-\/based registration implementation. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{registration_8c_a0b0c78e47d135619d3f8fa85c4fb8e32}\label{registration_8c_a0b0c78e47d135619d3f8fa85c4fb8e32} 
+\index{registration.c@{registration.c}!REG\_DETAIL\_BASE\_FACTOR@{REG\_DETAIL\_BASE\_FACTOR}}
+\index{REG\_DETAIL\_BASE\_FACTOR@{REG\_DETAIL\_BASE\_FACTOR}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{REG\_DETAIL\_BASE\_FACTOR}{REG\_DETAIL\_BASE\_FACTOR}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+DETAIL\+\_\+\+BASE\+\_\+\+FACTOR~1.\+0}
+
+\Hypertarget{registration_8c_ae81565f91add427aa02e8b0bbb9df555}\label{registration_8c_ae81565f91add427aa02e8b0bbb9df555} 
+\index{registration.c@{registration.c}!REG\_WORK\_WIDTH@{REG\_WORK\_WIDTH}}
+\index{REG\_WORK\_WIDTH@{REG\_WORK\_WIDTH}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{REG\_WORK\_WIDTH}{REG\_WORK\_WIDTH}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+WORK\+\_\+\+WIDTH~1200}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{registration_8c_a931a5dbb85d791ddff98f6ab6cbfe01c}\label{registration_8c_a931a5dbb85d791ddff98f6ab6cbfe01c} 
+\index{registration.c@{registration.c}!build\_pairs@{build\_pairs}}
+\index{build\_pairs@{build\_pairs}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{build\_pairs()}{build\_pairs()}}
+{\footnotesize\ttfamily static int build\+\_\+pairs (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structMatch}{Match}} \texorpdfstring{$\ast$}{*}}]{matches,  }\item[{int}]{count,  }\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{detail\+\_\+kps,  }\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{overview\+\_\+kps,  }\item[{\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{src,  }\item[{\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{dst }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{registration_8c_a8235ab5953661ae71fd3937525e30573}\label{registration_8c_a8235ab5953661ae71fd3937525e30573} 
+\index{registration.c@{registration.c}!find\_keypoints@{find\_keypoints}}
+\index{find\_keypoints@{find\_keypoints}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{find\_keypoints()}{find\_keypoints()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} find\+\_\+keypoints (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img,  }\item[{int \texorpdfstring{$\ast$}{*}}]{out\+\_\+size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{registration_8c_a880c46f8a0c9b47cfcfab2e337c89ca2}\label{registration_8c_a880c46f8a0c9b47cfcfab2e337c89ca2} 
+\index{registration.c@{registration.c}!homography\_usable@{homography\_usable}}
+\index{homography\_usable@{homography\_usable}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{homography\_usable()}{homography\_usable()}}
+{\footnotesize\ttfamily static int homography\+\_\+usable (\begin{DoxyParamCaption}\item[{const double}]{H\mbox{[}9\mbox{]},  }\item[{int}]{w,  }\item[{int}]{h }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{registration_8c_a7aff7d1dfc8e7c2232f34c7c886ba16c}\label{registration_8c_a7aff7d1dfc8e7c2232f34c7c886ba16c} 
+\index{registration.c@{registration.c}!pcb\_overview\_create@{pcb\_overview\_create}}
+\index{pcb\_overview\_create@{pcb\_overview\_create}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{pcb\_overview\_create()}{pcb\_overview\_create()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*} pcb\+\_\+overview\+\_\+create (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path }\end{DoxyParamCaption})}
+
+
+
+Load and prepare the reference overview image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{registration_8c_ad89f665c58f3e52ce74eef68bf125ca7}\label{registration_8c_ad89f665c58f3e52ce74eef68bf125ca7} 
+\index{registration.c@{registration.c}!pcb\_overview\_free@{pcb\_overview\_free}}
+\index{pcb\_overview\_free@{pcb\_overview\_free}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{pcb\_overview\_free()}{pcb\_overview\_free()}}
+{\footnotesize\ttfamily void pcb\+\_\+overview\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}}]{overview }\end{DoxyParamCaption})}
+
+
+
+Release a prepared overview image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em overview} & Reference overview image or object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{registration_8c_a7e49446fd355e656df64aee06cb5b17a}\label{registration_8c_a7e49446fd355e656df64aee06cb5b17a} 
+\index{registration.c@{registration.c}!pcb\_overview\_get\_size@{pcb\_overview\_get\_size}}
+\index{pcb\_overview\_get\_size@{pcb\_overview\_get\_size}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{pcb\_overview\_get\_size()}{pcb\_overview\_get\_size()}}
+{\footnotesize\ttfamily void pcb\+\_\+overview\+\_\+get\+\_\+size (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}}]{overview,  }\item[{int \texorpdfstring{$\ast$}{*}}]{width,  }\item[{int \texorpdfstring{$\ast$}{*}}]{height }\end{DoxyParamCaption})}
+
+
+
+Get the dimensions of the overview image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em overview} & Reference overview image or object. \\
+\hline
+\mbox{\texttt{ out}}  & {\em width} & Receives or specifies the image width in pixels. \\
+\hline
+\mbox{\texttt{ out}}  & {\em height} & Receives or specifies the image height in pixels. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{registration_8c_aeadc08432fb62221d2a655928a8ffe08}\label{registration_8c_aeadc08432fb62221d2a655928a8ffe08} 
+\index{registration.c@{registration.c}!pcb\_register@{pcb\_register}}
+\index{pcb\_register@{pcb\_register}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{pcb\_register()}{pcb\_register()}}
+{\footnotesize\ttfamily int pcb\+\_\+register (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbOverview}{Pcb\+Overview}} \texorpdfstring{$\ast$}{*}}]{overview,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{detail\+\_\+path,  }\item[{\mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}}]{result }\end{DoxyParamCaption})}
+
+
+
+Register a detail image against the overview. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em overview} & Reference overview image or object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em detail\+\_\+path} & Path to the detail image. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em result} & Receives or identifies the operation result. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{registration_8c_a5aad22a0666834efbc8accec9ca8e080}\label{registration_8c_a5aad22a0666834efbc8accec9ca8e080} 
+\index{registration.c@{registration.c}!pick\_best\_level@{pick\_best\_level}}
+\index{pick\_best\_level@{pick\_best\_level}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{pick\_best\_level()}{pick\_best\_level()}}
+{\footnotesize\ttfamily static int pick\+\_\+best\+\_\+level (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structLevelResult}{Level\+Result}} \texorpdfstring{$\ast$}{*}}]{lr,  }\item[{int}]{levels }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}\label{registration_8c_ab8d615f1e278d68ab695d0c6622b7632} 
+\index{registration.c@{registration.c}!project@{project}}
+\index{project@{project}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{project()}{project()}}
+{\footnotesize\ttfamily static int project (\begin{DoxyParamCaption}\item[{const double}]{H\mbox{[}9\mbox{]},  }\item[{double}]{x,  }\item[{double}]{y,  }\item[{double \texorpdfstring{$\ast$}{*}}]{ox,  }\item[{double \texorpdfstring{$\ast$}{*}}]{oy }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{registration_8c_a499c1db551c2e24b3d0698e95e0ccc07}\label{registration_8c_a499c1db551c2e24b3d0698e95e0ccc07} 
+\index{registration.c@{registration.c}!work\_pipeline@{work\_pipeline}}
+\index{work\_pipeline@{work\_pipeline}!registration.c@{registration.c}}
+\doxysubsubsection{\texorpdfstring{work\_pipeline()}{work\_pipeline()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} work\+\_\+pipeline (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{rgb,  }\item[{int}]{target\+\_\+width }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

@@ -1,3 +1,9 @@
+/**
+ * @file layers.c
+ * @brief GTK application and user-interface implementation.
+ * @ingroup gui
+ */
+
 #include "layers.h"
 
 #include <float.h>

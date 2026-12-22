@@ -1,0 +1,156 @@
+\doxysection{cache.\+h File Reference}
+\hypertarget{cache_8h}{}\label{cache_8h}\index{cache.h@{cache.h}}
+
+
+In-\/memory tile cache with usage tracking.  
+
+
+{\ttfamily \#include $<$cairo.\+h$>$}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structTileKey}{Tile\+Key}}
+\begin{DoxyCompactList}\small\item\em Unique address of a tile within an image owner and pyramid level. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structEntry}{Entry}}
+\begin{DoxyCompactList}\small\item\em Tile cache entry and its memory/usage metadata. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structTileCache}{Tile\+Cache}}
+\begin{DoxyCompactList}\small\item\em In-\/memory tile cache with a bounded capacity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{cache_8h_a9f225793766f95b9c048319beb86843e}{cache\+\_\+create}} (long max\+\_\+bytes)
+\begin{DoxyCompactList}\small\item\em Create a tile cache with the specified memory limit. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{cache_8h_a62d18ea58dd827127ea2fc28432549d7}{cache\+\_\+free}} (\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}c)
+\begin{DoxyCompactList}\small\item\em Release all entries and destroy the tile cache. \end{DoxyCompactList}\item 
+cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{cache_8h_ac1f522b7ace0c70fb6f94b7f463b2568}{cache\+\_\+get}} (\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}c, \mbox{\hyperlink{structTileKey}{Tile\+Key}} key)
+\begin{DoxyCompactList}\small\item\em Retrieve a cached tile and update its usage information. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{cache_8h_ad31aaa676082087d69ad245b6f367d44}{cache\+\_\+put}} (\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}c, \mbox{\hyperlink{structTileKey}{Tile\+Key}} key, cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}surface)
+\begin{DoxyCompactList}\small\item\em Insert or replace a tile in the cache. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{cache_8h_add35b8bbe074e39503d30df10d918771}{cache\+\_\+remove\+\_\+owner}} (\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}c, int owner)
+\begin{DoxyCompactList}\small\item\em Remove all cached tiles belonging to an owner. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{cache_8h_a996f8d800314e766eddb0e12ce7af603}{cache\+\_\+bytes}} (const \mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}c)
+\begin{DoxyCompactList}\small\item\em Return the current cache memory usage in bytes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+In-\/memory tile cache with usage tracking. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{cache_8h_a996f8d800314e766eddb0e12ce7af603}\label{cache_8h_a996f8d800314e766eddb0e12ce7af603} 
+\index{cache.h@{cache.h}!cache\_bytes@{cache\_bytes}}
+\index{cache\_bytes@{cache\_bytes}!cache.h@{cache.h}}
+\doxysubsubsection{\texorpdfstring{cache\_bytes()}{cache\_bytes()}}
+{\footnotesize\ttfamily long cache\+\_\+bytes (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}}]{c }\end{DoxyParamCaption})}
+
+
+
+Return the current cache memory usage in bytes. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em c} & Tile cache object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Current byte count. 
+\end{DoxyReturn}
+\Hypertarget{cache_8h_a9f225793766f95b9c048319beb86843e}\label{cache_8h_a9f225793766f95b9c048319beb86843e} 
+\index{cache.h@{cache.h}!cache\_create@{cache\_create}}
+\index{cache\_create@{cache\_create}!cache.h@{cache.h}}
+\doxysubsubsection{\texorpdfstring{cache\_create()}{cache\_create()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*} cache\+\_\+create (\begin{DoxyParamCaption}\item[{long}]{max\+\_\+bytes }\end{DoxyParamCaption})}
+
+
+
+Create a tile cache with the specified memory limit. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em max\+\_\+bytes} & Maximum cache size in bytes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{cache_8h_a62d18ea58dd827127ea2fc28432549d7}\label{cache_8h_a62d18ea58dd827127ea2fc28432549d7} 
+\index{cache.h@{cache.h}!cache\_free@{cache\_free}}
+\index{cache\_free@{cache\_free}!cache.h@{cache.h}}
+\doxysubsubsection{\texorpdfstring{cache\_free()}{cache\_free()}}
+{\footnotesize\ttfamily void cache\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}}]{c }\end{DoxyParamCaption})}
+
+
+
+Release all entries and destroy the tile cache. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em c} & Tile cache object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{cache_8h_ac1f522b7ace0c70fb6f94b7f463b2568}\label{cache_8h_ac1f522b7ace0c70fb6f94b7f463b2568} 
+\index{cache.h@{cache.h}!cache\_get@{cache\_get}}
+\index{cache\_get@{cache\_get}!cache.h@{cache.h}}
+\doxysubsubsection{\texorpdfstring{cache\_get()}{cache\_get()}}
+{\footnotesize\ttfamily cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} cache\+\_\+get (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}}]{c,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}}}]{key }\end{DoxyParamCaption})}
+
+
+
+Retrieve a cached tile and update its usage information. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em c} & Tile cache object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Tile key; receives the key of the completed tile when used as output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{cache_8h_ad31aaa676082087d69ad245b6f367d44}\label{cache_8h_ad31aaa676082087d69ad245b6f367d44} 
+\index{cache.h@{cache.h}!cache\_put@{cache\_put}}
+\index{cache\_put@{cache\_put}!cache.h@{cache.h}}
+\doxysubsubsection{\texorpdfstring{cache\_put()}{cache\_put()}}
+{\footnotesize\ttfamily void cache\+\_\+put (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}}]{c,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}}}]{key,  }\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{surface }\end{DoxyParamCaption})}
+
+
+
+Insert or replace a tile in the cache. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em c} & Tile cache object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Tile key; receives the key of the completed tile when used as output. \\
+\hline
+\mbox{\texttt{ in}}  & {\em surface} & Cairo image surface. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{cache_8h_add35b8bbe074e39503d30df10d918771}\label{cache_8h_add35b8bbe074e39503d30df10d918771} 
+\index{cache.h@{cache.h}!cache\_remove\_owner@{cache\_remove\_owner}}
+\index{cache\_remove\_owner@{cache\_remove\_owner}!cache.h@{cache.h}}
+\doxysubsubsection{\texorpdfstring{cache\_remove\_owner()}{cache\_remove\_owner()}}
+{\footnotesize\ttfamily void cache\+\_\+remove\+\_\+owner (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structTileCache}{Tile\+Cache}} \texorpdfstring{$\ast$}{*}}]{c,  }\item[{int}]{owner }\end{DoxyParamCaption})}
+
+
+
+Remove all cached tiles belonging to an owner. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em c} & Tile cache object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em owner} & Owner identifier used to group or remove tiles. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

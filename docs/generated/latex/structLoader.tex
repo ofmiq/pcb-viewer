@@ -1,0 +1,137 @@
+\doxysection{Loader Struct Reference}
+\hypertarget{structLoader}{}\label{structLoader}\index{Loader@{Loader}}
+
+
+Worker thread and queues for asynchronous tile loading.  
+
+
+
+
+{\ttfamily \#include $<$loader.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+pthread\+\_\+t \mbox{\hyperlink{structLoader_a69f0301b04fe68813fcad7da37c691cc}{thread}}
+\item 
+pthread\+\_\+mutex\+\_\+t \mbox{\hyperlink{structLoader_a11d1c34865bf8afa52fcf420528fdc3f}{lock}}
+\item 
+pthread\+\_\+cond\+\_\+t \mbox{\hyperlink{structLoader_a9445d59efd4fee856eba5568cddfb005}{changed}}
+\item 
+void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structLoader_adc8bd8f49bc56dc2833fa11ea89973a0}{notify}} )(void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structLoader_acc403cc46a394c5bd71d450285b128e7}{user}})
+\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structLoader_acc403cc46a394c5bd71d450285b128e7}{user}}
+\item 
+\mbox{\hyperlink{structJob}{Job}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structLoader_ad83767692a481821af9c8e647492976e}{jobs}}
+\item 
+int \mbox{\hyperlink{structLoader_a9573ca3a9bfc8c30802a541a4abe1ec0}{job\+\_\+count}}
+\item 
+int \mbox{\hyperlink{structLoader_a97fa017b6d88fb0dc85b41e08792facb}{job\+\_\+capacity}}
+\item 
+\mbox{\hyperlink{structDone}{Done}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structLoader_ac504b8707c6af9be8d3e9b0853c983e8}{done}}
+\item 
+int \mbox{\hyperlink{structLoader_a3b4836d1a0212dd1392059985523c33c}{done\+\_\+count}}
+\item 
+int \mbox{\hyperlink{structLoader_ad5633dec4df57fb749abad654d4630f8}{done\+\_\+capacity}}
+\item 
+int \mbox{\hyperlink{structLoader_ad885d333e2a5628806fbb3c788ecdd7c}{running}}
+\item 
+\mbox{\hyperlink{structJob}{Job}} \mbox{\hyperlink{structLoader_ab75b58bea16a852116d6b743eb7c0638}{current}}
+\item 
+int \mbox{\hyperlink{structLoader_aad7aa24e9cb3ff4d30d5c4cb28b76e2d}{quit}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Worker thread and queues for asynchronous tile loading. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structLoader_a9445d59efd4fee856eba5568cddfb005}\label{structLoader_a9445d59efd4fee856eba5568cddfb005} 
+\index{Loader@{Loader}!changed@{changed}}
+\index{changed@{changed}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{changed}{changed}}
+{\footnotesize\ttfamily pthread\+\_\+cond\+\_\+t Loader\+::changed}
+
+\Hypertarget{structLoader_ab75b58bea16a852116d6b743eb7c0638}\label{structLoader_ab75b58bea16a852116d6b743eb7c0638} 
+\index{Loader@{Loader}!current@{current}}
+\index{current@{current}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{current}{current}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structJob}{Job}} Loader\+::current}
+
+\Hypertarget{structLoader_ac504b8707c6af9be8d3e9b0853c983e8}\label{structLoader_ac504b8707c6af9be8d3e9b0853c983e8} 
+\index{Loader@{Loader}!done@{done}}
+\index{done@{done}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{done}{done}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structDone}{Done}}\texorpdfstring{$\ast$}{*} Loader\+::done}
+
+\Hypertarget{structLoader_ad5633dec4df57fb749abad654d4630f8}\label{structLoader_ad5633dec4df57fb749abad654d4630f8} 
+\index{Loader@{Loader}!done\_capacity@{done\_capacity}}
+\index{done\_capacity@{done\_capacity}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{done\_capacity}{done\_capacity}}
+{\footnotesize\ttfamily int Loader\+::done\+\_\+capacity}
+
+\Hypertarget{structLoader_a3b4836d1a0212dd1392059985523c33c}\label{structLoader_a3b4836d1a0212dd1392059985523c33c} 
+\index{Loader@{Loader}!done\_count@{done\_count}}
+\index{done\_count@{done\_count}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{done\_count}{done\_count}}
+{\footnotesize\ttfamily int Loader\+::done\+\_\+count}
+
+\Hypertarget{structLoader_a97fa017b6d88fb0dc85b41e08792facb}\label{structLoader_a97fa017b6d88fb0dc85b41e08792facb} 
+\index{Loader@{Loader}!job\_capacity@{job\_capacity}}
+\index{job\_capacity@{job\_capacity}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{job\_capacity}{job\_capacity}}
+{\footnotesize\ttfamily int Loader\+::job\+\_\+capacity}
+
+\Hypertarget{structLoader_a9573ca3a9bfc8c30802a541a4abe1ec0}\label{structLoader_a9573ca3a9bfc8c30802a541a4abe1ec0} 
+\index{Loader@{Loader}!job\_count@{job\_count}}
+\index{job\_count@{job\_count}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{job\_count}{job\_count}}
+{\footnotesize\ttfamily int Loader\+::job\+\_\+count}
+
+\Hypertarget{structLoader_ad83767692a481821af9c8e647492976e}\label{structLoader_ad83767692a481821af9c8e647492976e} 
+\index{Loader@{Loader}!jobs@{jobs}}
+\index{jobs@{jobs}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{jobs}{jobs}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structJob}{Job}}\texorpdfstring{$\ast$}{*} Loader\+::jobs}
+
+\Hypertarget{structLoader_a11d1c34865bf8afa52fcf420528fdc3f}\label{structLoader_a11d1c34865bf8afa52fcf420528fdc3f} 
+\index{Loader@{Loader}!lock@{lock}}
+\index{lock@{lock}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{lock}{lock}}
+{\footnotesize\ttfamily pthread\+\_\+mutex\+\_\+t Loader\+::lock}
+
+\Hypertarget{structLoader_adc8bd8f49bc56dc2833fa11ea89973a0}\label{structLoader_adc8bd8f49bc56dc2833fa11ea89973a0} 
+\index{Loader@{Loader}!notify@{notify}}
+\index{notify@{notify}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{notify}{notify}}
+{\footnotesize\ttfamily void(\texorpdfstring{$\ast$}{*} Loader\+::notify) (void \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structLoader_acc403cc46a394c5bd71d450285b128e7}{user}})}
+
+\Hypertarget{structLoader_aad7aa24e9cb3ff4d30d5c4cb28b76e2d}\label{structLoader_aad7aa24e9cb3ff4d30d5c4cb28b76e2d} 
+\index{Loader@{Loader}!quit@{quit}}
+\index{quit@{quit}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{quit}{quit}}
+{\footnotesize\ttfamily int Loader\+::quit}
+
+\Hypertarget{structLoader_ad885d333e2a5628806fbb3c788ecdd7c}\label{structLoader_ad885d333e2a5628806fbb3c788ecdd7c} 
+\index{Loader@{Loader}!running@{running}}
+\index{running@{running}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily int Loader\+::running}
+
+\Hypertarget{structLoader_a69f0301b04fe68813fcad7da37c691cc}\label{structLoader_a69f0301b04fe68813fcad7da37c691cc} 
+\index{Loader@{Loader}!thread@{thread}}
+\index{thread@{thread}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{thread}{thread}}
+{\footnotesize\ttfamily pthread\+\_\+t Loader\+::thread}
+
+\Hypertarget{structLoader_acc403cc46a394c5bd71d450285b128e7}\label{structLoader_acc403cc46a394c5bd71d450285b128e7} 
+\index{Loader@{Loader}!user@{user}}
+\index{user@{user}!Loader@{Loader}}
+\doxysubsubsection{\texorpdfstring{user}{user}}
+{\footnotesize\ttfamily void\texorpdfstring{$\ast$}{*} Loader\+::user}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{loader_8h}{loader.\+h}}\end{DoxyCompactItemize}

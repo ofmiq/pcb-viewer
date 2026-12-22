@@ -1,0 +1,21 @@
+\doxysection{warp.\+h}
+\hypertarget{warp_8h_source}{}\label{warp_8h_source}\index{warp.h@{warp.h}}
+\mbox{\hyperlink{warp_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PCB\_WARP\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PCB\_WARP\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cairo.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00016\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{warp_8h_a6f3dacf1d62df848c6446780bb5fb273}{warp\_is\_affine}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ H[9]);}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{warp_8h_afa5700bb15a78e010736fdecd1e9e2f8}{warp\_project}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ H[9],\ \textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y,\ \textcolor{keywordtype}{double}*\ wx,\ \textcolor{keywordtype}{double}*\ wy);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00035\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{warp_8h_a7012bd60806270654629eeeedd7b0db8}{warp\_quad}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ H[9],\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,\ \textcolor{keywordtype}{double}\ quad[8]);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00044\ cairo\_surface\_t*\ \mbox{\hyperlink{warp_8h_af84a31d623fb4cc1aeef83f31d1806bf}{warp\_surface}}(cairo\_surface\_t*\ src,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ H[9],\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ quad[8],}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cairo\_matrix\_t*\ placement);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,73 @@
+\doxysection{levels\+\_\+results.\+h File Reference}
+\hypertarget{levels__results_8h}{}\label{levels__results_8h}\index{levels\_results.h@{levels\_results.h}}
+
+
+Matching results across feature-\/pyramid levels.  
+
+
+{\ttfamily \#include "{}feature\+\_\+pyramid.\+h"{}}\newline
+{\ttfamily \#include "{}matching.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structLevelResult}{Level\+Result}}
+\begin{DoxyCompactList}\small\item\em \doxylink{structDescriptor}{Descriptor} matches for one pyramid level. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structLevelResult}{Level\+Result}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{levels__results_8h_a2d4605875d4f5ceabc924edbe55a2986}{compute\+\_\+levels\+\_\+results}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keypoints, const \mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*}descriptors, int size, const \mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*}feature\+\_\+pyramid)
+\begin{DoxyCompactList}\small\item\em \doxylink{structMatch}{Match} detail features against each overview pyramid level. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{levels__results_8h_a89d00e085833e971f7410993156a9054}{free\+\_\+levels\+\_\+results}} (\mbox{\hyperlink{structLevelResult}{Level\+Result}} \texorpdfstring{$\ast$}{*}levels\+\_\+result, int count)
+\begin{DoxyCompactList}\small\item\em Release per-\/level matching results. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Matching results across feature-\/pyramid levels. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{levels__results_8h_a2d4605875d4f5ceabc924edbe55a2986}\label{levels__results_8h_a2d4605875d4f5ceabc924edbe55a2986} 
+\index{levels\_results.h@{levels\_results.h}!compute\_levels\_results@{compute\_levels\_results}}
+\index{compute\_levels\_results@{compute\_levels\_results}!levels\_results.h@{levels\_results.h}}
+\doxysubsubsection{\texorpdfstring{compute\_levels\_results()}{compute\_levels\_results()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structLevelResult}{Level\+Result}} \texorpdfstring{$\ast$}{*} compute\+\_\+levels\+\_\+results (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keypoints,  }\item[{const \mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*}}]{descriptors,  }\item[{int}]{size,  }\item[{const \mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{feature\+\_\+pyramid }\end{DoxyParamCaption})}
+
+
+
+\doxylink{structMatch}{Match} detail features against each overview pyramid level. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em keypoints} & Input keypoint array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em descriptors} & Input descriptor array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em size} & Number of input elements. \\
+\hline
+\mbox{\texttt{ in}}  & {\em feature\+\_\+pyramid} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{levels__results_8h_a89d00e085833e971f7410993156a9054}\label{levels__results_8h_a89d00e085833e971f7410993156a9054} 
+\index{levels\_results.h@{levels\_results.h}!free\_levels\_results@{free\_levels\_results}}
+\index{free\_levels\_results@{free\_levels\_results}!levels\_results.h@{levels\_results.h}}
+\doxysubsubsection{\texorpdfstring{free\_levels\_results()}{free\_levels\_results()}}
+{\footnotesize\ttfamily void free\+\_\+levels\+\_\+results (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLevelResult}{Level\+Result}} \texorpdfstring{$\ast$}{*}}]{levels\+\_\+result,  }\item[{int}]{count }\end{DoxyParamCaption})}
+
+
+
+Release per-\/level matching results. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em levels\+\_\+result} & Input value used by the operation. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

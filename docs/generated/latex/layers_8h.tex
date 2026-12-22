@@ -1,0 +1,369 @@
+\doxysection{layers.\+h File Reference}
+\hypertarget{layers_8h}{}\label{layers_8h}\index{layers.h@{layers.h}}
+
+
+GUI layer list and registration state management.  
+
+
+{\ttfamily \#include "{}app.\+h"{}}\newline
+{\ttfamily \#include "{}registration.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}}
+\begin{DoxyCompactList}\small\item\em A detail image and its registration/\+UI state. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69a}{Layer\+State}} \{ \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69aa0b29d45a4dc4097e9825b9e516c7b7d1}{LAYER\+\_\+\+QUEUED}}
+, \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69aa42fc4f845aac1064792a6bf455b5c73c}{LAYER\+\_\+\+REGISTERING}}
+, \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69aa451dc3e2aa5f2d231eb1d1f178ffd1f5}{LAYER\+\_\+\+REGISTERED}}
+, \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69aa31d0da768c6be2ff8464619813b43046}{LAYER\+\_\+\+FAILED}}
+ \}
+\begin{DoxyCompactList}\small\item\em Registration state of a detail image. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8h_a013862aca4417c89c79bcc5b3c58d2a0}{gui\+\_\+layers\+\_\+new}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Create the layer panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_a1f7fc622ab72d0c941661d6dac038cb5}{gui\+\_\+layers\+\_\+free}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Release the layer panel and its items. \end{DoxyCompactList}\item 
+Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8h_add34b7ab10fd20e2a21b1d9a9eee88f8}{gui\+\_\+layers\+\_\+widget}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Return the GTK widget owned by the layer panel. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8h_a99c0b01d997b56c2624f17f296ec0c5b}{gui\+\_\+layers\+\_\+enqueue}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Add a detail image to the registration queue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8h_a23476eead71661514c1aedf756ad7f3f}{gui\+\_\+layers\+\_\+find}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, guint serial)
+\begin{DoxyCompactList}\small\item\em Find a queued layer by its serial number. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{layers_8h_a84b477818a87616860a147ed2472b077}{gui\+\_\+layers\+\_\+next\+\_\+queued}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Get the next layer waiting for registration. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_a3ab2366569aa9239546457bc31f43837}{gui\+\_\+layers\+\_\+set\+\_\+registering}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\begin{DoxyCompactList}\small\item\em Mark a layer as currently registering. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_a90f187d935f381bb5bcfde4f301824b3}{gui\+\_\+layers\+\_\+set\+\_\+registered}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item, const \mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}result)
+\begin{DoxyCompactList}\small\item\em Store registration results and mark a layer registered. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_ad34eb79d6c1f99b496f668bcda11f2f3}{gui\+\_\+layers\+\_\+set\+\_\+failed}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}item)
+\begin{DoxyCompactList}\small\item\em Mark a layer registration as failed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_a07dd89c231df18003cf5edffc02c4c7d}{gui\+\_\+layers\+\_\+fail\+\_\+waiting}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Mark all waiting layers as failed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_aa5ee9d64a2075af1c1bb86225e00f548}{gui\+\_\+layers\+\_\+counts}} (const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, int \texorpdfstring{$\ast$}{*}registered, int \texorpdfstring{$\ast$}{*}failed, int \texorpdfstring{$\ast$}{*}waiting, int \texorpdfstring{$\ast$}{*}total)
+\begin{DoxyCompactList}\small\item\em Get counts of layers grouped by registration state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_a5adbef6f053a040f126b7235dbb48a0c}{gui\+\_\+layers\+\_\+request\+\_\+update}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Schedule a layer-\/panel update. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_a4e929633c56fc520ff11faf5994e8d2a}{gui\+\_\+layers\+\_\+clear}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers)
+\begin{DoxyCompactList}\small\item\em Remove all items from the layer panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{layers_8h_a64313f3c20afd0b3dc6eafa9b2108c9f}{gui\+\_\+layers\+\_\+select\+\_\+by\+\_\+id}} (\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}layers, int id)
+\begin{DoxyCompactList}\small\item\em Select a layer by its scene identifier. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GUI layer list and registration state management. 
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{layers_8h_aba4c09417223f131bb7578ccbce0d69a}\label{layers_8h_aba4c09417223f131bb7578ccbce0d69a} 
+\index{layers.h@{layers.h}!LayerState@{LayerState}}
+\index{LayerState@{LayerState}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{LayerState}{LayerState}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{layers_8h_aba4c09417223f131bb7578ccbce0d69a}{Layer\+State}}}
+
+
+
+Registration state of a detail image. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LAYER\_QUEUED@{LAYER\_QUEUED}!layers.h@{layers.h}}\index{layers.h@{layers.h}!LAYER\_QUEUED@{LAYER\_QUEUED}}}\Hypertarget{layers_8h_aba4c09417223f131bb7578ccbce0d69aa0b29d45a4dc4097e9825b9e516c7b7d1}\label{layers_8h_aba4c09417223f131bb7578ccbce0d69aa0b29d45a4dc4097e9825b9e516c7b7d1} 
+LAYER\+\_\+\+QUEUED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LAYER\_REGISTERING@{LAYER\_REGISTERING}!layers.h@{layers.h}}\index{layers.h@{layers.h}!LAYER\_REGISTERING@{LAYER\_REGISTERING}}}\Hypertarget{layers_8h_aba4c09417223f131bb7578ccbce0d69aa42fc4f845aac1064792a6bf455b5c73c}\label{layers_8h_aba4c09417223f131bb7578ccbce0d69aa42fc4f845aac1064792a6bf455b5c73c} 
+LAYER\+\_\+\+REGISTERING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LAYER\_REGISTERED@{LAYER\_REGISTERED}!layers.h@{layers.h}}\index{layers.h@{layers.h}!LAYER\_REGISTERED@{LAYER\_REGISTERED}}}\Hypertarget{layers_8h_aba4c09417223f131bb7578ccbce0d69aa451dc3e2aa5f2d231eb1d1f178ffd1f5}\label{layers_8h_aba4c09417223f131bb7578ccbce0d69aa451dc3e2aa5f2d231eb1d1f178ffd1f5} 
+LAYER\+\_\+\+REGISTERED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LAYER\_FAILED@{LAYER\_FAILED}!layers.h@{layers.h}}\index{layers.h@{layers.h}!LAYER\_FAILED@{LAYER\_FAILED}}}\Hypertarget{layers_8h_aba4c09417223f131bb7578ccbce0d69aa31d0da768c6be2ff8464619813b43046}\label{layers_8h_aba4c09417223f131bb7578ccbce0d69aa31d0da768c6be2ff8464619813b43046} 
+LAYER\+\_\+\+FAILED&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{layers_8h_a4e929633c56fc520ff11faf5994e8d2a}\label{layers_8h_a4e929633c56fc520ff11faf5994e8d2a} 
+\index{layers.h@{layers.h}!gui\_layers\_clear@{gui\_layers\_clear}}
+\index{gui\_layers\_clear@{gui\_layers\_clear}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_clear()}{gui\_layers\_clear()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+clear (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Remove all items from the layer panel. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_aa5ee9d64a2075af1c1bb86225e00f548}\label{layers_8h_aa5ee9d64a2075af1c1bb86225e00f548} 
+\index{layers.h@{layers.h}!gui\_layers\_counts@{gui\_layers\_counts}}
+\index{gui\_layers\_counts@{gui\_layers\_counts}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_counts()}{gui\_layers\_counts()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+counts (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{int \texorpdfstring{$\ast$}{*}}]{registered,  }\item[{int \texorpdfstring{$\ast$}{*}}]{failed,  }\item[{int \texorpdfstring{$\ast$}{*}}]{waiting,  }\item[{int \texorpdfstring{$\ast$}{*}}]{total }\end{DoxyParamCaption})}
+
+
+
+Get counts of layers grouped by registration state. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ out}}  & {\em registered} & Receives the number of registered layers. \\
+\hline
+\mbox{\texttt{ out}}  & {\em failed} & Receives the number of failed layers. \\
+\hline
+\mbox{\texttt{ out}}  & {\em waiting} & Receives the number of waiting layers. \\
+\hline
+\mbox{\texttt{ out}}  & {\em total} & Receives the total number of layers. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a99c0b01d997b56c2624f17f296ec0c5b}\label{layers_8h_a99c0b01d997b56c2624f17f296ec0c5b} 
+\index{layers.h@{layers.h}!gui\_layers\_enqueue@{gui\_layers\_enqueue}}
+\index{gui\_layers\_enqueue@{gui\_layers\_enqueue}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_enqueue()}{gui\_layers\_enqueue()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+enqueue (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{path }\end{DoxyParamCaption})}
+
+
+
+Add a detail image to the registration queue. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a07dd89c231df18003cf5edffc02c4c7d}\label{layers_8h_a07dd89c231df18003cf5edffc02c4c7d} 
+\index{layers.h@{layers.h}!gui\_layers\_fail\_waiting@{gui\_layers\_fail\_waiting}}
+\index{gui\_layers\_fail\_waiting@{gui\_layers\_fail\_waiting}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_fail\_waiting()}{gui\_layers\_fail\_waiting()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+fail\+\_\+waiting (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Mark all waiting layers as failed. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a23476eead71661514c1aedf756ad7f3f}\label{layers_8h_a23476eead71661514c1aedf756ad7f3f} 
+\index{layers.h@{layers.h}!gui\_layers\_find@{gui\_layers\_find}}
+\index{gui\_layers\_find@{gui\_layers\_find}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_find()}{gui\_layers\_find()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+find (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{guint}]{serial }\end{DoxyParamCaption})}
+
+
+
+Find a queued layer by its serial number. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em serial} & \doxylink{structLayer}{Layer} request serial number. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a1f7fc622ab72d0c941661d6dac038cb5}\label{layers_8h_a1f7fc622ab72d0c941661d6dac038cb5} 
+\index{layers.h@{layers.h}!gui\_layers\_free@{gui\_layers\_free}}
+\index{gui\_layers\_free@{gui\_layers\_free}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_free()}{gui\_layers\_free()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Release the layer panel and its items. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a013862aca4417c89c79bcc5b3c58d2a0}\label{layers_8h_a013862aca4417c89c79bcc5b3c58d2a0} 
+\index{layers.h@{layers.h}!gui\_layers\_new@{gui\_layers\_new}}
+\index{gui\_layers\_new@{gui\_layers\_new}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_new()}{gui\_layers\_new()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+new (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Create the layer panel. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a84b477818a87616860a147ed2472b077}\label{layers_8h_a84b477818a87616860a147ed2472b077} 
+\index{layers.h@{layers.h}!gui\_layers\_next\_queued@{gui\_layers\_next\_queued}}
+\index{gui\_layers\_next\_queued@{gui\_layers\_next\_queued}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_next\_queued()}{gui\_layers\_next\_queued()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+next\+\_\+queued (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Get the next layer waiting for registration. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a5adbef6f053a040f126b7235dbb48a0c}\label{layers_8h_a5adbef6f053a040f126b7235dbb48a0c} 
+\index{layers.h@{layers.h}!gui\_layers\_request\_update@{gui\_layers\_request\_update}}
+\index{gui\_layers\_request\_update@{gui\_layers\_request\_update}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_request\_update()}{gui\_layers\_request\_update()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+request\+\_\+update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Schedule a layer-\/panel update. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a64313f3c20afd0b3dc6eafa9b2108c9f}\label{layers_8h_a64313f3c20afd0b3dc6eafa9b2108c9f} 
+\index{layers.h@{layers.h}!gui\_layers\_select\_by\_id@{gui\_layers\_select\_by\_id}}
+\index{gui\_layers\_select\_by\_id@{gui\_layers\_select\_by\_id}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_select\_by\_id()}{gui\_layers\_select\_by\_id()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+select\+\_\+by\+\_\+id (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Select a layer by its scene identifier. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em id} & \doxylink{structLayer}{Layer} identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_ad34eb79d6c1f99b496f668bcda11f2f3}\label{layers_8h_ad34eb79d6c1f99b496f668bcda11f2f3} 
+\index{layers.h@{layers.h}!gui\_layers\_set\_failed@{gui\_layers\_set\_failed}}
+\index{gui\_layers\_set\_failed@{gui\_layers\_set\_failed}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_set\_failed()}{gui\_layers\_set\_failed()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+set\+\_\+failed (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})}
+
+
+
+Mark a layer registration as failed. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em item} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a90f187d935f381bb5bcfde4f301824b3}\label{layers_8h_a90f187d935f381bb5bcfde4f301824b3} 
+\index{layers.h@{layers.h}!gui\_layers\_set\_registered@{gui\_layers\_set\_registered}}
+\index{gui\_layers\_set\_registered@{gui\_layers\_set\_registered}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_set\_registered()}{gui\_layers\_set\_registered()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+set\+\_\+registered (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item,  }\item[{const \mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}}]{result }\end{DoxyParamCaption})}
+
+
+
+Store registration results and mark a layer registered. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em item} & Input value used by the operation. \\
+\hline
+\mbox{\texttt{ in}}  & {\em result} & Receives or identifies the operation result. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_a3ab2366569aa9239546457bc31f43837}\label{layers_8h_a3ab2366569aa9239546457bc31f43837} 
+\index{layers.h@{layers.h}!gui\_layers\_set\_registering@{gui\_layers\_set\_registering}}
+\index{gui\_layers\_set\_registering@{gui\_layers\_set\_registering}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_set\_registering()}{gui\_layers\_set\_registering()}}
+{\footnotesize\ttfamily void gui\+\_\+layers\+\_\+set\+\_\+registering (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers,  }\item[{\mbox{\hyperlink{structGuiLayerItem}{Gui\+Layer\+Item}} \texorpdfstring{$\ast$}{*}}]{item }\end{DoxyParamCaption})}
+
+
+
+Mark a layer as currently registering. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em item} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{layers_8h_add34b7ab10fd20e2a21b1d9a9eee88f8}\label{layers_8h_add34b7ab10fd20e2a21b1d9a9eee88f8} 
+\index{layers.h@{layers.h}!gui\_layers\_widget@{gui\_layers\_widget}}
+\index{gui\_layers\_widget@{gui\_layers\_widget}!layers.h@{layers.h}}
+\doxysubsubsection{\texorpdfstring{gui\_layers\_widget()}{gui\_layers\_widget()}}
+{\footnotesize\ttfamily Gtk\+Widget \texorpdfstring{$\ast$}{*} gui\+\_\+layers\+\_\+widget (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiLayers}{Gui\+Layers}} \texorpdfstring{$\ast$}{*}}]{layers }\end{DoxyParamCaption})}
+
+
+
+Return the GTK widget owned by the layer panel. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em layers} & Layer-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

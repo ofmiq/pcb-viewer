@@ -1,3 +1,9 @@
+/**
+ * @file project.c
+ * @brief GTK application and user-interface implementation.
+ * @ingroup gui
+ */
+
 #include "project.h"
 
 #include <glib/gstdio.h>

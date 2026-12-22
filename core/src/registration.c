@@ -1,3 +1,9 @@
+/**
+ * @file registration.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #include "registration.h"
 
 #include <gsl/gsl_matrix.h>

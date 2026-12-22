@@ -1,0 +1,28 @@
+\doxysection{feature\+\_\+pyramid.\+h}
+\hypertarget{feature__pyramid_8h_source}{}\label{feature__pyramid_8h_source}\index{feature\_pyramid.h@{feature\_pyramid.h}}
+\mbox{\hyperlink{feature__pyramid_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ FEATURE\_PYRAMID\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ FEATURE\_PYRAMID\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{corners_8h}{corners.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{image__pyramid_8h}{image\_pyramid.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00015\ \ \ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ \mbox{\hyperlink{structFeatureSet_a56cb3dcf4a20ec4186ea7a6264293d4c}{keypoints}};}
+\DoxyCodeLine{00016\ \ \ \mbox{\hyperlink{structDescriptor}{Descriptor}}*\ \mbox{\hyperlink{structFeatureSet_aa9dfeaea9ff3a377b406518bf9c9f9a9}{descriptors}};}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structFeatureSet_a2e07ef5bca1ae16d0438776f94d92fd4}{count}};}
+\DoxyCodeLine{00018\ \}\ \mbox{\hyperlink{structFeatureSet}{FeatureSet}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00022\ \ \ \mbox{\hyperlink{structFeatureSet}{FeatureSet}}\ levels[\mbox{\hyperlink{core__config_8h_aa644f50da095ef2bd1dd563f8aa5589a}{PYRAMID\_MAX\_LEVELS}}];}
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structFeaturePyramid_aca2cdbe5e02aa990d54c04e012555301}{count}};}
+\DoxyCodeLine{00024\ \}\ \mbox{\hyperlink{structFeaturePyramid}{FeaturePyramid}};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00030\ \mbox{\hyperlink{structFeaturePyramid}{FeaturePyramid}}*\ \mbox{\hyperlink{feature__pyramid_8h_a10aac8a9e760b1c99d8eef7c1503146f}{build\_feature\_pyramid}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structImagePyramid}{ImagePyramid}}*\ image\_pyramid);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00036\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{feature__pyramid_8h_a0234bf052f11d2655cc6ab1fff3a7bbf}{free\_feature\_pyramid}}(\mbox{\hyperlink{structFeaturePyramid}{FeaturePyramid}}*\ feature\_pyramid);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ FEATURE\_PYRAMID\_H}}
+
+\end{DoxyCode}

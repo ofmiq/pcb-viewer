@@ -1,3 +1,9 @@
+/**
+ * @file dialogs.c
+ * @brief GTK application and user-interface implementation.
+ * @ingroup gui
+ */
+
 #include "dialogs.h"
 
 #include <string.h>

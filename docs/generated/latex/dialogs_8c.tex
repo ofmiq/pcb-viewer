@@ -1,0 +1,158 @@
+\doxysection{dialogs.\+c File Reference}
+\hypertarget{dialogs_8c}{}\label{dialogs_8c}\index{dialogs.c@{dialogs.c}}
+
+
+GTK application and user-\/interface implementation.  
+
+
+{\ttfamily \#include "{}dialogs.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}files.\+h"{}}\newline
+{\ttfamily \#include "{}register.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static GList\+Store \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{dialogs_8c_a2c6c0f8ae5b8f0b579728b83d6bed277}{make\+\_\+image\+\_\+filters}} (void)
+\item 
+static void \mbox{\hyperlink{dialogs_8c_a5f956e9f5fd60917579fc7b30d05e02f}{on\+\_\+overview\+\_\+chosen}} (GObject \texorpdfstring{$\ast$}{*}source, GAsync\+Result \texorpdfstring{$\ast$}{*}result, gpointer user\+\_\+data)
+\item 
+void \mbox{\hyperlink{dialogs_8c_ae55386aa4efda5d6515bdcd037d458f8}{gui\+\_\+dialog\+\_\+open\+\_\+overview}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Show the dialog for selecting an overview image. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{dialogs_8c_ab5d17974c20934bf7242ef95e75c92cd}{on\+\_\+folder\+\_\+chosen}} (GObject \texorpdfstring{$\ast$}{*}source, GAsync\+Result \texorpdfstring{$\ast$}{*}result, gpointer user\+\_\+data)
+\item 
+void \mbox{\hyperlink{dialogs_8c_ae938cfeed19e951e4dde3c7621d67744}{gui\+\_\+dialog\+\_\+open\+\_\+folder}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Show the dialog for selecting an image folder. \end{DoxyCompactList}\item 
+static gboolean \mbox{\hyperlink{dialogs_8c_ad433a8651d6a76d303415bc20cb61dfc}{is\+\_\+image\+\_\+name}} (const char \texorpdfstring{$\ast$}{*}name)
+\item 
+static gint \mbox{\hyperlink{dialogs_8c_a20c4918cbdc5aa6191de4accf0b2a53c}{compare\+\_\+names}} (gconstpointer a, gconstpointer b)
+\item 
+static void \mbox{\hyperlink{dialogs_8c_a0b9d8966de39a8a5626cd5bf8a85b3bd}{on\+\_\+details\+\_\+chosen}} (GObject \texorpdfstring{$\ast$}{*}source, GAsync\+Result \texorpdfstring{$\ast$}{*}result, gpointer user\+\_\+data)
+\item 
+void \mbox{\hyperlink{dialogs_8c_afb9a30cac43fbc7385fad7cb27dae113}{gui\+\_\+dialog\+\_\+add\+\_\+details}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Show the dialog for selecting detail images. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{dialogs_8c_a215614b24191da78245c404e619abb8c}{on\+\_\+details\+\_\+folder\+\_\+chosen}} (GObject \texorpdfstring{$\ast$}{*}source, GAsync\+Result \texorpdfstring{$\ast$}{*}result, gpointer user\+\_\+data)
+\item 
+void \mbox{\hyperlink{dialogs_8c_a7728346c7e91e70564a8423a8bc5eb3e}{gui\+\_\+dialog\+\_\+add\+\_\+details\+\_\+folder}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Show the dialog for adding all details from a folder. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GTK application and user-\/interface implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{dialogs_8c_a20c4918cbdc5aa6191de4accf0b2a53c}\label{dialogs_8c_a20c4918cbdc5aa6191de4accf0b2a53c} 
+\index{dialogs.c@{dialogs.c}!compare\_names@{compare\_names}}
+\index{compare\_names@{compare\_names}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{compare\_names()}{compare\_names()}}
+{\footnotesize\ttfamily static gint compare\+\_\+names (\begin{DoxyParamCaption}\item[{gconstpointer}]{a,  }\item[{gconstpointer}]{b }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{dialogs_8c_afb9a30cac43fbc7385fad7cb27dae113}\label{dialogs_8c_afb9a30cac43fbc7385fad7cb27dae113} 
+\index{dialogs.c@{dialogs.c}!gui\_dialog\_add\_details@{gui\_dialog\_add\_details}}
+\index{gui\_dialog\_add\_details@{gui\_dialog\_add\_details}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{gui\_dialog\_add\_details()}{gui\_dialog\_add\_details()}}
+{\footnotesize\ttfamily void gui\+\_\+dialog\+\_\+add\+\_\+details (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Show the dialog for selecting detail images. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{dialogs_8c_a7728346c7e91e70564a8423a8bc5eb3e}\label{dialogs_8c_a7728346c7e91e70564a8423a8bc5eb3e} 
+\index{dialogs.c@{dialogs.c}!gui\_dialog\_add\_details\_folder@{gui\_dialog\_add\_details\_folder}}
+\index{gui\_dialog\_add\_details\_folder@{gui\_dialog\_add\_details\_folder}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{gui\_dialog\_add\_details\_folder()}{gui\_dialog\_add\_details\_folder()}}
+{\footnotesize\ttfamily void gui\+\_\+dialog\+\_\+add\+\_\+details\+\_\+folder (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Show the dialog for adding all details from a folder. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{dialogs_8c_ae938cfeed19e951e4dde3c7621d67744}\label{dialogs_8c_ae938cfeed19e951e4dde3c7621d67744} 
+\index{dialogs.c@{dialogs.c}!gui\_dialog\_open\_folder@{gui\_dialog\_open\_folder}}
+\index{gui\_dialog\_open\_folder@{gui\_dialog\_open\_folder}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{gui\_dialog\_open\_folder()}{gui\_dialog\_open\_folder()}}
+{\footnotesize\ttfamily void gui\+\_\+dialog\+\_\+open\+\_\+folder (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Show the dialog for selecting an image folder. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{dialogs_8c_ae55386aa4efda5d6515bdcd037d458f8}\label{dialogs_8c_ae55386aa4efda5d6515bdcd037d458f8} 
+\index{dialogs.c@{dialogs.c}!gui\_dialog\_open\_overview@{gui\_dialog\_open\_overview}}
+\index{gui\_dialog\_open\_overview@{gui\_dialog\_open\_overview}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{gui\_dialog\_open\_overview()}{gui\_dialog\_open\_overview()}}
+{\footnotesize\ttfamily void gui\+\_\+dialog\+\_\+open\+\_\+overview (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Show the dialog for selecting an overview image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{dialogs_8c_ad433a8651d6a76d303415bc20cb61dfc}\label{dialogs_8c_ad433a8651d6a76d303415bc20cb61dfc} 
+\index{dialogs.c@{dialogs.c}!is\_image\_name@{is\_image\_name}}
+\index{is\_image\_name@{is\_image\_name}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{is\_image\_name()}{is\_image\_name()}}
+{\footnotesize\ttfamily static gboolean is\+\_\+image\+\_\+name (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{dialogs_8c_a2c6c0f8ae5b8f0b579728b83d6bed277}\label{dialogs_8c_a2c6c0f8ae5b8f0b579728b83d6bed277} 
+\index{dialogs.c@{dialogs.c}!make\_image\_filters@{make\_image\_filters}}
+\index{make\_image\_filters@{make\_image\_filters}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{make\_image\_filters()}{make\_image\_filters()}}
+{\footnotesize\ttfamily static GList\+Store \texorpdfstring{$\ast$}{*} make\+\_\+image\+\_\+filters (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{dialogs_8c_a0b9d8966de39a8a5626cd5bf8a85b3bd}\label{dialogs_8c_a0b9d8966de39a8a5626cd5bf8a85b3bd} 
+\index{dialogs.c@{dialogs.c}!on\_details\_chosen@{on\_details\_chosen}}
+\index{on\_details\_chosen@{on\_details\_chosen}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{on\_details\_chosen()}{on\_details\_chosen()}}
+{\footnotesize\ttfamily static void on\+\_\+details\+\_\+chosen (\begin{DoxyParamCaption}\item[{GObject \texorpdfstring{$\ast$}{*}}]{source,  }\item[{GAsync\+Result \texorpdfstring{$\ast$}{*}}]{result,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{dialogs_8c_a215614b24191da78245c404e619abb8c}\label{dialogs_8c_a215614b24191da78245c404e619abb8c} 
+\index{dialogs.c@{dialogs.c}!on\_details\_folder\_chosen@{on\_details\_folder\_chosen}}
+\index{on\_details\_folder\_chosen@{on\_details\_folder\_chosen}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{on\_details\_folder\_chosen()}{on\_details\_folder\_chosen()}}
+{\footnotesize\ttfamily static void on\+\_\+details\+\_\+folder\+\_\+chosen (\begin{DoxyParamCaption}\item[{GObject \texorpdfstring{$\ast$}{*}}]{source,  }\item[{GAsync\+Result \texorpdfstring{$\ast$}{*}}]{result,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{dialogs_8c_ab5d17974c20934bf7242ef95e75c92cd}\label{dialogs_8c_ab5d17974c20934bf7242ef95e75c92cd} 
+\index{dialogs.c@{dialogs.c}!on\_folder\_chosen@{on\_folder\_chosen}}
+\index{on\_folder\_chosen@{on\_folder\_chosen}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{on\_folder\_chosen()}{on\_folder\_chosen()}}
+{\footnotesize\ttfamily static void on\+\_\+folder\+\_\+chosen (\begin{DoxyParamCaption}\item[{GObject \texorpdfstring{$\ast$}{*}}]{source,  }\item[{GAsync\+Result \texorpdfstring{$\ast$}{*}}]{result,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{dialogs_8c_a5f956e9f5fd60917579fc7b30d05e02f}\label{dialogs_8c_a5f956e9f5fd60917579fc7b30d05e02f} 
+\index{dialogs.c@{dialogs.c}!on\_overview\_chosen@{on\_overview\_chosen}}
+\index{on\_overview\_chosen@{on\_overview\_chosen}!dialogs.c@{dialogs.c}}
+\doxysubsubsection{\texorpdfstring{on\_overview\_chosen()}{on\_overview\_chosen()}}
+{\footnotesize\ttfamily static void on\+\_\+overview\+\_\+chosen (\begin{DoxyParamCaption}\item[{GObject \texorpdfstring{$\ast$}{*}}]{source,  }\item[{GAsync\+Result \texorpdfstring{$\ast$}{*}}]{result,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

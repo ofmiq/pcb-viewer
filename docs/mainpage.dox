@@ -1,0 +1,25 @@
+/**
+ * @mainpage PCB Viewer
+ *
+ * @brief Desktop application for viewing PCB overview images and registered detail images.
+ *
+ * The codebase is split into three modules:
+ * - @ref core "Core": image processing, feature extraction and registration.
+ * - @ref render "Rendering": image pyramids, tile loading, caching and scene drawing.
+ * - @ref gui "GUI": GTK interface, layer management and registration workflow.
+ *
+ * @defgroup core Core
+ * @brief Image processing and feature-based registration.
+ *
+ * @defgroup render Rendering
+ * @brief Tiled image rendering and scene management.
+ *
+ * @defgroup gui GUI
+ * @brief GTK application and user-interface components.
+ *
+ * @section build_docs Building the documentation
+ *
+ * Run `doxygen Doxyfile` from the project root. The HTML documentation is
+ * written to `docs/generated/html/index.html`; LaTeX sources are written to
+ * `docs/generated/latex`.
+ */

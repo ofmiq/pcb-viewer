@@ -1,0 +1,56 @@
+\doxysection{loader.\+h}
+\hypertarget{loader_8h_source}{}\label{loader_8h_source}\index{loader.h@{loader.h}}
+\mbox{\hyperlink{loader_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PCB\_LOADER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PCB\_LOADER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cairo.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <pthread.h>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{cache_8h}{cache.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{picture_8h}{picture.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00018\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structPicture}{Picture}}*\ \mbox{\hyperlink{structJob_a7b13b72b3ef5f891d9f7e68244b7b386}{picture}};}
+\DoxyCodeLine{00019\ \ \ \mbox{\hyperlink{structTileKey}{TileKey}}\ \mbox{\hyperlink{structJob_ad7a258dd807a2986a279101f39105973}{key}};}
+\DoxyCodeLine{00020\ \}\ \mbox{\hyperlink{structJob}{Job}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00024\ \ \ \mbox{\hyperlink{structTileKey}{TileKey}}\ \mbox{\hyperlink{structDone_ab63fe90bb3c9e3a2a94d9be188901c43}{key}};}
+\DoxyCodeLine{00025\ \ \ cairo\_surface\_t*\ \mbox{\hyperlink{structDone_a546124bd749e817984cac579cfd05947}{surface}};}
+\DoxyCodeLine{00026\ \}\ \mbox{\hyperlink{structDone}{Done}};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00030\ \ \ pthread\_t\ \mbox{\hyperlink{structLoader_a69f0301b04fe68813fcad7da37c691cc}{thread}};}
+\DoxyCodeLine{00031\ \ \ pthread\_mutex\_t\ \mbox{\hyperlink{structLoader_a11d1c34865bf8afa52fcf420528fdc3f}{lock}};}
+\DoxyCodeLine{00032\ \ \ pthread\_cond\_t\ \mbox{\hyperlink{structLoader_a9445d59efd4fee856eba5568cddfb005}{changed}};}
+\DoxyCodeLine{00033\ \ \ void\ (*notify)(\textcolor{keywordtype}{void}*\ user);}
+\DoxyCodeLine{00034\ \ \ \textcolor{keywordtype}{void}*\ \mbox{\hyperlink{structLoader_acc403cc46a394c5bd71d450285b128e7}{user}};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \mbox{\hyperlink{structJob}{Job}}*\ \mbox{\hyperlink{structLoader_ad83767692a481821af9c8e647492976e}{jobs}};}
+\DoxyCodeLine{00037\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLoader_a9573ca3a9bfc8c30802a541a4abe1ec0}{job\_count}};}
+\DoxyCodeLine{00038\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLoader_a97fa017b6d88fb0dc85b41e08792facb}{job\_capacity}};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \mbox{\hyperlink{structDone}{Done}}*\ \mbox{\hyperlink{structLoader_ac504b8707c6af9be8d3e9b0853c983e8}{done}};}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLoader_a3b4836d1a0212dd1392059985523c33c}{done\_count}};}
+\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLoader_ad5633dec4df57fb749abad654d4630f8}{done\_capacity}};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLoader_ad885d333e2a5628806fbb3c788ecdd7c}{running}};}
+\DoxyCodeLine{00045\ \ \ \mbox{\hyperlink{structJob}{Job}}\ \mbox{\hyperlink{structLoader_ab75b58bea16a852116d6b743eb7c0638}{current}};}
+\DoxyCodeLine{00046\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLoader_aad7aa24e9cb3ff4d30d5c4cb28b76e2d}{quit}};}
+\DoxyCodeLine{00047\ \}\ \mbox{\hyperlink{structLoader}{Loader}};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00054\ \mbox{\hyperlink{structLoader}{Loader}}*\ \mbox{\hyperlink{loader_8h_a3cdbb872d5ac3cce4f74d11a5db91e35}{loader\_create}}(\textcolor{keywordtype}{void}\ (*notify)(\textcolor{keywordtype}{void}*\ user),\ \textcolor{keywordtype}{void}*\ user);}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{loader_8h_a8163632484631f0ef476c54664d1f660}{loader\_free}}(\mbox{\hyperlink{structLoader}{Loader}}*\ l);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00068\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{loader_8h_ae9a8f119581b6a170ee316917d9d3148}{loader\_request}}(\mbox{\hyperlink{structLoader}{Loader}}*\ l,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structPicture}{Picture}}*\ p,\ \mbox{\hyperlink{structTileKey}{TileKey}}\ key);}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00075\ cairo\_surface\_t*\ \mbox{\hyperlink{loader_8h_acff4d31d661d6ef966f2f8fb3bd3335a}{loader\_take}}(\mbox{\hyperlink{structLoader}{Loader}}*\ l,\ \mbox{\hyperlink{structTileKey}{TileKey}}*\ key);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00082\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{loader_8h_a5728f3e2bebc8806b8a8396615843fbd}{loader\_cancel\_owner}}(\mbox{\hyperlink{structLoader}{Loader}}*\ l,\ \textcolor{keywordtype}{int}\ owner);}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

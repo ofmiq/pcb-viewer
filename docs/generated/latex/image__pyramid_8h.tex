@@ -1,0 +1,65 @@
+\doxysection{image\+\_\+pyramid.\+h File Reference}
+\hypertarget{image__pyramid_8h}{}\label{image__pyramid_8h}\index{image\_pyramid.h@{image\_pyramid.h}}
+
+
+Multi-\/scale image pyramid construction.  
+
+
+{\ttfamily \#include "{}core\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}image.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}}
+\begin{DoxyCompactList}\small\item\em Image levels and their scale factors. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{image__pyramid_8h_a01866956d88dd953757b9bdf72eeee36}{build\+\_\+image\+\_\+pyramid}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}src)
+\begin{DoxyCompactList}\small\item\em Build a multi-\/resolution pyramid from an image. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{image__pyramid_8h_a544cfd7e0efa80289c827bc7ac86b91a}{free\+\_\+image\+\_\+pyramid}} (\mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}} \texorpdfstring{$\ast$}{*}image\+\_\+pyramidp)
+\begin{DoxyCompactList}\small\item\em Release all images in an image pyramid. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Multi-\/scale image pyramid construction. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{image__pyramid_8h_a01866956d88dd953757b9bdf72eeee36}\label{image__pyramid_8h_a01866956d88dd953757b9bdf72eeee36} 
+\index{image\_pyramid.h@{image\_pyramid.h}!build\_image\_pyramid@{build\_image\_pyramid}}
+\index{build\_image\_pyramid@{build\_image\_pyramid}!image\_pyramid.h@{image\_pyramid.h}}
+\doxysubsubsection{\texorpdfstring{build\_image\_pyramid()}{build\_image\_pyramid()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}} \texorpdfstring{$\ast$}{*} build\+\_\+image\+\_\+pyramid (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{src }\end{DoxyParamCaption})}
+
+
+
+Build a multi-\/resolution pyramid from an image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{image__pyramid_8h_a544cfd7e0efa80289c827bc7ac86b91a}\label{image__pyramid_8h_a544cfd7e0efa80289c827bc7ac86b91a} 
+\index{image\_pyramid.h@{image\_pyramid.h}!free\_image\_pyramid@{free\_image\_pyramid}}
+\index{free\_image\_pyramid@{free\_image\_pyramid}!image\_pyramid.h@{image\_pyramid.h}}
+\doxysubsubsection{\texorpdfstring{free\_image\_pyramid()}{free\_image\_pyramid()}}
+{\footnotesize\ttfamily void free\+\_\+image\+\_\+pyramid (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{image\+\_\+pyramidp }\end{DoxyParamCaption})}
+
+
+
+Release all images in an image pyramid. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em image\+\_\+pyramidp} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

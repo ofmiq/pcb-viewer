@@ -1,0 +1,24 @@
+\doxysection{store.\+h}
+\hypertarget{store_8h_source}{}\label{store_8h_source}\index{store.h@{store.h}}
+\mbox{\hyperlink{store_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PCB\_STORE\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PCB\_STORE\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cairo.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{cache_8h}{cache.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00021\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{store_8h_a75557726b2392059c69a6439b54b6408}{store\_tile\_path}}(\textcolor{keywordtype}{char}*\ out,\ \textcolor{keywordtype}{int}\ size,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dir,\ \mbox{\hyperlink{structTileKey}{TileKey}}\ key);}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{store_8h_a9f10c59994f4da38363d564778b849a3}{store\_make\_dir}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00035\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{store_8h_a91ec05ac875fc9daa1e7a4bfd6b399db}{store\_save}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dir,\ \mbox{\hyperlink{structTileKey}{TileKey}}\ key,\ cairo\_surface\_t*\ tile);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00042\ cairo\_surface\_t*\ \mbox{\hyperlink{store_8h_ab8f34a75db692390a4a2151c679e2486}{store\_load}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dir,\ \mbox{\hyperlink{structTileKey}{TileKey}}\ key);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{store_8h_abd1ce44314b2ce2007ffa027ee735b83}{store\_remove\_owner}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ dir,\ \textcolor{keywordtype}{int}\ owner);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

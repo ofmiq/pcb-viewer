@@ -1,0 +1,174 @@
+\doxysection{canvas.\+h File Reference}
+\hypertarget{canvas_8h}{}\label{canvas_8h}\index{canvas.h@{canvas.h}}
+
+
+GTK canvas widget and viewport interaction.  
+
+
+{\ttfamily \#include "{}app.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{canvas_8h_a992b34755c2140a3a785d1049079cb02}{gui\+\_\+canvas\+\_\+new}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Create the image canvas widget. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{canvas_8h_ab43ab6723ee4077eb80f9ce4c75c718e}{gui\+\_\+canvas\+\_\+free}} (\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}canvas)
+\begin{DoxyCompactList}\small\item\em Release the canvas and its resources. \end{DoxyCompactList}\item 
+Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{canvas_8h_afe6b11af4b6ca19c02276126fee42d9f}{gui\+\_\+canvas\+\_\+widget}} (const \mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}canvas)
+\begin{DoxyCompactList}\small\item\em Return the GTK widget owned by the canvas. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{canvas_8h_a62e985be5250c2f26a95b5f2d11ef5b9}{gui\+\_\+canvas\+\_\+queue\+\_\+redraw}} (\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}canvas)
+\begin{DoxyCompactList}\small\item\em Schedule a canvas redraw. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{canvas_8h_a1113723987fef1653a5d1cd8e1892133}{gui\+\_\+canvas\+\_\+reset\+\_\+view}} (\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}canvas)
+\begin{DoxyCompactList}\small\item\em Reset the canvas viewport. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{canvas_8h_acfb92217b0f53268d13caf3bf9c98cb0}{gui\+\_\+canvas\+\_\+zoom\+\_\+to\+\_\+rect}} (\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}canvas, double x0, double y0, double x1, double y1)
+\begin{DoxyCompactList}\small\item\em Zoom the canvas to a world-\/space rectangle. \end{DoxyCompactList}\item 
+gboolean \mbox{\hyperlink{canvas_8h_ac9199c81999fff4f5390f4b7cabff30c}{gui\+\_\+canvas\+\_\+get\+\_\+viewport}} (const \mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}canvas, double out\mbox{[}4\mbox{]})
+\begin{DoxyCompactList}\small\item\em Get the visible world-\/space rectangle. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GTK canvas widget and viewport interaction. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{canvas_8h_ab43ab6723ee4077eb80f9ce4c75c718e}\label{canvas_8h_ab43ab6723ee4077eb80f9ce4c75c718e} 
+\index{canvas.h@{canvas.h}!gui\_canvas\_free@{gui\_canvas\_free}}
+\index{gui\_canvas\_free@{gui\_canvas\_free}!canvas.h@{canvas.h}}
+\doxysubsubsection{\texorpdfstring{gui\_canvas\_free()}{gui\_canvas\_free()}}
+{\footnotesize\ttfamily void gui\+\_\+canvas\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}}]{canvas }\end{DoxyParamCaption})}
+
+
+
+Release the canvas and its resources. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em canvas} & Canvas object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{canvas_8h_ac9199c81999fff4f5390f4b7cabff30c}\label{canvas_8h_ac9199c81999fff4f5390f4b7cabff30c} 
+\index{canvas.h@{canvas.h}!gui\_canvas\_get\_viewport@{gui\_canvas\_get\_viewport}}
+\index{gui\_canvas\_get\_viewport@{gui\_canvas\_get\_viewport}!canvas.h@{canvas.h}}
+\doxysubsubsection{\texorpdfstring{gui\_canvas\_get\_viewport()}{gui\_canvas\_get\_viewport()}}
+{\footnotesize\ttfamily gboolean gui\+\_\+canvas\+\_\+get\+\_\+viewport (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}}]{canvas,  }\item[{double}]{out\mbox{[}4\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Get the visible world-\/space rectangle. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em canvas} & Canvas object. \\
+\hline
+\mbox{\texttt{ out}}  & {\em out} & Buffer that receives the generated path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE on success; otherwise FALSE. 
+\end{DoxyReturn}
+\Hypertarget{canvas_8h_a992b34755c2140a3a785d1049079cb02}\label{canvas_8h_a992b34755c2140a3a785d1049079cb02} 
+\index{canvas.h@{canvas.h}!gui\_canvas\_new@{gui\_canvas\_new}}
+\index{gui\_canvas\_new@{gui\_canvas\_new}!canvas.h@{canvas.h}}
+\doxysubsubsection{\texorpdfstring{gui\_canvas\_new()}{gui\_canvas\_new()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*} gui\+\_\+canvas\+\_\+new (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Create the image canvas widget. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{canvas_8h_a62e985be5250c2f26a95b5f2d11ef5b9}\label{canvas_8h_a62e985be5250c2f26a95b5f2d11ef5b9} 
+\index{canvas.h@{canvas.h}!gui\_canvas\_queue\_redraw@{gui\_canvas\_queue\_redraw}}
+\index{gui\_canvas\_queue\_redraw@{gui\_canvas\_queue\_redraw}!canvas.h@{canvas.h}}
+\doxysubsubsection{\texorpdfstring{gui\_canvas\_queue\_redraw()}{gui\_canvas\_queue\_redraw()}}
+{\footnotesize\ttfamily void gui\+\_\+canvas\+\_\+queue\+\_\+redraw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}}]{canvas }\end{DoxyParamCaption})}
+
+
+
+Schedule a canvas redraw. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em canvas} & Canvas object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{canvas_8h_a1113723987fef1653a5d1cd8e1892133}\label{canvas_8h_a1113723987fef1653a5d1cd8e1892133} 
+\index{canvas.h@{canvas.h}!gui\_canvas\_reset\_view@{gui\_canvas\_reset\_view}}
+\index{gui\_canvas\_reset\_view@{gui\_canvas\_reset\_view}!canvas.h@{canvas.h}}
+\doxysubsubsection{\texorpdfstring{gui\_canvas\_reset\_view()}{gui\_canvas\_reset\_view()}}
+{\footnotesize\ttfamily void gui\+\_\+canvas\+\_\+reset\+\_\+view (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}}]{canvas }\end{DoxyParamCaption})}
+
+
+
+Reset the canvas viewport. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em canvas} & Canvas object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{canvas_8h_afe6b11af4b6ca19c02276126fee42d9f}\label{canvas_8h_afe6b11af4b6ca19c02276126fee42d9f} 
+\index{canvas.h@{canvas.h}!gui\_canvas\_widget@{gui\_canvas\_widget}}
+\index{gui\_canvas\_widget@{gui\_canvas\_widget}!canvas.h@{canvas.h}}
+\doxysubsubsection{\texorpdfstring{gui\_canvas\_widget()}{gui\_canvas\_widget()}}
+{\footnotesize\ttfamily Gtk\+Widget \texorpdfstring{$\ast$}{*} gui\+\_\+canvas\+\_\+widget (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}}]{canvas }\end{DoxyParamCaption})}
+
+
+
+Return the GTK widget owned by the canvas. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em canvas} & Canvas object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{canvas_8h_acfb92217b0f53268d13caf3bf9c98cb0}\label{canvas_8h_acfb92217b0f53268d13caf3bf9c98cb0} 
+\index{canvas.h@{canvas.h}!gui\_canvas\_zoom\_to\_rect@{gui\_canvas\_zoom\_to\_rect}}
+\index{gui\_canvas\_zoom\_to\_rect@{gui\_canvas\_zoom\_to\_rect}!canvas.h@{canvas.h}}
+\doxysubsubsection{\texorpdfstring{gui\_canvas\_zoom\_to\_rect()}{gui\_canvas\_zoom\_to\_rect()}}
+{\footnotesize\ttfamily void gui\+\_\+canvas\+\_\+zoom\+\_\+to\+\_\+rect (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiCanvas}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*}}]{canvas,  }\item[{double}]{x0,  }\item[{double}]{y0,  }\item[{double}]{x1,  }\item[{double}]{y1 }\end{DoxyParamCaption})}
+
+
+
+Zoom the canvas to a world-\/space rectangle. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em canvas} & Canvas object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em x0} & Left coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em y0} & Top coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em x1} & Right coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em y1} & Bottom coordinate of the rectangle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

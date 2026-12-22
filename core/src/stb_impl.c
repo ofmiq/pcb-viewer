@@ -1,3 +1,9 @@
+/**
+ * @file stb_impl.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 

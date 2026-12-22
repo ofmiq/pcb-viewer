@@ -1,0 +1,29 @@
+\doxysection{homography.\+h}
+\hypertarget{homography_8h_source}{}\label{homography_8h_source}\index{homography.h@{homography.h}}
+\mbox{\hyperlink{homography_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ HOMOGRAPHY\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ HOMOGRAPHY\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <gsl/gsl\_matrix.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{corners_8h}{corners.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00016\ \ \ gsl\_matrix*\ \mbox{\hyperlink{structNormalization_a9ec459d5ebc2f996930f52344404bbdb}{T}};}
+\DoxyCodeLine{00017\ \ \ gsl\_matrix*\ \mbox{\hyperlink{structNormalization_ac8a9a59858abae49444de262d2dad6f8}{T\_inverse}};}
+\DoxyCodeLine{00018\ \}\ \mbox{\hyperlink{structNormalization}{Normalization}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{homography_8h_a35a9e629ebe9a61601dbf4205485befb}{normalize\_points}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ points,\ \textcolor{keywordtype}{int}\ count,\ gsl\_matrix*\ normalized\_pts\_out,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structNormalization}{Normalization}}*\ normalization\_out);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00036\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{homography_8h_afba124e314167b0edb1153a9f10bb567}{compute\_dlt}}(\textcolor{keyword}{const}\ gsl\_matrix*\ points1\_norm,\ \textcolor{keyword}{const}\ gsl\_matrix*\ points2\_norm,\ gsl\_matrix*\ H\_out);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{homography_8h_a2119630276edc69f1a5644ffec79a18a}{denormalize\_homography}}(\textcolor{keyword}{const}\ gsl\_matrix*\ H\_norm,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNormalization}{Normalization}}*\ normalization1,}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structNormalization}{Normalization}}*\ normalization2,\ gsl\_matrix*\ H\_out);}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{homography_8h_ad1721273cf53d3897e24d74d51ebb850}{compute\_homography}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ src,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ dst,\ \textcolor{keywordtype}{int}\ count,\ gsl\_matrix*\ H\_out);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ HOMOGRAPHY\_H}}
+
+\end{DoxyCode}

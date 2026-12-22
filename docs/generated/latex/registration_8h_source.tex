@@ -1,0 +1,31 @@
+\doxysection{registration.\+h}
+\hypertarget{registration_8h_source}{}\label{registration_8h_source}\index{registration.h@{registration.h}}
+\mbox{\hyperlink{registration_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ REGISTRATION\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ REGISTRATION\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00012\ \ \ \textcolor{keywordtype}{double}\ H[9];}
+\DoxyCodeLine{00013\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRegistrationResult_a79a37aca2cd2a7f6cc9f326901d82a06}{ok}};}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRegistrationResult_a23a93b9988b27ea523951e0e915c7eeb}{inliers}};}
+\DoxyCodeLine{00015\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRegistrationResult_a2095f749ba1fb93dff01f2cccc163e49}{matches}};}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structRegistrationResult_a2dc01228ddeee9682bd44d68691532cf}{rmse}};}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRegistrationResult_a30148d4719c8c924102e34a696156025}{level}};}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRegistrationResult_aa3165f0fd0028c962b3aaf3ec0cc913a}{detail\_w}};}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRegistrationResult_a643182d0ad253da1bfe5e7985231f614}{detail\_h}};}
+\DoxyCodeLine{00020\ \}\ \mbox{\hyperlink{structRegistrationResult}{RegistrationResult}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structPcbOverview}{PcbOverview}}\ \mbox{\hyperlink{structPcbOverview}{PcbOverview}};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00028\ \mbox{\hyperlink{structPcbOverview}{PcbOverview}}*\ \mbox{\hyperlink{registration_8h_a7aff7d1dfc8e7c2232f34c7c886ba16c}{pcb\_overview\_create}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00034\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{registration_8h_a5954913f0c78fb99b8e68630a7f5f1d6}{pcb\_overview\_free}}(\mbox{\hyperlink{structPcbOverview}{PcbOverview}}*\ overview);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00042\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{registration_8h_ac1a079d48a509b5368ab3abbf7b24a7b}{pcb\_overview\_get\_size}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbOverview}{PcbOverview}}*\ overview,\ \textcolor{keywordtype}{int}*\ width,\ \textcolor{keywordtype}{int}*\ height);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00050\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{registration_8h_ae5363aea01bba92244b437b2f5ec49c7}{pcb\_register}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbOverview}{PcbOverview}}*\ overview,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ detail\_path,\ \mbox{\hyperlink{structRegistrationResult}{RegistrationResult}}*\ result);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ REGISTRATION\_H}}
+
+\end{DoxyCode}

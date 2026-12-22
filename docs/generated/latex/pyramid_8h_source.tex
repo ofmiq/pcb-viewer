@@ -1,0 +1,29 @@
+\doxysection{pyramid.\+h}
+\hypertarget{pyramid_8h_source}{}\label{pyramid_8h_source}\index{pyramid.h@{pyramid.h}}
+\mbox{\hyperlink{pyramid_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PCB\_PYRAMID\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PCB\_PYRAMID\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cairo.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{render__config_8h}{render\_config.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00016\ \ \ cairo\_surface\_t*\ levels[\mbox{\hyperlink{render__config_8h_add784659439a8dd6b1423406171414d3}{MAX\_LEVELS}}];}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structPcbPyramid_a733d615ef21a1538a230b5f89d610cbd}{count}};}
+\DoxyCodeLine{00018\ \}\ \mbox{\hyperlink{structPcbPyramid}{PcbPyramid}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00024\ \mbox{\hyperlink{structPcbPyramid}{PcbPyramid}}*\ \mbox{\hyperlink{pyramid_8h_ac28781ea3181596feb444c91bf7319e3}{pyramid\_create}}(cairo\_surface\_t*\ base);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00030\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{pyramid_8h_a85fb73be3a98d07799e8104340527adb}{pyramid\_free}}(\mbox{\hyperlink{structPcbPyramid}{PcbPyramid}}*\ p);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00036\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pyramid_8h_a32f74fe10e4e77992e2c4f8fe08c3ab7}{pyramid\_level\_count}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbPyramid}{PcbPyramid}}*\ p);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00043\ cairo\_surface\_t*\ \mbox{\hyperlink{pyramid_8h_a129366ea9cbf48f0ca48c3fa97db666d}{pyramid\_get\_level}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbPyramid}{PcbPyramid}}*\ p,\ \textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00050\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{pyramid_8h_a111a64bb96b3874795f6a8bce70d6ab4}{pyramid\_pick\_level}}(\textcolor{keywordtype}{int}\ level\_count,\ \textcolor{keywordtype}{double}\ scale);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

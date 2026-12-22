@@ -1,0 +1,40 @@
+\doxysection{image\+\_\+surface.\+c File Reference}
+\hypertarget{image__surface_8c}{}\label{image__surface_8c}\index{image\_surface.c@{image\_surface.c}}
+
+
+Tiled image rendering and scene management implementation.  
+
+
+{\ttfamily \#include "{}image\+\_\+surface.\+h"{}}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{image__surface_8c_a40ef9925efdf974041a82fdbebd43951}{pcb\+\_\+image\+\_\+to\+\_\+cairo\+\_\+surface}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img)
+\begin{DoxyCompactList}\small\item\em Convert a core image into a Cairo image surface. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Tiled image rendering and scene management implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{image__surface_8c_a40ef9925efdf974041a82fdbebd43951}\label{image__surface_8c_a40ef9925efdf974041a82fdbebd43951} 
+\index{image\_surface.c@{image\_surface.c}!pcb\_image\_to\_cairo\_surface@{pcb\_image\_to\_cairo\_surface}}
+\index{pcb\_image\_to\_cairo\_surface@{pcb\_image\_to\_cairo\_surface}!image\_surface.c@{image\_surface.c}}
+\doxysubsubsection{\texorpdfstring{pcb\_image\_to\_cairo\_surface()}{pcb\_image\_to\_cairo\_surface()}}
+{\footnotesize\ttfamily cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} pcb\+\_\+image\+\_\+to\+\_\+cairo\+\_\+surface (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img }\end{DoxyParamCaption})}
+
+
+
+Convert a core image into a Cairo image surface. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em img} & Source image. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

@@ -1,0 +1,141 @@
+\doxysection{loader.\+h File Reference}
+\hypertarget{loader_8h}{}\label{loader_8h}\index{loader.h@{loader.h}}
+
+
+Asynchronous tile loading worker.  
+
+
+{\ttfamily \#include $<$cairo.\+h$>$}\newline
+{\ttfamily \#include $<$pthread.\+h$>$}\newline
+{\ttfamily \#include "{}cache.\+h"{}}\newline
+{\ttfamily \#include "{}picture.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structJob}{Job}}
+\begin{DoxyCompactList}\small\item\em Pending tile-\/loading request. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDone}{Done}}
+\begin{DoxyCompactList}\small\item\em Completed tile-\/loading result. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structLoader}{Loader}}
+\begin{DoxyCompactList}\small\item\em Worker thread and queues for asynchronous tile loading. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{loader_8h_a3cdbb872d5ac3cce4f74d11a5db91e35}{loader\+\_\+create}} (void(\texorpdfstring{$\ast$}{*}notify)(void \texorpdfstring{$\ast$}{*}user), void \texorpdfstring{$\ast$}{*}user)
+\begin{DoxyCompactList}\small\item\em Create the background tile loader and start its worker. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{loader_8h_a8163632484631f0ef476c54664d1f660}{loader\+\_\+free}} (\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*}l)
+\begin{DoxyCompactList}\small\item\em Stop the worker and release the tile loader. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{loader_8h_ae9a8f119581b6a170ee316917d9d3148}{loader\+\_\+request}} (\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*}l, const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p, \mbox{\hyperlink{structTileKey}{Tile\+Key}} key)
+\begin{DoxyCompactList}\small\item\em Queue a tile-\/loading request. \end{DoxyCompactList}\item 
+cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{loader_8h_acff4d31d661d6ef966f2f8fb3bd3335a}{loader\+\_\+take}} (\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*}l, \mbox{\hyperlink{structTileKey}{Tile\+Key}} \texorpdfstring{$\ast$}{*}key)
+\begin{DoxyCompactList}\small\item\em Take a completed tile from the worker queue. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{loader_8h_a5728f3e2bebc8806b8a8396615843fbd}{loader\+\_\+cancel\+\_\+owner}} (\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*}l, int owner)
+\begin{DoxyCompactList}\small\item\em Cancel queued tile requests belonging to an owner. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Asynchronous tile loading worker. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{loader_8h_a5728f3e2bebc8806b8a8396615843fbd}\label{loader_8h_a5728f3e2bebc8806b8a8396615843fbd} 
+\index{loader.h@{loader.h}!loader\_cancel\_owner@{loader\_cancel\_owner}}
+\index{loader\_cancel\_owner@{loader\_cancel\_owner}!loader.h@{loader.h}}
+\doxysubsubsection{\texorpdfstring{loader\_cancel\_owner()}{loader\_cancel\_owner()}}
+{\footnotesize\ttfamily void loader\+\_\+cancel\+\_\+owner (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*}}]{l,  }\item[{int}]{owner }\end{DoxyParamCaption})}
+
+
+
+Cancel queued tile requests belonging to an owner. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em l} & \doxylink{structLoader}{Loader} object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em owner} & Owner identifier used to group or remove tiles. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{loader_8h_a3cdbb872d5ac3cce4f74d11a5db91e35}\label{loader_8h_a3cdbb872d5ac3cce4f74d11a5db91e35} 
+\index{loader.h@{loader.h}!loader\_create@{loader\_create}}
+\index{loader\_create@{loader\_create}!loader.h@{loader.h}}
+\doxysubsubsection{\texorpdfstring{loader\_create()}{loader\_create()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*} loader\+\_\+create (\begin{DoxyParamCaption}\item[{void(\texorpdfstring{$\ast$}{*})(void \texorpdfstring{$\ast$}{*}user)}]{notify,  }\item[{void \texorpdfstring{$\ast$}{*}}]{user }\end{DoxyParamCaption})}
+
+
+
+Create the background tile loader and start its worker. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em notify} & Callback invoked when loading state changes. \\
+\hline
+\mbox{\texttt{ in}}  & {\em user} & User data passed to the callback. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{loader_8h_a8163632484631f0ef476c54664d1f660}\label{loader_8h_a8163632484631f0ef476c54664d1f660} 
+\index{loader.h@{loader.h}!loader\_free@{loader\_free}}
+\index{loader\_free@{loader\_free}!loader.h@{loader.h}}
+\doxysubsubsection{\texorpdfstring{loader\_free()}{loader\_free()}}
+{\footnotesize\ttfamily void loader\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*}}]{l }\end{DoxyParamCaption})}
+
+
+
+Stop the worker and release the tile loader. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em l} & \doxylink{structLoader}{Loader} object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{loader_8h_ae9a8f119581b6a170ee316917d9d3148}\label{loader_8h_ae9a8f119581b6a170ee316917d9d3148} 
+\index{loader.h@{loader.h}!loader\_request@{loader\_request}}
+\index{loader\_request@{loader\_request}!loader.h@{loader.h}}
+\doxysubsubsection{\texorpdfstring{loader\_request()}{loader\_request()}}
+{\footnotesize\ttfamily int loader\+\_\+request (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*}}]{l,  }\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}}}]{key }\end{DoxyParamCaption})}
+
+
+
+Queue a tile-\/loading request. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em l} & \doxylink{structLoader}{Loader} object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em p} & \doxylink{structPicture}{Picture} to load or process. \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Tile key; receives the key of the completed tile when used as output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{loader_8h_acff4d31d661d6ef966f2f8fb3bd3335a}\label{loader_8h_acff4d31d661d6ef966f2f8fb3bd3335a} 
+\index{loader.h@{loader.h}!loader\_take@{loader\_take}}
+\index{loader\_take@{loader\_take}!loader.h@{loader.h}}
+\doxysubsubsection{\texorpdfstring{loader\_take()}{loader\_take()}}
+{\footnotesize\ttfamily cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} loader\+\_\+take (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLoader}{Loader}} \texorpdfstring{$\ast$}{*}}]{l,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}} \texorpdfstring{$\ast$}{*}}]{key }\end{DoxyParamCaption})}
+
+
+
+Take a completed tile from the worker queue. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em l} & \doxylink{structLoader}{Loader} object. \\
+\hline
+\mbox{\texttt{ out}}  & {\em key} & Tile key; receives the key of the completed tile when used as output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

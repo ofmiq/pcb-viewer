@@ -1,3 +1,9 @@
+/**
+ * @file register.c
+ * @brief GTK application and user-interface implementation.
+ * @ingroup gui
+ */
+
 #include "register.h"
 
 #include "canvas.h"

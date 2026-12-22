@@ -1,0 +1,54 @@
+\doxysection{app.\+h}
+\hypertarget{app_8h_source}{}\label{app_8h_source}\index{app.h@{app.h}}
+\mbox{\hyperlink{app_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ APP\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ APP\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <gtk/gtk.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{scene_8h}{scene.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}\ \mbox{\hyperlink{structGuiCanvas}{GuiCanvas}};}
+\DoxyCodeLine{00016\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structGuiFiles}{GuiFiles}}\ \mbox{\hyperlink{structGuiFiles}{GuiFiles}};}
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structGuiLayers}{GuiLayers}}\ \mbox{\hyperlink{structGuiLayers}{GuiLayers}};}
+\DoxyCodeLine{00018\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structOverviewRef}{OverviewRef}}\ \mbox{\hyperlink{structOverviewRef}{OverviewRef}};}
+\DoxyCodeLine{00019\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structProject}{Project}}\ \mbox{\hyperlink{structProject}{Project}};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00023\ \ \ GtkWidget*\ \mbox{\hyperlink{structGuiApp_a8c6bc40f23dd3cc77d0ce61e4b6abd6d}{window}};}
+\DoxyCodeLine{00024\ \ \ GtkWidget*\ \mbox{\hyperlink{structGuiApp_abe7ed2e16f773a05190d414cda7a65c4}{status\_label}};}
+\DoxyCodeLine{00025\ \ \ GtkWidget*\ \mbox{\hyperlink{structGuiApp_a14deff94cc2be4e44006062c206466b8}{spinner}};}
+\DoxyCodeLine{00026\ \ \ gboolean\ \mbox{\hyperlink{structGuiApp_a4fc27c321eed98c347648cef67587b29}{closing}};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \mbox{\hyperlink{structGuiCanvas}{GuiCanvas}}*\ \mbox{\hyperlink{structGuiApp_aa92da252eee44f2dcdadf3f040ddcf99}{canvas}};}
+\DoxyCodeLine{00029\ \ \ \mbox{\hyperlink{structGuiFiles}{GuiFiles}}*\ \mbox{\hyperlink{structGuiApp_a68f4738a1bec6130c43d50740428ab72}{files}};}
+\DoxyCodeLine{00030\ \ \ \mbox{\hyperlink{structGuiLayers}{GuiLayers}}*\ \mbox{\hyperlink{structGuiApp_a5f4e14dfe275c5aef40845e4c8ecf9eb}{layers}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{structPcbScene}{PcbScene}}*\ \mbox{\hyperlink{structGuiApp_ae68a671965bd7cb609de42bb08c5a496}{scene}};}
+\DoxyCodeLine{00033\ \ \ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{structGuiApp_a32c315dc4f88f2eedb24342a73a95bc2}{overview\_path}};}
+\DoxyCodeLine{00034\ \ \ \mbox{\hyperlink{structOverviewRef}{OverviewRef}}*\ \mbox{\hyperlink{structGuiApp_a02fad86fe4e4b024bdb603494f5403a1}{overview}};}
+\DoxyCodeLine{00035\ \ \ guint\ \mbox{\hyperlink{structGuiApp_adaa2966a11b863674b80c76bd995ff19}{generation}};}
+\DoxyCodeLine{00036\ \ \ \mbox{\hyperlink{structProject}{Project}}*\ \mbox{\hyperlink{structGuiApp_a02ea02e0ec0fad5ecf2e3be52b6dd0dd}{project}};}
+\DoxyCodeLine{00037\ \ \ gboolean\ \mbox{\hyperlink{structGuiApp_ac1deab5fc21d51b23aecbaee83a11a11}{register\_busy}};}
+\DoxyCodeLine{00038\ \ \ gboolean\ \mbox{\hyperlink{structGuiApp_aa0916dac8d953552454bac9d18133001}{zoom\_pending}};}
+\DoxyCodeLine{00039\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structGuiApp_ac3bce0785c6545a6ee7a800f894861e2}{pending}};}
+\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structGuiApp_a4987dbb2c710780b262825ca8c278059}{active\_tasks}};}
+\DoxyCodeLine{00041\ \ \ guint\ \mbox{\hyperlink{structGuiApp_a7169bfd3a2a89275d7444e0a267b0ec8}{overview\_request}};}
+\DoxyCodeLine{00042\ \ \ gboolean\ \mbox{\hyperlink{structGuiApp_a78c6a02a38d09b958254ad93b1fea2a8}{overview\_loading}};}
+\DoxyCodeLine{00043\ \ \ gint\ \mbox{\hyperlink{structGuiApp_ad7fa8141075be19ca7204e8564b0ce38}{redraw\_pending}};}
+\DoxyCodeLine{00044\ \}\ \mbox{\hyperlink{structGuiApp}{GuiApp}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00049\ \mbox{\hyperlink{structGuiApp}{GuiApp}}*\ \mbox{\hyperlink{app_8h_a72c71adf25e2e03a2f218b50327d4132}{gui\_app\_new}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{app_8h_ac91a7ae604c49b5a045017bfd0022cd3}{gui\_app\_free}}(\mbox{\hyperlink{structGuiApp}{GuiApp}}*\ app);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00062\ gboolean\ \mbox{\hyperlink{app_8h_aa802e771969860b3d5a924c44c00f866}{gui\_app\_load\_overview}}(\mbox{\hyperlink{structGuiApp}{GuiApp}}*\ app,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ path);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00069\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{app_8h_af2a864c7cd2d9045236cd721b7d2baca}{gui\_app\_set\_status}}(\mbox{\hyperlink{structGuiApp}{GuiApp}}*\ app,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ format,\ ...)\ G\_GNUC\_PRINTF(2,\ 3);}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{app_8h_a931685eadd848a008e4da4884607c2f8}{gui\_app\_update\_busy}}(\mbox{\hyperlink{structGuiApp}{GuiApp}}*\ app);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ APP\_H}}
+
+\end{DoxyCode}

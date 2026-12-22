@@ -1,0 +1,39 @@
+\doxysection{ransac.\+h}
+\hypertarget{ransac_8h_source}{}\label{ransac_8h_source}\index{ransac.h@{ransac.h}}
+\mbox{\hyperlink{ransac_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ RANSAC\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ RANSAC\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <gsl/gsl\_matrix.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{corners_8h}{corners.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRansacParams_ad645308eeb9e671e7668e3e3a027ffb9}{max\_iterations}};}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRansacParams_ad3763795cac2f8c797e35fd050940dfe}{min\_iterations}};}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structRansacParams_ab7854973f230f7cdcd38c3b928f38eb3}{threshold}};}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structRansacParams_a908f6505120c49936d63e5af096b130a}{confidence}};}
+\DoxyCodeLine{00020\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRansacParams_a9d467de07ce1cd59a0647697b573ebd7}{min\_inliers}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRansacParams_aebc748c4d14e3cf1988686d046c991cd}{refit\_rounds}};}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRansacParams_a1c630f2f38fd19b61dccf69296ddc46c}{seed}};}
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structRansacParams_a68550069322acbb1e16d3aa8d26e8f01}{min\_triple\_area}};}
+\DoxyCodeLine{00024\ \}\ \mbox{\hyperlink{structRansacParams}{RansacParams}};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00028\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRansacResult_a24424bc0455d9776bbd418cab20f78c0}{inlier\_count}};}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{int}*\ \mbox{\hyperlink{structRansacResult_a2a3fa0cdcd7b30a9d149a8d8b3d6d813}{inlier\_idx}};}
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structRansacResult_ab82c6c97f416ea9c2b2280a244dc2a12}{rmse}};}
+\DoxyCodeLine{00031\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structRansacResult_af9d1484bec4589932bd44d0fdaa35fa7}{iterations}};}
+\DoxyCodeLine{00032\ \}\ \mbox{\hyperlink{structRansacResult}{RansacResult}};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00037\ \mbox{\hyperlink{structRansacParams}{RansacParams}}\ \mbox{\hyperlink{ransac_8h_a035e080d119f5a2da14128c51448669e}{ransac\_default\_params}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{ransac_8h_ae05cee45194bb946f1d1cd88b34133bf}{ransac\_homography}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ src,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ dst,\ \textcolor{keywordtype}{int}\ count,}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structRansacParams}{RansacParams}}*\ params,\ gsl\_matrix*\ H\_out,\ \mbox{\hyperlink{structRansacResult}{RansacResult}}*\ result);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{ransac_8h_a32ef3475cde494e33d01a7af02b3679c}{ransac\_result\_free}}(\mbox{\hyperlink{structRansacResult}{RansacResult}}*\ result);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ RANSAC\_H}}
+
+\end{DoxyCode}

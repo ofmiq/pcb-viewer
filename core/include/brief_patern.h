@@ -1,6 +1,12 @@
 #ifndef BRIEF_PATTERN_H
 #define BRIEF_PATTERN_H
 
+/**
+ * @file brief_pattern.h
+ * @brief Static sampling pattern used by BRIEF descriptors.
+ * @ingroup core
+ */
+
 static const int BRIEF_PATTERN[] = {
     8,   -3,  9,   5,   4,   2,   7,   -12, -11, 9,   -8,  2,   7,   -12, 12,  -13, 2,   -13, 2,
     12,  1,   -7,  1,   6,   -2,  -10, -2,  -4,  -13, -13, -11, -8,  -13, -3,  -12, -9,  10,  4,

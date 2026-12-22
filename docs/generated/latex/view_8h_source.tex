@@ -1,0 +1,31 @@
+\doxysection{view.\+h}
+\hypertarget{view_8h_source}{}\label{view_8h_source}\index{view.h@{view.h}}
+\mbox{\hyperlink{view_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ PCB\_VIEW\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ PCB\_VIEW\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00012\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structPcbView_ac639bfb2f092b79e2e3dbf021b887f60}{scale}};}
+\DoxyCodeLine{00013\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structPcbView_a57f32ac70339be423f4c8f8f9e65c102}{tx}};}
+\DoxyCodeLine{00014\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structPcbView_a26f88a953f218d0e1e780465d453623f}{ty}};}
+\DoxyCodeLine{00015\ \}\ \mbox{\hyperlink{structPcbView}{PcbView}};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00025\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{view_8h_a40f01ed0b07fd0cc19d17774835c8354}{view\_fit}}(\mbox{\hyperlink{structPcbView}{PcbView}}*\ v,\ \textcolor{keywordtype}{double}\ world\_w,\ \textcolor{keywordtype}{double}\ world\_h,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00034\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{view_8h_a3adabe9894244521c0717a26b2a7ec73}{view\_zoom\_at}}(\mbox{\hyperlink{structPcbView}{PcbView}}*\ v,\ \textcolor{keywordtype}{double}\ screen\_x,\ \textcolor{keywordtype}{double}\ screen\_y,\ \textcolor{keywordtype}{double}\ factor);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00042\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{view_8h_a374d606b94d9f2f94c10c88f655a5d89}{view\_pan}}(\mbox{\hyperlink{structPcbView}{PcbView}}*\ v,\ \textcolor{keywordtype}{double}\ dx,\ \textcolor{keywordtype}{double}\ dy);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00052\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{view_8h_adff51e9a05c781e831f5e4c192c013b2}{view\_clamp}}(\mbox{\hyperlink{structPcbView}{PcbView}}*\ v,\ \textcolor{keywordtype}{double}\ world\_w,\ \textcolor{keywordtype}{double}\ world\_h,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{view_8h_af28abddc2945f0ee74f366b9aa486ad2}{view\_sees\_rect}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbView}{PcbView}}*\ v,\ \textcolor{keywordtype}{int}\ width,\ \textcolor{keywordtype}{int}\ height,\ \textcolor{keywordtype}{double}\ x0,\ \textcolor{keywordtype}{double}\ y0,\ \textcolor{keywordtype}{double}\ x1,}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ y1);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{view_8h_a3ce4e1e26548523b96a1e9f9435b4578}{view\_screen\_to\_world}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbView}{PcbView}}*\ v,\ \textcolor{keywordtype}{double}\ sx,\ \textcolor{keywordtype}{double}\ sy,\ \textcolor{keywordtype}{double}*\ wx,\ \textcolor{keywordtype}{double}*\ wy);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00085\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{view_8h_a1fcf2d26a2d2cab786a825233f3a2905}{view\_world\_to\_screen}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structPcbView}{PcbView}}*\ v,\ \textcolor{keywordtype}{double}\ wx,\ \textcolor{keywordtype}{double}\ wy,\ \textcolor{keywordtype}{double}*\ sx,\ \textcolor{keywordtype}{double}*\ sy);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,156 @@
+\doxysection{project.\+c File Reference}
+\hypertarget{project_8c}{}\label{project_8c}\index{project.c@{project.c}}
+
+
+GTK application and user-\/interface implementation.  
+
+
+{\ttfamily \#include "{}project.\+h"{}}\newline
+{\ttfamily \#include $<$glib/gstdio.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}gui\+\_\+config.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{project_8c_a4a776fa6ea8b7bdf8dfa04ad42b46407}{PROJECT\+\_\+\+VERSION}}~1
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static gboolean \mbox{\hyperlink{project_8c_a22c9adaf94c72d5ecf41268398e04c76}{file\+\_\+stamp}} (const char \texorpdfstring{$\ast$}{*}path, gint64 \texorpdfstring{$\ast$}{*}size, gint64 \texorpdfstring{$\ast$}{*}mtime)
+\item 
+static char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{project_8c_afcd90c05c031b4ba5ca7a779cae8094a}{path\+\_\+hash}} (const char \texorpdfstring{$\ast$}{*}path)
+\item 
+static void \mbox{\hyperlink{project_8c_a8abc71435e0725f7440b52a278bd70a4}{write\+\_\+header}} (\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}}, const char \texorpdfstring{$\ast$}{*}overview\+\_\+path)
+\item 
+static gboolean \mbox{\hyperlink{project_8c_ab069e5593ec3cc9168ce583d8cc777c5}{header\+\_\+matches}} (const \mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}})
+\item 
+\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{project_8c_a15a686e7bd38f05732653921e39af066}{project\+\_\+open}} (const char \texorpdfstring{$\ast$}{*}overview\+\_\+path)
+\begin{DoxyCompactList}\small\item\em Open or create the project file for an overview. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{project_8c_a3e955c92e20411f16021e46eef54698a}{project\+\_\+free}} (\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}})
+\begin{DoxyCompactList}\small\item\em Release a project and its stored data. \end{DoxyCompactList}\item 
+gboolean \mbox{\hyperlink{project_8c_ab7fd46d6b3a36728765bbb9ffca55a7a}{project\+\_\+lookup}} (\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}}, const char \texorpdfstring{$\ast$}{*}detail\+\_\+path, \mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}result)
+\begin{DoxyCompactList}\small\item\em Look up cached registration results for a detail image. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{project_8c_afbbc0eec3933151993069a90383aa3a8}{project\+\_\+store}} (\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{registration_8c_ab8d615f1e278d68ab695d0c6622b7632}{project}}, const char \texorpdfstring{$\ast$}{*}detail\+\_\+path, const \mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}result)
+\begin{DoxyCompactList}\small\item\em Store registration results for a detail image. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GTK application and user-\/interface implementation. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{project_8c_a4a776fa6ea8b7bdf8dfa04ad42b46407}\label{project_8c_a4a776fa6ea8b7bdf8dfa04ad42b46407} 
+\index{project.c@{project.c}!PROJECT\_VERSION@{PROJECT\_VERSION}}
+\index{PROJECT\_VERSION@{PROJECT\_VERSION}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{PROJECT\_VERSION}{PROJECT\_VERSION}}
+{\footnotesize\ttfamily \#define PROJECT\+\_\+\+VERSION~1}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{project_8c_a22c9adaf94c72d5ecf41268398e04c76}\label{project_8c_a22c9adaf94c72d5ecf41268398e04c76} 
+\index{project.c@{project.c}!file\_stamp@{file\_stamp}}
+\index{file\_stamp@{file\_stamp}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{file\_stamp()}{file\_stamp()}}
+{\footnotesize\ttfamily static gboolean file\+\_\+stamp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{gint64 \texorpdfstring{$\ast$}{*}}]{size,  }\item[{gint64 \texorpdfstring{$\ast$}{*}}]{mtime }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{project_8c_ab069e5593ec3cc9168ce583d8cc777c5}\label{project_8c_ab069e5593ec3cc9168ce583d8cc777c5} 
+\index{project.c@{project.c}!header\_matches@{header\_matches}}
+\index{header\_matches@{header\_matches}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{header\_matches()}{header\_matches()}}
+{\footnotesize\ttfamily static gboolean header\+\_\+matches (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}}]{project }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{project_8c_afcd90c05c031b4ba5ca7a779cae8094a}\label{project_8c_afcd90c05c031b4ba5ca7a779cae8094a} 
+\index{project.c@{project.c}!path\_hash@{path\_hash}}
+\index{path\_hash@{path\_hash}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{path\_hash()}{path\_hash()}}
+{\footnotesize\ttfamily static char \texorpdfstring{$\ast$}{*} path\+\_\+hash (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{project_8c_a3e955c92e20411f16021e46eef54698a}\label{project_8c_a3e955c92e20411f16021e46eef54698a} 
+\index{project.c@{project.c}!project\_free@{project\_free}}
+\index{project\_free@{project\_free}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{project\_free()}{project\_free()}}
+{\footnotesize\ttfamily void project\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}}]{project }\end{DoxyParamCaption})}
+
+
+
+Release a project and its stored data. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em project} & \doxylink{structProject}{Project} object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{project_8c_ab7fd46d6b3a36728765bbb9ffca55a7a}\label{project_8c_ab7fd46d6b3a36728765bbb9ffca55a7a} 
+\index{project.c@{project.c}!project\_lookup@{project\_lookup}}
+\index{project\_lookup@{project\_lookup}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{project\_lookup()}{project\_lookup()}}
+{\footnotesize\ttfamily gboolean project\+\_\+lookup (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}}]{project,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{detail\+\_\+path,  }\item[{\mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}}]{result }\end{DoxyParamCaption})}
+
+
+
+Look up cached registration results for a detail image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em project} & \doxylink{structProject}{Project} object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em detail\+\_\+path} & Path to the detail image. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em result} & Receives or identifies the operation result. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+TRUE on success; otherwise FALSE. 
+\end{DoxyReturn}
+\Hypertarget{project_8c_a15a686e7bd38f05732653921e39af066}\label{project_8c_a15a686e7bd38f05732653921e39af066} 
+\index{project.c@{project.c}!project\_open@{project\_open}}
+\index{project\_open@{project\_open}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{project\_open()}{project\_open()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*} project\+\_\+open (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{overview\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+Open or create the project file for an overview. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em overview\+\_\+path} & Path to the overview image. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{project_8c_afbbc0eec3933151993069a90383aa3a8}\label{project_8c_afbbc0eec3933151993069a90383aa3a8} 
+\index{project.c@{project.c}!project\_store@{project\_store}}
+\index{project\_store@{project\_store}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{project\_store()}{project\_store()}}
+{\footnotesize\ttfamily void project\+\_\+store (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}}]{project,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{detail\+\_\+path,  }\item[{const \mbox{\hyperlink{structRegistrationResult}{Registration\+Result}} \texorpdfstring{$\ast$}{*}}]{result }\end{DoxyParamCaption})}
+
+
+
+Store registration results for a detail image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em project} & \doxylink{structProject}{Project} object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em detail\+\_\+path} & Path to the detail image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em result} & Receives or identifies the operation result. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{project_8c_a8abc71435e0725f7440b52a278bd70a4}\label{project_8c_a8abc71435e0725f7440b52a278bd70a4} 
+\index{project.c@{project.c}!write\_header@{write\_header}}
+\index{write\_header@{write\_header}!project.c@{project.c}}
+\doxysubsubsection{\texorpdfstring{write\_header()}{write\_header()}}
+{\footnotesize\ttfamily static void write\+\_\+header (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structProject}{Project}} \texorpdfstring{$\ast$}{*}}]{project,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{overview\+\_\+path }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

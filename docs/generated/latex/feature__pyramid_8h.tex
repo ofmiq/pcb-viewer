@@ -1,0 +1,67 @@
+\doxysection{feature\+\_\+pyramid.\+h File Reference}
+\hypertarget{feature__pyramid_8h}{}\label{feature__pyramid_8h}\index{feature\_pyramid.h@{feature\_pyramid.h}}
+
+
+Multi-\/scale keypoint and descriptor extraction.  
+
+
+{\ttfamily \#include "{}corners.\+h"{}}\newline
+{\ttfamily \#include "{}image\+\_\+pyramid.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structFeatureSet}{Feature\+Set}}
+\begin{DoxyCompactList}\small\item\em Keypoints and descriptors extracted at one pyramid level. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}}
+\begin{DoxyCompactList}\small\item\em Feature sets extracted across image scales. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{feature__pyramid_8h_a10aac8a9e760b1c99d8eef7c1503146f}{build\+\_\+feature\+\_\+pyramid}} (const \mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}} \texorpdfstring{$\ast$}{*}image\+\_\+pyramid)
+\begin{DoxyCompactList}\small\item\em Extract keypoints and descriptors at every image-\/pyramid level. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{feature__pyramid_8h_a0234bf052f11d2655cc6ab1fff3a7bbf}{free\+\_\+feature\+\_\+pyramid}} (\mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*}feature\+\_\+pyramid)
+\begin{DoxyCompactList}\small\item\em Release a feature pyramid and its descriptors. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Multi-\/scale keypoint and descriptor extraction. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{feature__pyramid_8h_a10aac8a9e760b1c99d8eef7c1503146f}\label{feature__pyramid_8h_a10aac8a9e760b1c99d8eef7c1503146f} 
+\index{feature\_pyramid.h@{feature\_pyramid.h}!build\_feature\_pyramid@{build\_feature\_pyramid}}
+\index{build\_feature\_pyramid@{build\_feature\_pyramid}!feature\_pyramid.h@{feature\_pyramid.h}}
+\doxysubsubsection{\texorpdfstring{build\_feature\_pyramid()}{build\_feature\_pyramid()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*} build\+\_\+feature\+\_\+pyramid (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structImagePyramid}{Image\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{image\+\_\+pyramid }\end{DoxyParamCaption})}
+
+
+
+Extract keypoints and descriptors at every image-\/pyramid level. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em image\+\_\+pyramid} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{feature__pyramid_8h_a0234bf052f11d2655cc6ab1fff3a7bbf}\label{feature__pyramid_8h_a0234bf052f11d2655cc6ab1fff3a7bbf} 
+\index{feature\_pyramid.h@{feature\_pyramid.h}!free\_feature\_pyramid@{free\_feature\_pyramid}}
+\index{free\_feature\_pyramid@{free\_feature\_pyramid}!feature\_pyramid.h@{feature\_pyramid.h}}
+\doxysubsubsection{\texorpdfstring{free\_feature\_pyramid()}{free\_feature\_pyramid()}}
+{\footnotesize\ttfamily void free\+\_\+feature\+\_\+pyramid (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structFeaturePyramid}{Feature\+Pyramid}} \texorpdfstring{$\ast$}{*}}]{feature\+\_\+pyramid }\end{DoxyParamCaption})}
+
+
+
+Release a feature pyramid and its descriptors. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em feature\+\_\+pyramid} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

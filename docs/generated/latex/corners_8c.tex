@@ -1,0 +1,177 @@
+\doxysection{corners.\+c File Reference}
+\hypertarget{corners_8c}{}\label{corners_8c}\index{corners.c@{corners.c}}
+
+
+Image processing and feature-\/based registration implementation.  
+
+
+{\ttfamily \#include "{}corners.\+h"{}}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include "{}brief\+\_\+patern.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6}{Pixel\+State}} \mbox{\hyperlink{corners_8c_added57909d8af27b15f77ae1ef317e73}{classify\+\_\+pixel}} (uint8\+\_\+t center, uint8\+\_\+t \mbox{\hyperlink{warp_8c_af4fcc2d438ba75cd8c735b621f220069}{sample}}, int threshold)
+\item 
+static double \mbox{\hyperlink{corners_8c_af5c0f16c4ac8d6014f92133604d5c547}{compute\+\_\+fast\+\_\+score}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img, int x, int y, uint8\+\_\+t p, int threshold, \mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6}{Pixel\+State}} target\+\_\+state)
+\item 
+static int \mbox{\hyperlink{corners_8c_a5cf39ab236c8e95f000acc02950e878e}{keypoints\+\_\+comparator}} (const void \texorpdfstring{$\ast$}{*}a, const void \texorpdfstring{$\ast$}{*}b)
+\item 
+static double \mbox{\hyperlink{corners_8c_a943f5092e4f0d4721790b23a1298e653}{compute\+\_\+keypoint\+\_\+orientation}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img, \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}kp)
+\item 
+\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{corners_8c_ae824437c1207d16602211e1a6fbf6afc}{fast\+\_\+detect}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img, int threshold, int \texorpdfstring{$\ast$}{*}count\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Detect FAST corners in an image. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{corners_8c_abb67595399ecc435f0a98ccaa7667688}{nms\+\_\+suppress}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keypoints, int count, int radius, int \texorpdfstring{$\ast$}{*}out\+\_\+count)
+\begin{DoxyCompactList}\small\item\em Remove nearby corners using non-\/maximum suppression. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{corners_8c_aef3705556d50ca89aa22901ed944b4f7}{top\+\_\+k\+\_\+select}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keypoints, int count, int k, int \texorpdfstring{$\ast$}{*}out\+\_\+count)
+\begin{DoxyCompactList}\small\item\em Keep the strongest keypoints up to a fixed limit. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{corners_8c_a1fa76157ba01b2149394af88e54b1728}{brief\+\_\+compute\+\_\+descriptors}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img, \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keypoints, int count)
+\begin{DoxyCompactList}\small\item\em Compute BRIEF descriptors for keypoints. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const int \mbox{\hyperlink{corners_8c_ac061b6f8bf981c9af3f783702d6eb06c}{CIRCLE\+\_\+\+X\+\_\+\+OFFSETS}} \mbox{[}16\mbox{]} = \{0, 1, 2, 3, 3, 3, 2, 1, 0, -\/1, -\/2, -\/3, -\/3, -\/3, -\/2, -\/1\}
+\item 
+static const int \mbox{\hyperlink{corners_8c_a9a10fd73746e26815159809175e9da46}{CIRCLE\+\_\+\+Y\+\_\+\+OFFSETS}} \mbox{[}16\mbox{]} = \{-\/3, -\/3, -\/2, -\/1, 0, 1, 2, 3, 3, 3, 2, 1, 0, -\/1, -\/2, -\/3\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image processing and feature-\/based registration implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{corners_8c_a1fa76157ba01b2149394af88e54b1728}\label{corners_8c_a1fa76157ba01b2149394af88e54b1728} 
+\index{corners.c@{corners.c}!brief\_compute\_descriptors@{brief\_compute\_descriptors}}
+\index{brief\_compute\_descriptors@{brief\_compute\_descriptors}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{brief\_compute\_descriptors()}{brief\_compute\_descriptors()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*} brief\+\_\+compute\+\_\+descriptors (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img,  }\item[{\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keypoints,  }\item[{int}]{count }\end{DoxyParamCaption})}
+
+
+
+Compute BRIEF descriptors for keypoints. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em img} & Source image. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em keypoints} & Input keypoint array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{corners_8c_added57909d8af27b15f77ae1ef317e73}\label{corners_8c_added57909d8af27b15f77ae1ef317e73} 
+\index{corners.c@{corners.c}!classify\_pixel@{classify\_pixel}}
+\index{classify\_pixel@{classify\_pixel}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{classify\_pixel()}{classify\_pixel()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6}{Pixel\+State}} classify\+\_\+pixel (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{center,  }\item[{uint8\+\_\+t}]{sample,  }\item[{int}]{threshold }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{corners_8c_af5c0f16c4ac8d6014f92133604d5c547}\label{corners_8c_af5c0f16c4ac8d6014f92133604d5c547} 
+\index{corners.c@{corners.c}!compute\_fast\_score@{compute\_fast\_score}}
+\index{compute\_fast\_score@{compute\_fast\_score}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{compute\_fast\_score()}{compute\_fast\_score()}}
+{\footnotesize\ttfamily static double compute\+\_\+fast\+\_\+score (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img,  }\item[{int}]{x,  }\item[{int}]{y,  }\item[{uint8\+\_\+t}]{p,  }\item[{int}]{threshold,  }\item[{\mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6}{Pixel\+State}}}]{target\+\_\+state }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{corners_8c_a943f5092e4f0d4721790b23a1298e653}\label{corners_8c_a943f5092e4f0d4721790b23a1298e653} 
+\index{corners.c@{corners.c}!compute\_keypoint\_orientation@{compute\_keypoint\_orientation}}
+\index{compute\_keypoint\_orientation@{compute\_keypoint\_orientation}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{compute\_keypoint\_orientation()}{compute\_keypoint\_orientation()}}
+{\footnotesize\ttfamily static double compute\+\_\+keypoint\+\_\+orientation (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img,  }\item[{\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{kp }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{corners_8c_ae824437c1207d16602211e1a6fbf6afc}\label{corners_8c_ae824437c1207d16602211e1a6fbf6afc} 
+\index{corners.c@{corners.c}!fast\_detect@{fast\_detect}}
+\index{fast\_detect@{fast\_detect}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{fast\_detect()}{fast\_detect()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} fast\+\_\+detect (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img,  }\item[{int}]{threshold,  }\item[{int \texorpdfstring{$\ast$}{*}}]{count\+\_\+out }\end{DoxyParamCaption})}
+
+
+
+Detect FAST corners in an image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em img} & Source image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em threshold} & Detection or matching threshold. \\
+\hline
+\mbox{\texttt{ out}}  & {\em count\+\_\+out} & Receives the number of detected elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{corners_8c_a5cf39ab236c8e95f000acc02950e878e}\label{corners_8c_a5cf39ab236c8e95f000acc02950e878e} 
+\index{corners.c@{corners.c}!keypoints\_comparator@{keypoints\_comparator}}
+\index{keypoints\_comparator@{keypoints\_comparator}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{keypoints\_comparator()}{keypoints\_comparator()}}
+{\footnotesize\ttfamily static int keypoints\+\_\+comparator (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{a,  }\item[{const void \texorpdfstring{$\ast$}{*}}]{b }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{corners_8c_abb67595399ecc435f0a98ccaa7667688}\label{corners_8c_abb67595399ecc435f0a98ccaa7667688} 
+\index{corners.c@{corners.c}!nms\_suppress@{nms\_suppress}}
+\index{nms\_suppress@{nms\_suppress}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{nms\_suppress()}{nms\_suppress()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} nms\+\_\+suppress (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keypoints,  }\item[{int}]{count,  }\item[{int}]{radius,  }\item[{int \texorpdfstring{$\ast$}{*}}]{out\+\_\+count }\end{DoxyParamCaption})}
+
+
+
+Remove nearby corners using non-\/maximum suppression. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em keypoints} & Input keypoint array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\mbox{\texttt{ in}}  & {\em radius} & Non-\/maximum suppression radius in pixels. \\
+\hline
+\mbox{\texttt{ out}}  & {\em out\+\_\+count} & Receives the number of output elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{corners_8c_aef3705556d50ca89aa22901ed944b4f7}\label{corners_8c_aef3705556d50ca89aa22901ed944b4f7} 
+\index{corners.c@{corners.c}!top\_k\_select@{top\_k\_select}}
+\index{top\_k\_select@{top\_k\_select}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{top\_k\_select()}{top\_k\_select()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} top\+\_\+k\+\_\+select (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keypoints,  }\item[{int}]{count,  }\item[{int}]{k,  }\item[{int \texorpdfstring{$\ast$}{*}}]{out\+\_\+count }\end{DoxyParamCaption})}
+
+
+
+Keep the strongest keypoints up to a fixed limit. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em keypoints} & Input keypoint array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\mbox{\texttt{ in}}  & {\em k} & Maximum number of keypoints to retain. \\
+\hline
+\mbox{\texttt{ out}}  & {\em out\+\_\+count} & Receives the number of output elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{corners_8c_ac061b6f8bf981c9af3f783702d6eb06c}\label{corners_8c_ac061b6f8bf981c9af3f783702d6eb06c} 
+\index{corners.c@{corners.c}!CIRCLE\_X\_OFFSETS@{CIRCLE\_X\_OFFSETS}}
+\index{CIRCLE\_X\_OFFSETS@{CIRCLE\_X\_OFFSETS}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{CIRCLE\_X\_OFFSETS}{CIRCLE\_X\_OFFSETS}}
+{\footnotesize\ttfamily const int CIRCLE\+\_\+\+X\+\_\+\+OFFSETS\mbox{[}16\mbox{]} = \{0, 1, 2, 3, 3, 3, 2, 1, 0, -\/1, -\/2, -\/3, -\/3, -\/3, -\/2, -\/1\}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{corners_8c_a9a10fd73746e26815159809175e9da46}\label{corners_8c_a9a10fd73746e26815159809175e9da46} 
+\index{corners.c@{corners.c}!CIRCLE\_Y\_OFFSETS@{CIRCLE\_Y\_OFFSETS}}
+\index{CIRCLE\_Y\_OFFSETS@{CIRCLE\_Y\_OFFSETS}!corners.c@{corners.c}}
+\doxysubsubsection{\texorpdfstring{CIRCLE\_Y\_OFFSETS}{CIRCLE\_Y\_OFFSETS}}
+{\footnotesize\ttfamily const int CIRCLE\+\_\+\+Y\+\_\+\+OFFSETS\mbox{[}16\mbox{]} = \{-\/3, -\/3, -\/2, -\/1, 0, 1, 2, 3, 3, 3, 2, 1, 0, -\/1, -\/2, -\/3\}\hspace{0.3cm}{\ttfamily [static]}}
+

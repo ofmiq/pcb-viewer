@@ -1,0 +1,87 @@
+\doxysection{tiles.\+h File Reference}
+\hypertarget{tiles_8h}{}\label{tiles_8h}\index{tiles.h@{tiles.h}}
+
+
+Tile-\/range calculations and tile geometry.  
+
+
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structTileRange}{Tile\+Range}}
+\begin{DoxyCompactList}\small\item\em Inclusive range of tile coordinates. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structTileRange}{Tile\+Range}} \mbox{\hyperlink{tiles_8h_a6432850164eccd446a2c6cd464d55da0}{tiles\+\_\+visible}} (double x0, double y0, double x1, double y1, int level\+\_\+w, int level\+\_\+h)
+\begin{DoxyCompactList}\small\item\em Calculate the tile range intersecting a visible rectangle. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{tiles_8h_a3a63061801f3347e10114ce08c5e00c8}{tile\+\_\+rect}} (int tx, int ty, int level\+\_\+w, int level\+\_\+h, int \texorpdfstring{$\ast$}{*}x, int \texorpdfstring{$\ast$}{*}y, int \texorpdfstring{$\ast$}{*}w, int \texorpdfstring{$\ast$}{*}h)
+\begin{DoxyCompactList}\small\item\em Get the pixel rectangle covered by a tile. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Tile-\/range calculations and tile geometry. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{tiles_8h_a3a63061801f3347e10114ce08c5e00c8}\label{tiles_8h_a3a63061801f3347e10114ce08c5e00c8} 
+\index{tiles.h@{tiles.h}!tile\_rect@{tile\_rect}}
+\index{tile\_rect@{tile\_rect}!tiles.h@{tiles.h}}
+\doxysubsubsection{\texorpdfstring{tile\_rect()}{tile\_rect()}}
+{\footnotesize\ttfamily void tile\+\_\+rect (\begin{DoxyParamCaption}\item[{int}]{tx,  }\item[{int}]{ty,  }\item[{int}]{level\+\_\+w,  }\item[{int}]{level\+\_\+h,  }\item[{int \texorpdfstring{$\ast$}{*}}]{x,  }\item[{int \texorpdfstring{$\ast$}{*}}]{y,  }\item[{int \texorpdfstring{$\ast$}{*}}]{w,  }\item[{int \texorpdfstring{$\ast$}{*}}]{h }\end{DoxyParamCaption})}
+
+
+
+Get the pixel rectangle covered by a tile. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em tx} & Tile column index. \\
+\hline
+\mbox{\texttt{ in}}  & {\em ty} & Tile row index. \\
+\hline
+\mbox{\texttt{ in}}  & {\em level\+\_\+w} & Pyramid-\/level width in pixels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em level\+\_\+h} & Pyramid-\/level height in pixels. \\
+\hline
+\mbox{\texttt{ out}}  & {\em x} & X coordinate. \\
+\hline
+\mbox{\texttt{ out}}  & {\em y} & Y coordinate. \\
+\hline
+\mbox{\texttt{ out}}  & {\em w} & Receives the width in world coordinates. \\
+\hline
+\mbox{\texttt{ out}}  & {\em h} & Receives the height in world coordinates. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{tiles_8h_a6432850164eccd446a2c6cd464d55da0}\label{tiles_8h_a6432850164eccd446a2c6cd464d55da0} 
+\index{tiles.h@{tiles.h}!tiles\_visible@{tiles\_visible}}
+\index{tiles\_visible@{tiles\_visible}!tiles.h@{tiles.h}}
+\doxysubsubsection{\texorpdfstring{tiles\_visible()}{tiles\_visible()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTileRange}{Tile\+Range}} tiles\+\_\+visible (\begin{DoxyParamCaption}\item[{double}]{x0,  }\item[{double}]{y0,  }\item[{double}]{x1,  }\item[{double}]{y1,  }\item[{int}]{level\+\_\+w,  }\item[{int}]{level\+\_\+h }\end{DoxyParamCaption})}
+
+
+
+Calculate the tile range intersecting a visible rectangle. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em x0} & Left coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em y0} & Top coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em x1} & Right coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em y1} & Bottom coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em level\+\_\+w} & Pyramid-\/level width in pixels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em level\+\_\+h} & Pyramid-\/level height in pixels. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Visible tile range. 
+\end{DoxyReturn}

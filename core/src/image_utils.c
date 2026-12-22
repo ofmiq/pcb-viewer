@@ -1,3 +1,9 @@
+/**
+ * @file image_utils.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #include "image_utils.h"
 
 #include <stdint.h>

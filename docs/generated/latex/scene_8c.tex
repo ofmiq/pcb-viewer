@@ -1,0 +1,598 @@
+\doxysection{scene.\+c File Reference}
+\hypertarget{scene_8c}{}\label{scene_8c}\index{scene.c@{scene.c}}
+
+
+Tiled image rendering and scene management implementation.  
+
+
+{\ttfamily \#include "{}scene.\+h"{}}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}blend.\+h"{}}\newline
+{\ttfamily \#include "{}cache.\+h"{}}\newline
+{\ttfamily \#include "{}image.\+h"{}}\newline
+{\ttfamily \#include "{}image\+\_\+surface.\+h"{}}\newline
+{\ttfamily \#include "{}pyramid.\+h"{}}\newline
+{\ttfamily \#include "{}store.\+h"{}}\newline
+{\ttfamily \#include "{}tiles.\+h"{}}\newline
+{\ttfamily \#include "{}warp.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{scene_8c_a10350af06cd5632f2a99d4966f8f0dfb}{scene\+\_\+create}} (const char \texorpdfstring{$\ast$}{*}cache\+\_\+dir)
+\begin{DoxyCompactList}\small\item\em Create a scene and initialize its rendering resources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_a4b10b11365952b6778dd6a6225368530}{scene\+\_\+free}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s)
+\begin{DoxyCompactList}\small\item\em Release a scene and all resources it owns. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{scene_8c_aba6b38078e3f131e99d3614ed742a177}{scene\+\_\+prepare\+\_\+overview}} (const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Load an overview image and prepare it for scene insertion. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_ab599c818de16d762dc83e153cadafdec}{scene\+\_\+commit\+\_\+overview}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}picture)
+\begin{DoxyCompactList}\small\item\em Install a prepared overview in the scene. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{scene_8c_af238b9a4be37ad606f2befd2f696c59b}{scene\+\_\+set\+\_\+overview}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Load and set the scene overview in one operation. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{scene_8c_af5d5250a99b3fb5f438b450fad30da39}{photo\+\_\+width}} (const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}layer)
+\item 
+static int \mbox{\hyperlink{scene_8c_a291fe9862aa08b86f64315f1523d47f5}{photo\+\_\+height}} (const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}layer)
+\item 
+static int \mbox{\hyperlink{scene_8c_aa9831fb60c6a991f8a3b6e62f2b2af44}{find\+\_\+layer}} (const \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, int id)
+\item 
+int \mbox{\hyperlink{scene_8c_af1b3253396bbe7a93356af21be23e525}{scene\+\_\+prepare\+\_\+layer\+\_\+blended}} (const char \texorpdfstring{$\ast$}{*}path, const char \texorpdfstring{$\ast$}{*}overview\+\_\+path, const double H\mbox{[}9\mbox{]}, int owner, \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Prepare a detail layer blended with its overview region. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{scene_8c_a44e921bd80b5fb169538699a8015da35}{scene\+\_\+prepare\+\_\+layer}} (const char \texorpdfstring{$\ast$}{*}path, const double H\mbox{[}9\mbox{]}, int owner, \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Load and prepare a detail layer using a homography. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{scene_8c_ace7da81b6103bc41cd95de042ef14c92}{scene\+\_\+commit\+\_\+layer}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}prepared)
+\begin{DoxyCompactList}\small\item\em Insert a prepared layer into the scene. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{scene_8c_a894ea26d9a26f6ea10c629ce1bd2af8d}{scene\+\_\+add\+\_\+layer}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, const char \texorpdfstring{$\ast$}{*}path, const double H\mbox{[}9\mbox{]})
+\begin{DoxyCompactList}\small\item\em Prepare and insert a detail layer. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_a44e7046e067e736bf2161d512673d081}{scene\+\_\+remove\+\_\+layer}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, int id)
+\begin{DoxyCompactList}\small\item\em Remove a layer and release its associated resources. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_a712d5039f2795dabce79813ece6a11fe}{scene\+\_\+set\+\_\+layer\+\_\+visible}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, int id, int visible)
+\begin{DoxyCompactList}\small\item\em Set a layer visibility flag. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_a6f81d1a93d86dbcec78b2a15e159a4f4}{scene\+\_\+set\+\_\+layer\+\_\+opacity}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, int id, double alpha)
+\begin{DoxyCompactList}\small\item\em Set a layer opacity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_aebfae5057d569b1cee9700d5ce81b3da}{scene\+\_\+set\+\_\+layer\+\_\+selected}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, int id, int selected)
+\begin{DoxyCompactList}\small\item\em Set the selected state of a layer. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_aebcd9632d4792c6ad785827d8d26d7b0}{scene\+\_\+set\+\_\+layer\+\_\+order}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, int id, int position)
+\begin{DoxyCompactList}\small\item\em Move a layer to the requested scene position. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{scene_8c_a1f37b7f1c5c2223d7fcdf7f0f70aee77}{point\+\_\+in\+\_\+quad}} (const double q\mbox{[}8\mbox{]}, double x, double y)
+\item 
+int \mbox{\hyperlink{scene_8c_a28179ca324d744724b00c4f214d445a3}{scene\+\_\+layer\+\_\+at}} (const \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, double wx, double wy)
+\begin{DoxyCompactList}\small\item\em Find the topmost layer containing a world-\/space point. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_a35191ba648b9fe4fbdb03d7cb0af26dc}{scene\+\_\+set\+\_\+fast}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, int fast)
+\begin{DoxyCompactList}\small\item\em Enable or disable fast rendering mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_a3a1ba4d4892e1b4144f5a484777f121c}{scene\+\_\+set\+\_\+redraw\+\_\+callback}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, void(\texorpdfstring{$\ast$}{*}cb)(void \texorpdfstring{$\ast$}{*}user), void \texorpdfstring{$\ast$}{*}user)
+\begin{DoxyCompactList}\small\item\em Set the callback used to request a scene redraw. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{scene_8c_a2676148316a7468e64e0f06880e3a839}{scene\+\_\+cache\+\_\+bytes}} (const \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s)
+\begin{DoxyCompactList}\small\item\em Return the memory currently used by the tile cache. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{scene_8c_a1d4003e834ba910437a5a7a5d12f5d52}{scene\+\_\+get\+\_\+world\+\_\+size}} (const \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, double \texorpdfstring{$\ast$}{*}w, double \texorpdfstring{$\ast$}{*}h)
+\begin{DoxyCompactList}\small\item\em Get the dimensions of the scene in world coordinates. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{scene_8c_ac71fdec8f7964f08e60c26c80fcaf7ff}{paint\+\_\+tile}} (cairo\+\_\+t \texorpdfstring{$\ast$}{*}cr, cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}tile, int x0, int y0, double scale, int fast)
+\item 
+static void \mbox{\hyperlink{scene_8c_a72573d60c7491a00917ff98c4d79fe34}{draw\+\_\+fallback}} (cairo\+\_\+t \texorpdfstring{$\ast$}{*}cr, \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p, \mbox{\hyperlink{structTileKey}{Tile\+Key}} key)
+\item 
+static void \mbox{\hyperlink{scene_8c_a19cc0d6bad72f5e734b6d8868927aae4}{draw\+\_\+picture}} (cairo\+\_\+t \texorpdfstring{$\ast$}{*}cr, \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}p, double scale, double alpha)
+\item 
+static void \mbox{\hyperlink{scene_8c_a63c1ffacaca9db7afa5d2bf5b8fb9cfc}{take\+\_\+loaded\+\_\+tiles}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s)
+\item 
+static double \mbox{\hyperlink{scene_8c_a2d36c0c5994103d0ccdef79fd0372484}{layer\+\_\+scale}} (const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}layer, const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v)
+\item 
+static void \mbox{\hyperlink{scene_8c_af4808036332655f8743cf2628701988c}{draw\+\_\+frame}} (cairo\+\_\+t \texorpdfstring{$\ast$}{*}cr, const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}layer)
+\item 
+static void \mbox{\hyperlink{scene_8c_a9f84008176429f25c137bd84a54a18ca}{add\+\_\+quad\+\_\+path}} (cairo\+\_\+t \texorpdfstring{$\ast$}{*}cr, const double q\mbox{[}8\mbox{]})
+\item 
+static void \mbox{\hyperlink{scene_8c_a93763007fc892623ec6bdde891a34ff4}{draw\+\_\+quad\+\_\+frame}} (cairo\+\_\+t \texorpdfstring{$\ast$}{*}cr, const double q\mbox{[}8\mbox{]})
+\item 
+static int \mbox{\hyperlink{scene_8c_a8a78fa7ab0742dfb17100010d4456567}{layer\+\_\+on\+\_\+screen}} (const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}layer, const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, int width, int height)
+\item 
+void \mbox{\hyperlink{scene_8c_a39b2ff382307e61a7f333f5aad69ce30}{scene\+\_\+draw}} (\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}s, const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, cairo\+\_\+t \texorpdfstring{$\ast$}{*}cr, int width, int height)
+\begin{DoxyCompactList}\small\item\em Render the visible scene into a Cairo context. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Tiled image rendering and scene management implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{scene_8c_a9f84008176429f25c137bd84a54a18ca}\label{scene_8c_a9f84008176429f25c137bd84a54a18ca} 
+\index{scene.c@{scene.c}!add\_quad\_path@{add\_quad\_path}}
+\index{add\_quad\_path@{add\_quad\_path}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{add\_quad\_path()}{add\_quad\_path()}}
+{\footnotesize\ttfamily static void add\+\_\+quad\+\_\+path (\begin{DoxyParamCaption}\item[{cairo\+\_\+t \texorpdfstring{$\ast$}{*}}]{cr,  }\item[{const double}]{q\mbox{[}8\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_a72573d60c7491a00917ff98c4d79fe34}\label{scene_8c_a72573d60c7491a00917ff98c4d79fe34} 
+\index{scene.c@{scene.c}!draw\_fallback@{draw\_fallback}}
+\index{draw\_fallback@{draw\_fallback}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{draw\_fallback()}{draw\_fallback()}}
+{\footnotesize\ttfamily static void draw\+\_\+fallback (\begin{DoxyParamCaption}\item[{cairo\+\_\+t \texorpdfstring{$\ast$}{*}}]{cr,  }\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}}}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_af4808036332655f8743cf2628701988c}\label{scene_8c_af4808036332655f8743cf2628701988c} 
+\index{scene.c@{scene.c}!draw\_frame@{draw\_frame}}
+\index{draw\_frame@{draw\_frame}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{draw\_frame()}{draw\_frame()}}
+{\footnotesize\ttfamily static void draw\+\_\+frame (\begin{DoxyParamCaption}\item[{cairo\+\_\+t \texorpdfstring{$\ast$}{*}}]{cr,  }\item[{const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_a19cc0d6bad72f5e734b6d8868927aae4}\label{scene_8c_a19cc0d6bad72f5e734b6d8868927aae4} 
+\index{scene.c@{scene.c}!draw\_picture@{draw\_picture}}
+\index{draw\_picture@{draw\_picture}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{draw\_picture()}{draw\_picture()}}
+{\footnotesize\ttfamily static void draw\+\_\+picture (\begin{DoxyParamCaption}\item[{cairo\+\_\+t \texorpdfstring{$\ast$}{*}}]{cr,  }\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{const \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{double}]{scale,  }\item[{double}]{alpha }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_a93763007fc892623ec6bdde891a34ff4}\label{scene_8c_a93763007fc892623ec6bdde891a34ff4} 
+\index{scene.c@{scene.c}!draw\_quad\_frame@{draw\_quad\_frame}}
+\index{draw\_quad\_frame@{draw\_quad\_frame}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{draw\_quad\_frame()}{draw\_quad\_frame()}}
+{\footnotesize\ttfamily static void draw\+\_\+quad\+\_\+frame (\begin{DoxyParamCaption}\item[{cairo\+\_\+t \texorpdfstring{$\ast$}{*}}]{cr,  }\item[{const double}]{q\mbox{[}8\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_aa9831fb60c6a991f8a3b6e62f2b2af44}\label{scene_8c_aa9831fb60c6a991f8a3b6e62f2b2af44} 
+\index{scene.c@{scene.c}!find\_layer@{find\_layer}}
+\index{find\_layer@{find\_layer}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{find\_layer()}{find\_layer()}}
+{\footnotesize\ttfamily static int find\+\_\+layer (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{int}]{id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_a8a78fa7ab0742dfb17100010d4456567}\label{scene_8c_a8a78fa7ab0742dfb17100010d4456567} 
+\index{scene.c@{scene.c}!layer\_on\_screen@{layer\_on\_screen}}
+\index{layer\_on\_screen@{layer\_on\_screen}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{layer\_on\_screen()}{layer\_on\_screen()}}
+{\footnotesize\ttfamily static int layer\+\_\+on\+\_\+screen (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}}]{layer,  }\item[{const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{int}]{width,  }\item[{int}]{height }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_a2d36c0c5994103d0ccdef79fd0372484}\label{scene_8c_a2d36c0c5994103d0ccdef79fd0372484} 
+\index{scene.c@{scene.c}!layer\_scale@{layer\_scale}}
+\index{layer\_scale@{layer\_scale}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{layer\_scale()}{layer\_scale()}}
+{\footnotesize\ttfamily static double layer\+\_\+scale (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}}]{layer,  }\item[{const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_ac71fdec8f7964f08e60c26c80fcaf7ff}\label{scene_8c_ac71fdec8f7964f08e60c26c80fcaf7ff} 
+\index{scene.c@{scene.c}!paint\_tile@{paint\_tile}}
+\index{paint\_tile@{paint\_tile}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{paint\_tile()}{paint\_tile()}}
+{\footnotesize\ttfamily static void paint\+\_\+tile (\begin{DoxyParamCaption}\item[{cairo\+\_\+t \texorpdfstring{$\ast$}{*}}]{cr,  }\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{tile,  }\item[{int}]{x0,  }\item[{int}]{y0,  }\item[{double}]{scale,  }\item[{int}]{fast }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_a291fe9862aa08b86f64315f1523d47f5}\label{scene_8c_a291fe9862aa08b86f64315f1523d47f5} 
+\index{scene.c@{scene.c}!photo\_height@{photo\_height}}
+\index{photo\_height@{photo\_height}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{photo\_height()}{photo\_height()}}
+{\footnotesize\ttfamily static int photo\+\_\+height (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_af5d5250a99b3fb5f438b450fad30da39}\label{scene_8c_af5d5250a99b3fb5f438b450fad30da39} 
+\index{scene.c@{scene.c}!photo\_width@{photo\_width}}
+\index{photo\_width@{photo\_width}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{photo\_width()}{photo\_width()}}
+{\footnotesize\ttfamily static int photo\+\_\+width (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}}]{layer }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_a1f37b7f1c5c2223d7fcdf7f0f70aee77}\label{scene_8c_a1f37b7f1c5c2223d7fcdf7f0f70aee77} 
+\index{scene.c@{scene.c}!point\_in\_quad@{point\_in\_quad}}
+\index{point\_in\_quad@{point\_in\_quad}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{point\_in\_quad()}{point\_in\_quad()}}
+{\footnotesize\ttfamily static int point\+\_\+in\+\_\+quad (\begin{DoxyParamCaption}\item[{const double}]{q\mbox{[}8\mbox{]},  }\item[{double}]{x,  }\item[{double}]{y }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{scene_8c_a894ea26d9a26f6ea10c629ce1bd2af8d}\label{scene_8c_a894ea26d9a26f6ea10c629ce1bd2af8d} 
+\index{scene.c@{scene.c}!scene\_add\_layer@{scene\_add\_layer}}
+\index{scene\_add\_layer@{scene\_add\_layer}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_add\_layer()}{scene\_add\_layer()}}
+{\footnotesize\ttfamily int scene\+\_\+add\+\_\+layer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{const double}]{H\mbox{[}9\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Prepare and insert a detail layer. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em H} & Receives the height in world coordinates. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a2676148316a7468e64e0f06880e3a839}\label{scene_8c_a2676148316a7468e64e0f06880e3a839} 
+\index{scene.c@{scene.c}!scene\_cache\_bytes@{scene\_cache\_bytes}}
+\index{scene\_cache\_bytes@{scene\_cache\_bytes}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_cache\_bytes()}{scene\_cache\_bytes()}}
+{\footnotesize\ttfamily long scene\+\_\+cache\+\_\+bytes (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s }\end{DoxyParamCaption})}
+
+
+
+Return the memory currently used by the tile cache. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Current byte count. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_ace7da81b6103bc41cd95de042ef14c92}\label{scene_8c_ace7da81b6103bc41cd95de042ef14c92} 
+\index{scene.c@{scene.c}!scene\_commit\_layer@{scene\_commit\_layer}}
+\index{scene\_commit\_layer@{scene\_commit\_layer}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_commit\_layer()}{scene\_commit\_layer()}}
+{\footnotesize\ttfamily int scene\+\_\+commit\+\_\+layer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{\mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}}]{prepared }\end{DoxyParamCaption})}
+
+
+
+Insert a prepared layer into the scene. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em prepared} & Input value used by the operation. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_ab599c818de16d762dc83e153cadafdec}\label{scene_8c_ab599c818de16d762dc83e153cadafdec} 
+\index{scene.c@{scene.c}!scene\_commit\_overview@{scene\_commit\_overview}}
+\index{scene\_commit\_overview@{scene\_commit\_overview}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_commit\_overview()}{scene\_commit\_overview()}}
+{\footnotesize\ttfamily void scene\+\_\+commit\+\_\+overview (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{\mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*}}]{picture }\end{DoxyParamCaption})}
+
+
+
+Install a prepared overview in the scene. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em picture} & \doxylink{structPicture}{Picture} to process. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a10350af06cd5632f2a99d4966f8f0dfb}\label{scene_8c_a10350af06cd5632f2a99d4966f8f0dfb} 
+\index{scene.c@{scene.c}!scene\_create@{scene\_create}}
+\index{scene\_create@{scene\_create}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_create()}{scene\_create()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*} scene\+\_\+create (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{cache\+\_\+dir }\end{DoxyParamCaption})}
+
+
+
+Create a scene and initialize its rendering resources. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em cache\+\_\+dir} & Tile cache directory. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a39b2ff382307e61a7f333f5aad69ce30}\label{scene_8c_a39b2ff382307e61a7f333f5aad69ce30} 
+\index{scene.c@{scene.c}!scene\_draw@{scene\_draw}}
+\index{scene\_draw@{scene\_draw}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_draw()}{scene\_draw()}}
+{\footnotesize\ttfamily void scene\+\_\+draw (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{cairo\+\_\+t \texorpdfstring{$\ast$}{*}}]{cr,  }\item[{int}]{width,  }\item[{int}]{height }\end{DoxyParamCaption})}
+
+
+
+Render the visible scene into a Cairo context. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em v} & View state to update or query. \\
+\hline
+\mbox{\texttt{ in}}  & {\em cr} & Input value used by the operation. \\
+\hline
+\mbox{\texttt{ in}}  & {\em width} & Receives or specifies the image width in pixels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em height} & Receives or specifies the image height in pixels. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a4b10b11365952b6778dd6a6225368530}\label{scene_8c_a4b10b11365952b6778dd6a6225368530} 
+\index{scene.c@{scene.c}!scene\_free@{scene\_free}}
+\index{scene\_free@{scene\_free}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_free()}{scene\_free()}}
+{\footnotesize\ttfamily void scene\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s }\end{DoxyParamCaption})}
+
+
+
+Release a scene and all resources it owns. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a1d4003e834ba910437a5a7a5d12f5d52}\label{scene_8c_a1d4003e834ba910437a5a7a5d12f5d52} 
+\index{scene.c@{scene.c}!scene\_get\_world\_size@{scene\_get\_world\_size}}
+\index{scene\_get\_world\_size@{scene\_get\_world\_size}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_get\_world\_size()}{scene\_get\_world\_size()}}
+{\footnotesize\ttfamily void scene\+\_\+get\+\_\+world\+\_\+size (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{double \texorpdfstring{$\ast$}{*}}]{w,  }\item[{double \texorpdfstring{$\ast$}{*}}]{h }\end{DoxyParamCaption})}
+
+
+
+Get the dimensions of the scene in world coordinates. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ out}}  & {\em w} & Receives the width in world coordinates. \\
+\hline
+\mbox{\texttt{ out}}  & {\em h} & Receives the height in world coordinates. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a28179ca324d744724b00c4f214d445a3}\label{scene_8c_a28179ca324d744724b00c4f214d445a3} 
+\index{scene.c@{scene.c}!scene\_layer\_at@{scene\_layer\_at}}
+\index{scene\_layer\_at@{scene\_layer\_at}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_layer\_at()}{scene\_layer\_at()}}
+{\footnotesize\ttfamily int scene\+\_\+layer\+\_\+at (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{double}]{wx,  }\item[{double}]{wy }\end{DoxyParamCaption})}
+
+
+
+Find the topmost layer containing a world-\/space point. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em wx} & Receives the world-\/space X coordinate. \\
+\hline
+\mbox{\texttt{ in}}  & {\em wy} & Receives the world-\/space Y coordinate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Identifier of the layer at the given position, or -\/1. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a44e921bd80b5fb169538699a8015da35}\label{scene_8c_a44e921bd80b5fb169538699a8015da35} 
+\index{scene.c@{scene.c}!scene\_prepare\_layer@{scene\_prepare\_layer}}
+\index{scene\_prepare\_layer@{scene\_prepare\_layer}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_prepare\_layer()}{scene\_prepare\_layer()}}
+{\footnotesize\ttfamily int scene\+\_\+prepare\+\_\+layer (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{const double}]{H\mbox{[}9\mbox{]},  }\item[{int}]{owner,  }\item[{\mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}}]{out }\end{DoxyParamCaption})}
+
+
+
+Load and prepare a detail layer using a homography. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em H} & Receives the height in world coordinates. \\
+\hline
+\mbox{\texttt{ in}}  & {\em owner} & Owner identifier used to group or remove tiles. \\
+\hline
+\mbox{\texttt{ out}}  & {\em out} & Buffer that receives the generated path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_af1b3253396bbe7a93356af21be23e525}\label{scene_8c_af1b3253396bbe7a93356af21be23e525} 
+\index{scene.c@{scene.c}!scene\_prepare\_layer\_blended@{scene\_prepare\_layer\_blended}}
+\index{scene\_prepare\_layer\_blended@{scene\_prepare\_layer\_blended}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_prepare\_layer\_blended()}{scene\_prepare\_layer\_blended()}}
+{\footnotesize\ttfamily int scene\+\_\+prepare\+\_\+layer\+\_\+blended (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{overview\+\_\+path,  }\item[{const double}]{H\mbox{[}9\mbox{]},  }\item[{int}]{owner,  }\item[{\mbox{\hyperlink{structLayer}{Layer}} \texorpdfstring{$\ast$}{*}}]{out }\end{DoxyParamCaption})}
+
+
+
+Prepare a detail layer blended with its overview region. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em overview\+\_\+path} & Path to the overview image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em H} & Receives the height in world coordinates. \\
+\hline
+\mbox{\texttt{ in}}  & {\em owner} & Owner identifier used to group or remove tiles. \\
+\hline
+\mbox{\texttt{ out}}  & {\em out} & Buffer that receives the generated path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_aba6b38078e3f131e99d3614ed742a177}\label{scene_8c_aba6b38078e3f131e99d3614ed742a177} 
+\index{scene.c@{scene.c}!scene\_prepare\_overview@{scene\_prepare\_overview}}
+\index{scene\_prepare\_overview@{scene\_prepare\_overview}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_prepare\_overview()}{scene\_prepare\_overview()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPicture}{Picture}} \texorpdfstring{$\ast$}{*} scene\+\_\+prepare\+\_\+overview (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path }\end{DoxyParamCaption})}
+
+
+
+Load an overview image and prepare it for scene insertion. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a44e7046e067e736bf2161d512673d081}\label{scene_8c_a44e7046e067e736bf2161d512673d081} 
+\index{scene.c@{scene.c}!scene\_remove\_layer@{scene\_remove\_layer}}
+\index{scene\_remove\_layer@{scene\_remove\_layer}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_remove\_layer()}{scene\_remove\_layer()}}
+{\footnotesize\ttfamily void scene\+\_\+remove\+\_\+layer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Remove a layer and release its associated resources. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em id} & \doxylink{structLayer}{Layer} identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a35191ba648b9fe4fbdb03d7cb0af26dc}\label{scene_8c_a35191ba648b9fe4fbdb03d7cb0af26dc} 
+\index{scene.c@{scene.c}!scene\_set\_fast@{scene\_set\_fast}}
+\index{scene\_set\_fast@{scene\_set\_fast}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_set\_fast()}{scene\_set\_fast()}}
+{\footnotesize\ttfamily void scene\+\_\+set\+\_\+fast (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{int}]{fast }\end{DoxyParamCaption})}
+
+
+
+Enable or disable fast rendering mode. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em fast} & Whether fast rendering is enabled. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a6f81d1a93d86dbcec78b2a15e159a4f4}\label{scene_8c_a6f81d1a93d86dbcec78b2a15e159a4f4} 
+\index{scene.c@{scene.c}!scene\_set\_layer\_opacity@{scene\_set\_layer\_opacity}}
+\index{scene\_set\_layer\_opacity@{scene\_set\_layer\_opacity}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_set\_layer\_opacity()}{scene\_set\_layer\_opacity()}}
+{\footnotesize\ttfamily void scene\+\_\+set\+\_\+layer\+\_\+opacity (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{int}]{id,  }\item[{double}]{alpha }\end{DoxyParamCaption})}
+
+
+
+Set a layer opacity. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em id} & \doxylink{structLayer}{Layer} identifier. \\
+\hline
+\mbox{\texttt{ in}}  & {\em alpha} & \doxylink{structLayer}{Layer} opacity in the range 0–1. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_aebcd9632d4792c6ad785827d8d26d7b0}\label{scene_8c_aebcd9632d4792c6ad785827d8d26d7b0} 
+\index{scene.c@{scene.c}!scene\_set\_layer\_order@{scene\_set\_layer\_order}}
+\index{scene\_set\_layer\_order@{scene\_set\_layer\_order}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_set\_layer\_order()}{scene\_set\_layer\_order()}}
+{\footnotesize\ttfamily void scene\+\_\+set\+\_\+layer\+\_\+order (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{int}]{id,  }\item[{int}]{position }\end{DoxyParamCaption})}
+
+
+
+Move a layer to the requested scene position. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em id} & \doxylink{structLayer}{Layer} identifier. \\
+\hline
+\mbox{\texttt{ in}}  & {\em position} & Target layer position in the drawing order. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_aebfae5057d569b1cee9700d5ce81b3da}\label{scene_8c_aebfae5057d569b1cee9700d5ce81b3da} 
+\index{scene.c@{scene.c}!scene\_set\_layer\_selected@{scene\_set\_layer\_selected}}
+\index{scene\_set\_layer\_selected@{scene\_set\_layer\_selected}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_set\_layer\_selected()}{scene\_set\_layer\_selected()}}
+{\footnotesize\ttfamily void scene\+\_\+set\+\_\+layer\+\_\+selected (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{int}]{id,  }\item[{int}]{selected }\end{DoxyParamCaption})}
+
+
+
+Set the selected state of a layer. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em id} & \doxylink{structLayer}{Layer} identifier. \\
+\hline
+\mbox{\texttt{ in}}  & {\em selected} & New layer selection state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a712d5039f2795dabce79813ece6a11fe}\label{scene_8c_a712d5039f2795dabce79813ece6a11fe} 
+\index{scene.c@{scene.c}!scene\_set\_layer\_visible@{scene\_set\_layer\_visible}}
+\index{scene\_set\_layer\_visible@{scene\_set\_layer\_visible}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_set\_layer\_visible()}{scene\_set\_layer\_visible()}}
+{\footnotesize\ttfamily void scene\+\_\+set\+\_\+layer\+\_\+visible (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{int}]{id,  }\item[{int}]{visible }\end{DoxyParamCaption})}
+
+
+
+Set a layer visibility flag. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em id} & \doxylink{structLayer}{Layer} identifier. \\
+\hline
+\mbox{\texttt{ in}}  & {\em visible} & New layer visibility state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_af238b9a4be37ad606f2befd2f696c59b}\label{scene_8c_af238b9a4be37ad606f2befd2f696c59b} 
+\index{scene.c@{scene.c}!scene\_set\_overview@{scene\_set\_overview}}
+\index{scene\_set\_overview@{scene\_set\_overview}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_set\_overview()}{scene\_set\_overview()}}
+{\footnotesize\ttfamily int scene\+\_\+set\+\_\+overview (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{path }\end{DoxyParamCaption})}
+
+
+
+Load and set the scene overview in one operation. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a3a1ba4d4892e1b4144f5a484777f121c}\label{scene_8c_a3a1ba4d4892e1b4144f5a484777f121c} 
+\index{scene.c@{scene.c}!scene\_set\_redraw\_callback@{scene\_set\_redraw\_callback}}
+\index{scene\_set\_redraw\_callback@{scene\_set\_redraw\_callback}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{scene\_set\_redraw\_callback()}{scene\_set\_redraw\_callback()}}
+{\footnotesize\ttfamily void scene\+\_\+set\+\_\+redraw\+\_\+callback (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s,  }\item[{void(\texorpdfstring{$\ast$}{*})(void \texorpdfstring{$\ast$}{*}user)}]{cb,  }\item[{void \texorpdfstring{$\ast$}{*}}]{user }\end{DoxyParamCaption})}
+
+
+
+Set the callback used to request a scene redraw. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em s} & Scene object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em cb} & Redraw callback. \\
+\hline
+\mbox{\texttt{ in}}  & {\em user} & User data passed to the callback. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{scene_8c_a63c1ffacaca9db7afa5d2bf5b8fb9cfc}\label{scene_8c_a63c1ffacaca9db7afa5d2bf5b8fb9cfc} 
+\index{scene.c@{scene.c}!take\_loaded\_tiles@{take\_loaded\_tiles}}
+\index{take\_loaded\_tiles@{take\_loaded\_tiles}!scene.c@{scene.c}}
+\doxysubsubsection{\texorpdfstring{take\_loaded\_tiles()}{take\_loaded\_tiles()}}
+{\footnotesize\ttfamily static void take\+\_\+loaded\+\_\+tiles (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*}}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

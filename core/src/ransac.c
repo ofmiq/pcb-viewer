@@ -1,3 +1,9 @@
+/**
+ * @file ransac.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #include "ransac.h"
 
 #include <math.h>

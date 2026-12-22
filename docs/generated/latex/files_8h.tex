@@ -1,0 +1,106 @@
+\doxysection{files.\+h File Reference}
+\hypertarget{files_8h}{}\label{files_8h}\index{files.h@{files.h}}
+
+
+GUI file browser for selecting image folders.  
+
+
+{\ttfamily \#include "{}app.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structGuiFiles}{Gui\+Files}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structGuiFiles}{Gui\+Files}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{files_8h_ab96a8d85195946f65489f7c15eaf9c24}{gui\+\_\+files\+\_\+new}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\begin{DoxyCompactList}\small\item\em Create the file browser panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{files_8h_a0c278cc4a38753eb4170241a0362c859}{gui\+\_\+files\+\_\+free}} (\mbox{\hyperlink{structGuiFiles}{Gui\+Files}} \texorpdfstring{$\ast$}{*}files)
+\begin{DoxyCompactList}\small\item\em Release the file browser panel. \end{DoxyCompactList}\item 
+Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{files_8h_a8528a579e2d23d63b09285e26d384ad3}{gui\+\_\+files\+\_\+widget}} (const \mbox{\hyperlink{structGuiFiles}{Gui\+Files}} \texorpdfstring{$\ast$}{*}files)
+\begin{DoxyCompactList}\small\item\em Return the GTK widget owned by the file browser. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{files_8h_a67dfeb22ba975779a2a62f769e1ffa92}{gui\+\_\+files\+\_\+set\+\_\+folder}} (\mbox{\hyperlink{structGuiFiles}{Gui\+Files}} \texorpdfstring{$\ast$}{*}files, const char \texorpdfstring{$\ast$}{*}folder\+\_\+path)
+\begin{DoxyCompactList}\small\item\em Display the contents of a folder. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GUI file browser for selecting image folders. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{files_8h_a0c278cc4a38753eb4170241a0362c859}\label{files_8h_a0c278cc4a38753eb4170241a0362c859} 
+\index{files.h@{files.h}!gui\_files\_free@{gui\_files\_free}}
+\index{gui\_files\_free@{gui\_files\_free}!files.h@{files.h}}
+\doxysubsubsection{\texorpdfstring{gui\_files\_free()}{gui\_files\_free()}}
+{\footnotesize\ttfamily void gui\+\_\+files\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiFiles}{Gui\+Files}} \texorpdfstring{$\ast$}{*}}]{files }\end{DoxyParamCaption})}
+
+
+
+Release the file browser panel. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em files} & File-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{files_8h_ab96a8d85195946f65489f7c15eaf9c24}\label{files_8h_ab96a8d85195946f65489f7c15eaf9c24} 
+\index{files.h@{files.h}!gui\_files\_new@{gui\_files\_new}}
+\index{gui\_files\_new@{gui\_files\_new}!files.h@{files.h}}
+\doxysubsubsection{\texorpdfstring{gui\_files\_new()}{gui\_files\_new()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structGuiFiles}{Gui\+Files}} \texorpdfstring{$\ast$}{*} gui\+\_\+files\+\_\+new (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})}
+
+
+
+Create the file browser panel. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em app} & Application state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{files_8h_a67dfeb22ba975779a2a62f769e1ffa92}\label{files_8h_a67dfeb22ba975779a2a62f769e1ffa92} 
+\index{files.h@{files.h}!gui\_files\_set\_folder@{gui\_files\_set\_folder}}
+\index{gui\_files\_set\_folder@{gui\_files\_set\_folder}!files.h@{files.h}}
+\doxysubsubsection{\texorpdfstring{gui\_files\_set\_folder()}{gui\_files\_set\_folder()}}
+{\footnotesize\ttfamily void gui\+\_\+files\+\_\+set\+\_\+folder (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiFiles}{Gui\+Files}} \texorpdfstring{$\ast$}{*}}]{files,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{folder\+\_\+path }\end{DoxyParamCaption})}
+
+
+
+Display the contents of a folder. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em files} & File-\/list object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em folder\+\_\+path} & Folder path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{files_8h_a8528a579e2d23d63b09285e26d384ad3}\label{files_8h_a8528a579e2d23d63b09285e26d384ad3} 
+\index{files.h@{files.h}!gui\_files\_widget@{gui\_files\_widget}}
+\index{gui\_files\_widget@{gui\_files\_widget}!files.h@{files.h}}
+\doxysubsubsection{\texorpdfstring{gui\_files\_widget()}{gui\_files\_widget()}}
+{\footnotesize\ttfamily Gtk\+Widget \texorpdfstring{$\ast$}{*} gui\+\_\+files\+\_\+widget (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGuiFiles}{Gui\+Files}} \texorpdfstring{$\ast$}{*}}]{files }\end{DoxyParamCaption})}
+
+
+
+Return the GTK widget owned by the file browser. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em files} & File-\/list object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

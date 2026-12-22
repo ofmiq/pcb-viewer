@@ -1,3 +1,9 @@
+/**
+ * @file canvas.c
+ * @brief GTK application and user-interface implementation.
+ * @ingroup gui
+ */
+
 #include "canvas.h"
 
 #include "gui_config.h"

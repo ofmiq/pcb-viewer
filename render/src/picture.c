@@ -1,3 +1,9 @@
+/**
+ * @file picture.c
+ * @brief Tiled image rendering and scene management implementation.
+ * @ingroup render
+ */
+
 #include "picture.h"
 
 #include <stdlib.h>

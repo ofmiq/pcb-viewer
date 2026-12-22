@@ -1,0 +1,177 @@
+\doxysection{Gui\+App Struct Reference}
+\hypertarget{structGuiApp}{}\label{structGuiApp}\index{GuiApp@{GuiApp}}
+
+
+Top-\/level GTK application state.  
+
+
+
+
+{\ttfamily \#include $<$app.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_a8c6bc40f23dd3cc77d0ce61e4b6abd6d}{window}}
+\item 
+Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_abe7ed2e16f773a05190d414cda7a65c4}{status\+\_\+label}}
+\item 
+Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_a14deff94cc2be4e44006062c206466b8}{spinner}}
+\item 
+gboolean \mbox{\hyperlink{structGuiApp_a4fc27c321eed98c347648cef67587b29}{closing}}
+\item 
+\mbox{\hyperlink{app_8h_af8a2105648cdbf961470265f074242df}{Gui\+Canvas}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_aa92da252eee44f2dcdadf3f040ddcf99}{canvas}}
+\item 
+\mbox{\hyperlink{app_8h_a2137c56a8e3a718d8e166dd9e0982aa9}{Gui\+Files}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_a68f4738a1bec6130c43d50740428ab72}{files}}
+\item 
+\mbox{\hyperlink{app_8h_a9535ea05d5baed7247ff734cde62f9cf}{Gui\+Layers}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_a5f4e14dfe275c5aef40845e4c8ecf9eb}{layers}}
+\item 
+\mbox{\hyperlink{structPcbScene}{Pcb\+Scene}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_ae68a671965bd7cb609de42bb08c5a496}{scene}}
+\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_a32c315dc4f88f2eedb24342a73a95bc2}{overview\+\_\+path}}
+\item 
+\mbox{\hyperlink{app_8h_a2fc1209f1beafb2dfd57391201f2b5a8}{Overview\+Ref}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_a02fad86fe4e4b024bdb603494f5403a1}{overview}}
+\item 
+guint \mbox{\hyperlink{structGuiApp_adaa2966a11b863674b80c76bd995ff19}{generation}}
+\item 
+\mbox{\hyperlink{app_8h_a2e06c8683186591240a0e9b75c01cecd}{Project}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structGuiApp_a02ea02e0ec0fad5ecf2e3be52b6dd0dd}{project}}
+\item 
+gboolean \mbox{\hyperlink{structGuiApp_ac1deab5fc21d51b23aecbaee83a11a11}{register\+\_\+busy}}
+\item 
+gboolean \mbox{\hyperlink{structGuiApp_aa0916dac8d953552454bac9d18133001}{zoom\+\_\+pending}}
+\item 
+int \mbox{\hyperlink{structGuiApp_ac3bce0785c6545a6ee7a800f894861e2}{pending}}
+\item 
+int \mbox{\hyperlink{structGuiApp_a4987dbb2c710780b262825ca8c278059}{active\+\_\+tasks}}
+\item 
+guint \mbox{\hyperlink{structGuiApp_a7169bfd3a2a89275d7444e0a267b0ec8}{overview\+\_\+request}}
+\item 
+gboolean \mbox{\hyperlink{structGuiApp_a78c6a02a38d09b958254ad93b1fea2a8}{overview\+\_\+loading}}
+\item 
+gint \mbox{\hyperlink{structGuiApp_ad7fa8141075be19ca7204e8564b0ce38}{redraw\+\_\+pending}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Top-\/level GTK application state. 
+
+\doxysubsection{Field Documentation}
+\Hypertarget{structGuiApp_a4987dbb2c710780b262825ca8c278059}\label{structGuiApp_a4987dbb2c710780b262825ca8c278059} 
+\index{GuiApp@{GuiApp}!active\_tasks@{active\_tasks}}
+\index{active\_tasks@{active\_tasks}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{active\_tasks}{active\_tasks}}
+{\footnotesize\ttfamily int Gui\+App\+::active\+\_\+tasks}
+
+\Hypertarget{structGuiApp_aa92da252eee44f2dcdadf3f040ddcf99}\label{structGuiApp_aa92da252eee44f2dcdadf3f040ddcf99} 
+\index{GuiApp@{GuiApp}!canvas@{canvas}}
+\index{canvas@{canvas}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{canvas}{canvas}}
+{\footnotesize\ttfamily \mbox{\hyperlink{app_8h_af8a2105648cdbf961470265f074242df}{Gui\+Canvas}}\texorpdfstring{$\ast$}{*} Gui\+App\+::canvas}
+
+\Hypertarget{structGuiApp_a4fc27c321eed98c347648cef67587b29}\label{structGuiApp_a4fc27c321eed98c347648cef67587b29} 
+\index{GuiApp@{GuiApp}!closing@{closing}}
+\index{closing@{closing}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{closing}{closing}}
+{\footnotesize\ttfamily gboolean Gui\+App\+::closing}
+
+\Hypertarget{structGuiApp_a68f4738a1bec6130c43d50740428ab72}\label{structGuiApp_a68f4738a1bec6130c43d50740428ab72} 
+\index{GuiApp@{GuiApp}!files@{files}}
+\index{files@{files}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{files}{files}}
+{\footnotesize\ttfamily \mbox{\hyperlink{app_8h_a2137c56a8e3a718d8e166dd9e0982aa9}{Gui\+Files}}\texorpdfstring{$\ast$}{*} Gui\+App\+::files}
+
+\Hypertarget{structGuiApp_adaa2966a11b863674b80c76bd995ff19}\label{structGuiApp_adaa2966a11b863674b80c76bd995ff19} 
+\index{GuiApp@{GuiApp}!generation@{generation}}
+\index{generation@{generation}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{generation}{generation}}
+{\footnotesize\ttfamily guint Gui\+App\+::generation}
+
+\Hypertarget{structGuiApp_a5f4e14dfe275c5aef40845e4c8ecf9eb}\label{structGuiApp_a5f4e14dfe275c5aef40845e4c8ecf9eb} 
+\index{GuiApp@{GuiApp}!layers@{layers}}
+\index{layers@{layers}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{layers}{layers}}
+{\footnotesize\ttfamily \mbox{\hyperlink{app_8h_a9535ea05d5baed7247ff734cde62f9cf}{Gui\+Layers}}\texorpdfstring{$\ast$}{*} Gui\+App\+::layers}
+
+\Hypertarget{structGuiApp_a02fad86fe4e4b024bdb603494f5403a1}\label{structGuiApp_a02fad86fe4e4b024bdb603494f5403a1} 
+\index{GuiApp@{GuiApp}!overview@{overview}}
+\index{overview@{overview}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{overview}{overview}}
+{\footnotesize\ttfamily \mbox{\hyperlink{app_8h_a2fc1209f1beafb2dfd57391201f2b5a8}{Overview\+Ref}}\texorpdfstring{$\ast$}{*} Gui\+App\+::overview}
+
+\Hypertarget{structGuiApp_a78c6a02a38d09b958254ad93b1fea2a8}\label{structGuiApp_a78c6a02a38d09b958254ad93b1fea2a8} 
+\index{GuiApp@{GuiApp}!overview\_loading@{overview\_loading}}
+\index{overview\_loading@{overview\_loading}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{overview\_loading}{overview\_loading}}
+{\footnotesize\ttfamily gboolean Gui\+App\+::overview\+\_\+loading}
+
+\Hypertarget{structGuiApp_a32c315dc4f88f2eedb24342a73a95bc2}\label{structGuiApp_a32c315dc4f88f2eedb24342a73a95bc2} 
+\index{GuiApp@{GuiApp}!overview\_path@{overview\_path}}
+\index{overview\_path@{overview\_path}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{overview\_path}{overview\_path}}
+{\footnotesize\ttfamily char\texorpdfstring{$\ast$}{*} Gui\+App\+::overview\+\_\+path}
+
+\Hypertarget{structGuiApp_a7169bfd3a2a89275d7444e0a267b0ec8}\label{structGuiApp_a7169bfd3a2a89275d7444e0a267b0ec8} 
+\index{GuiApp@{GuiApp}!overview\_request@{overview\_request}}
+\index{overview\_request@{overview\_request}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{overview\_request}{overview\_request}}
+{\footnotesize\ttfamily guint Gui\+App\+::overview\+\_\+request}
+
+\Hypertarget{structGuiApp_ac3bce0785c6545a6ee7a800f894861e2}\label{structGuiApp_ac3bce0785c6545a6ee7a800f894861e2} 
+\index{GuiApp@{GuiApp}!pending@{pending}}
+\index{pending@{pending}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{pending}{pending}}
+{\footnotesize\ttfamily int Gui\+App\+::pending}
+
+\Hypertarget{structGuiApp_a02ea02e0ec0fad5ecf2e3be52b6dd0dd}\label{structGuiApp_a02ea02e0ec0fad5ecf2e3be52b6dd0dd} 
+\index{GuiApp@{GuiApp}!project@{project}}
+\index{project@{project}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{project}{project}}
+{\footnotesize\ttfamily \mbox{\hyperlink{app_8h_a2e06c8683186591240a0e9b75c01cecd}{Project}}\texorpdfstring{$\ast$}{*} Gui\+App\+::project}
+
+\Hypertarget{structGuiApp_ad7fa8141075be19ca7204e8564b0ce38}\label{structGuiApp_ad7fa8141075be19ca7204e8564b0ce38} 
+\index{GuiApp@{GuiApp}!redraw\_pending@{redraw\_pending}}
+\index{redraw\_pending@{redraw\_pending}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{redraw\_pending}{redraw\_pending}}
+{\footnotesize\ttfamily gint Gui\+App\+::redraw\+\_\+pending}
+
+\Hypertarget{structGuiApp_ac1deab5fc21d51b23aecbaee83a11a11}\label{structGuiApp_ac1deab5fc21d51b23aecbaee83a11a11} 
+\index{GuiApp@{GuiApp}!register\_busy@{register\_busy}}
+\index{register\_busy@{register\_busy}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{register\_busy}{register\_busy}}
+{\footnotesize\ttfamily gboolean Gui\+App\+::register\+\_\+busy}
+
+\Hypertarget{structGuiApp_ae68a671965bd7cb609de42bb08c5a496}\label{structGuiApp_ae68a671965bd7cb609de42bb08c5a496} 
+\index{GuiApp@{GuiApp}!scene@{scene}}
+\index{scene@{scene}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{scene}{scene}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbScene}{Pcb\+Scene}}\texorpdfstring{$\ast$}{*} Gui\+App\+::scene}
+
+\Hypertarget{structGuiApp_a14deff94cc2be4e44006062c206466b8}\label{structGuiApp_a14deff94cc2be4e44006062c206466b8} 
+\index{GuiApp@{GuiApp}!spinner@{spinner}}
+\index{spinner@{spinner}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{spinner}{spinner}}
+{\footnotesize\ttfamily Gtk\+Widget\texorpdfstring{$\ast$}{*} Gui\+App\+::spinner}
+
+\Hypertarget{structGuiApp_abe7ed2e16f773a05190d414cda7a65c4}\label{structGuiApp_abe7ed2e16f773a05190d414cda7a65c4} 
+\index{GuiApp@{GuiApp}!status\_label@{status\_label}}
+\index{status\_label@{status\_label}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{status\_label}{status\_label}}
+{\footnotesize\ttfamily Gtk\+Widget\texorpdfstring{$\ast$}{*} Gui\+App\+::status\+\_\+label}
+
+\Hypertarget{structGuiApp_a8c6bc40f23dd3cc77d0ce61e4b6abd6d}\label{structGuiApp_a8c6bc40f23dd3cc77d0ce61e4b6abd6d} 
+\index{GuiApp@{GuiApp}!window@{window}}
+\index{window@{window}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{window}{window}}
+{\footnotesize\ttfamily Gtk\+Widget\texorpdfstring{$\ast$}{*} Gui\+App\+::window}
+
+\Hypertarget{structGuiApp_aa0916dac8d953552454bac9d18133001}\label{structGuiApp_aa0916dac8d953552454bac9d18133001} 
+\index{GuiApp@{GuiApp}!zoom\_pending@{zoom\_pending}}
+\index{zoom\_pending@{zoom\_pending}!GuiApp@{GuiApp}}
+\doxysubsubsection{\texorpdfstring{zoom\_pending}{zoom\_pending}}
+{\footnotesize\ttfamily gboolean Gui\+App\+::zoom\+\_\+pending}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{app_8h}{app.\+h}}\end{DoxyCompactItemize}

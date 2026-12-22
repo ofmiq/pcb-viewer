@@ -1,0 +1,64 @@
+\doxysection{blend.\+c File Reference}
+\hypertarget{blend_8c}{}\label{blend_8c}\index{blend.c@{blend.c}}
+
+
+Tiled image rendering and scene management implementation.  
+
+
+{\ttfamily \#include "{}blend.\+h"{}}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static double \mbox{\hyperlink{blend_8c_a3355eeceb9d9986052500b1b5a083867}{clamp}} (double x, double lo, double hi)
+\item 
+static double \mbox{\hyperlink{blend_8c_a4b561ca528a5ab830d7cf03bc47bcaef}{edge\+\_\+distance}} (const double q\mbox{[}8\mbox{]}, double x, double y)
+\item 
+void \mbox{\hyperlink{blend_8c_a36a1e0a128d8f65db8b1a338e371c0ee}{blend\+\_\+detail}} (cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}detail, cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}overview, const cairo\+\_\+matrix\+\_\+t \texorpdfstring{$\ast$}{*}matrix, const double quad\mbox{[}8\mbox{]})
+\begin{DoxyCompactList}\small\item\em Blend a detail image into its overview region. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Tiled image rendering and scene management implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{blend_8c_a36a1e0a128d8f65db8b1a338e371c0ee}\label{blend_8c_a36a1e0a128d8f65db8b1a338e371c0ee} 
+\index{blend.c@{blend.c}!blend\_detail@{blend\_detail}}
+\index{blend\_detail@{blend\_detail}!blend.c@{blend.c}}
+\doxysubsubsection{\texorpdfstring{blend\_detail()}{blend\_detail()}}
+{\footnotesize\ttfamily void blend\+\_\+detail (\begin{DoxyParamCaption}\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{detail,  }\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{overview,  }\item[{const cairo\+\_\+matrix\+\_\+t \texorpdfstring{$\ast$}{*}}]{matrix,  }\item[{const double}]{quad\mbox{[}8\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Blend a detail image into its overview region. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em detail} & Detail image or surface. \\
+\hline
+\mbox{\texttt{ in}}  & {\em overview} & Reference overview image or object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em matrix} & Transformation matrix. \\
+\hline
+\mbox{\texttt{ out}}  & {\em quad} & Receives or contains the projected quadrilateral. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{blend_8c_a3355eeceb9d9986052500b1b5a083867}\label{blend_8c_a3355eeceb9d9986052500b1b5a083867} 
+\index{blend.c@{blend.c}!clamp@{clamp}}
+\index{clamp@{clamp}!blend.c@{blend.c}}
+\doxysubsubsection{\texorpdfstring{clamp()}{clamp()}}
+{\footnotesize\ttfamily static double clamp (\begin{DoxyParamCaption}\item[{double}]{x,  }\item[{double}]{lo,  }\item[{double}]{hi }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{blend_8c_a4b561ca528a5ab830d7cf03bc47bcaef}\label{blend_8c_a4b561ca528a5ab830d7cf03bc47bcaef} 
+\index{blend.c@{blend.c}!edge\_distance@{edge\_distance}}
+\index{edge\_distance@{edge\_distance}!blend.c@{blend.c}}
+\doxysubsubsection{\texorpdfstring{edge\_distance()}{edge\_distance()}}
+{\footnotesize\ttfamily static double edge\+\_\+distance (\begin{DoxyParamCaption}\item[{const double}]{q\mbox{[}8\mbox{]},  }\item[{double}]{x,  }\item[{double}]{y }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

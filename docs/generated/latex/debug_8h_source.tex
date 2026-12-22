@@ -1,0 +1,25 @@
+\doxysection{debug.\+h}
+\hypertarget{debug_8h_source}{}\label{debug_8h_source}\index{debug.h@{debug.h}}
+\mbox{\hyperlink{debug_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DEBUG}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DEBUG}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <time.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ TIME\_EXEC(expression,\ elapsed)\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\ \ do\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\ \ \ \ struct\ timespec\ start\_t,\ end\_t;\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\ \ \ \ clock\_gettime(CLOCK\_MONOTONIC,\ \&start\_t);\ \(\backslash\)}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\ \ \ \ expression;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\ \ \ \ clock\_gettime(CLOCK\_MONOTONIC,\ \&end\_t);\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\ \ \ \ elapsed\ =\ get\_elapsed\_ms(start\_t,\ end\_t);\ \(\backslash\)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\ \ \}\ while\ (0)}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{debug_8h_afaf19db94dea3dce4d9be5c9b26180ff}{get\_elapsed\_ms}}(\textcolor{keyword}{struct}\ timespec\ start,\ \textcolor{keyword}{struct}\ timespec\ end)\ \{}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordflow}{return}\ (end.tv\_sec\ -\/\ start.tv\_sec)\ *\ 1000.0\ +\ (end.tv\_nsec\ -\/\ start.tv\_nsec)\ /\ 1e6;}
+\DoxyCodeLine{00025\ \}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ DEBUG}}
+
+\end{DoxyCode}

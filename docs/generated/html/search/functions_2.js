@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['cache_5fbytes_0',['cache_bytes',['../cache_8c.html#a996f8d800314e766eddb0e12ce7af603',1,'cache_bytes(const TileCache *c):&#160;cache.c'],['../cache_8h.html#a996f8d800314e766eddb0e12ce7af603',1,'cache_bytes(const TileCache *c):&#160;cache.c']]],
+  ['cache_5fcreate_1',['cache_create',['../cache_8h.html#a9f225793766f95b9c048319beb86843e',1,'cache_create(long max_bytes):&#160;cache.c'],['../cache_8c.html#a9f225793766f95b9c048319beb86843e',1,'cache_create(long max_bytes):&#160;cache.c']]],
+  ['cache_5ffree_2',['cache_free',['../cache_8h.html#a62d18ea58dd827127ea2fc28432549d7',1,'cache_free(TileCache *c):&#160;cache.c'],['../cache_8c.html#a62d18ea58dd827127ea2fc28432549d7',1,'cache_free(TileCache *c):&#160;cache.c']]],
+  ['cache_5fget_3',['cache_get',['../cache_8h.html#ac1f522b7ace0c70fb6f94b7f463b2568',1,'cache_get(TileCache *c, TileKey key):&#160;cache.c'],['../cache_8c.html#ac1f522b7ace0c70fb6f94b7f463b2568',1,'cache_get(TileCache *c, TileKey key):&#160;cache.c']]],
+  ['cache_5fput_4',['cache_put',['../cache_8h.html#ad31aaa676082087d69ad245b6f367d44',1,'cache_put(TileCache *c, TileKey key, cairo_surface_t *surface):&#160;cache.c'],['../cache_8c.html#ad31aaa676082087d69ad245b6f367d44',1,'cache_put(TileCache *c, TileKey key, cairo_surface_t *surface):&#160;cache.c']]],
+  ['cache_5fremove_5fowner_5',['cache_remove_owner',['../cache_8h.html#add35b8bbe074e39503d30df10d918771',1,'cache_remove_owner(TileCache *c, int owner):&#160;cache.c'],['../cache_8c.html#add35b8bbe074e39503d30df10d918771',1,'cache_remove_owner(TileCache *c, int owner):&#160;cache.c']]],
+  ['center_5fdistance_6',['center_distance',['../layers_8c.html#a60ba742d6ab322661632629588a26c7e',1,'layers.c']]],
+  ['clamp_7',['clamp',['../blend_8c.html#a3355eeceb9d9986052500b1b5a083867',1,'blend.c']]],
+  ['clamp_5faxis_8',['clamp_axis',['../view_8c.html#a7592fbd9882de4cc1599f86abff43917',1,'view.c']]],
+  ['classify_5fpixel_9',['classify_pixel',['../corners_8c.html#added57909d8af27b15f77ae1ef317e73',1,'corners.c']]],
+  ['compare_5fnames_10',['compare_names',['../dialogs_8c.html#a20c4918cbdc5aa6191de4accf0b2a53c',1,'compare_names(gconstpointer a, gconstpointer b):&#160;dialogs.c'],['../files_8c.html#a20c4918cbdc5aa6191de4accf0b2a53c',1,'compare_names(gconstpointer a, gconstpointer b):&#160;files.c']]],
+  ['compute_5fdlt_11',['compute_dlt',['../homography_8h.html#afba124e314167b0edb1153a9f10bb567',1,'compute_dlt(const gsl_matrix *points1_norm, const gsl_matrix *points2_norm, gsl_matrix *H_out):&#160;homography.c'],['../homography_8c.html#afba124e314167b0edb1153a9f10bb567',1,'compute_dlt(const gsl_matrix *points1_norm, const gsl_matrix *points2_norm, gsl_matrix *H_out):&#160;homography.c']]],
+  ['compute_5ffast_5fscore_12',['compute_fast_score',['../corners_8c.html#af5c0f16c4ac8d6014f92133604d5c547',1,'corners.c']]],
+  ['compute_5fhomography_13',['compute_homography',['../homography_8h.html#ad1721273cf53d3897e24d74d51ebb850',1,'compute_homography(const Keypoint *src, const Keypoint *dst, int count, gsl_matrix *H_out):&#160;homography.c'],['../homography_8c.html#ad1721273cf53d3897e24d74d51ebb850',1,'compute_homography(const Keypoint *src, const Keypoint *dst, int count, gsl_matrix *H_out):&#160;homography.c']]],
+  ['compute_5fkeypoint_5forientation_14',['compute_keypoint_orientation',['../corners_8c.html#a943f5092e4f0d4721790b23a1298e653',1,'corners.c']]],
+  ['compute_5flevels_5fresults_15',['compute_levels_results',['../levels__results_8h.html#a2d4605875d4f5ceabc924edbe55a2986',1,'compute_levels_results(const Keypoint *keypoints, const Descriptor *descriptors, int size, const FeaturePyramid *feature_pyramid):&#160;levels_results.c'],['../levels__results_8c.html#a2d4605875d4f5ceabc924edbe55a2986',1,'compute_levels_results(const Keypoint *keypoints, const Descriptor *descriptors, int size, const FeaturePyramid *feature_pyramid):&#160;levels_results.c']]],
+  ['compute_5fquad_16',['compute_quad',['../layers_8c.html#a6105d86d42efe5e6b89b3ab03161788d',1,'layers.c']]]
+];

@@ -1,0 +1,130 @@
+\doxysection{ransac.\+c File Reference}
+\hypertarget{ransac_8c}{}\label{ransac_8c}\index{ransac.c@{ransac.c}}
+
+
+Image processing and feature-\/based registration implementation.  
+
+
+{\ttfamily \#include "{}ransac.\+h"{}}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include "{}core\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}homography.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static uint32\+\_\+t \mbox{\hyperlink{ransac_8c_a4d3250ae19348fef352103bf28ff569c}{rng\+\_\+next}} (uint32\+\_\+t \texorpdfstring{$\ast$}{*}state)
+\item 
+static void \mbox{\hyperlink{ransac_8c_a77c22bba54416aeca229d3653b46d7eb}{load\+\_\+h}} (const gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}H, double h\mbox{[}9\mbox{]})
+\item 
+static int \mbox{\hyperlink{ransac_8c_a2d4b116f7ccf109ac54bb88bc63d74ef}{is\+\_\+degenerate}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}p, double min\+\_\+area)
+\item 
+static int \mbox{\hyperlink{ransac_8c_a354311addad13c2c94f99cec8b67eb69}{score\+\_\+model}} (const double h\mbox{[}9\mbox{]}, const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}src, const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}dst, int count, double thr2, double \texorpdfstring{$\ast$}{*}sum\+\_\+err2, int \texorpdfstring{$\ast$}{*}inlier\+\_\+idx)
+\item 
+static int \mbox{\hyperlink{ransac_8c_a8d09d493c30b83853162470b0efbcbb4}{adaptive\+\_\+iterations}} (int best\+\_\+count, int count, const \mbox{\hyperlink{structRansacParams}{Ransac\+Params}} \texorpdfstring{$\ast$}{*}p)
+\item 
+\mbox{\hyperlink{structRansacParams}{Ransac\+Params}} \mbox{\hyperlink{ransac_8c_a035e080d119f5a2da14128c51448669e}{ransac\+\_\+default\+\_\+params}} (void)
+\begin{DoxyCompactList}\small\item\em Return the default RANSAC configuration. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{ransac_8c_ae05cee45194bb946f1d1cd88b34133bf}{ransac\+\_\+homography}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}src, const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}dst, int count, const \mbox{\hyperlink{structRansacParams}{Ransac\+Params}} \texorpdfstring{$\ast$}{*}params, gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}H\+\_\+out, \mbox{\hyperlink{structRansacResult}{Ransac\+Result}} \texorpdfstring{$\ast$}{*}result)
+\begin{DoxyCompactList}\small\item\em Estimate a homography robustly and identify inliers. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{ransac_8c_a32ef3475cde494e33d01a7af02b3679c}{ransac\+\_\+result\+\_\+free}} (\mbox{\hyperlink{structRansacResult}{Ransac\+Result}} \texorpdfstring{$\ast$}{*}result)
+\begin{DoxyCompactList}\small\item\em Release memory owned by a RANSAC result. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image processing and feature-\/based registration implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{ransac_8c_a8d09d493c30b83853162470b0efbcbb4}\label{ransac_8c_a8d09d493c30b83853162470b0efbcbb4} 
+\index{ransac.c@{ransac.c}!adaptive\_iterations@{adaptive\_iterations}}
+\index{adaptive\_iterations@{adaptive\_iterations}!ransac.c@{ransac.c}}
+\doxysubsubsection{\texorpdfstring{adaptive\_iterations()}{adaptive\_iterations()}}
+{\footnotesize\ttfamily static int adaptive\+\_\+iterations (\begin{DoxyParamCaption}\item[{int}]{best\+\_\+count,  }\item[{int}]{count,  }\item[{const \mbox{\hyperlink{structRansacParams}{Ransac\+Params}} \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{ransac_8c_a2d4b116f7ccf109ac54bb88bc63d74ef}\label{ransac_8c_a2d4b116f7ccf109ac54bb88bc63d74ef} 
+\index{ransac.c@{ransac.c}!is\_degenerate@{is\_degenerate}}
+\index{is\_degenerate@{is\_degenerate}!ransac.c@{ransac.c}}
+\doxysubsubsection{\texorpdfstring{is\_degenerate()}{is\_degenerate()}}
+{\footnotesize\ttfamily static int is\+\_\+degenerate (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{p,  }\item[{double}]{min\+\_\+area }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{ransac_8c_a77c22bba54416aeca229d3653b46d7eb}\label{ransac_8c_a77c22bba54416aeca229d3653b46d7eb} 
+\index{ransac.c@{ransac.c}!load\_h@{load\_h}}
+\index{load\_h@{load\_h}!ransac.c@{ransac.c}}
+\doxysubsubsection{\texorpdfstring{load\_h()}{load\_h()}}
+{\footnotesize\ttfamily static void load\+\_\+h (\begin{DoxyParamCaption}\item[{const gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{H,  }\item[{double}]{h\mbox{[}9\mbox{]} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{ransac_8c_a035e080d119f5a2da14128c51448669e}\label{ransac_8c_a035e080d119f5a2da14128c51448669e} 
+\index{ransac.c@{ransac.c}!ransac\_default\_params@{ransac\_default\_params}}
+\index{ransac\_default\_params@{ransac\_default\_params}!ransac.c@{ransac.c}}
+\doxysubsubsection{\texorpdfstring{ransac\_default\_params()}{ransac\_default\_params()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structRansacParams}{Ransac\+Params}} ransac\+\_\+default\+\_\+params (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+Return the default RANSAC configuration. 
+
+\begin{DoxyReturn}{Returns}
+Default RANSAC configuration. 
+\end{DoxyReturn}
+\Hypertarget{ransac_8c_ae05cee45194bb946f1d1cd88b34133bf}\label{ransac_8c_ae05cee45194bb946f1d1cd88b34133bf} 
+\index{ransac.c@{ransac.c}!ransac\_homography@{ransac\_homography}}
+\index{ransac\_homography@{ransac\_homography}!ransac.c@{ransac.c}}
+\doxysubsubsection{\texorpdfstring{ransac\_homography()}{ransac\_homography()}}
+{\footnotesize\ttfamily int ransac\+\_\+homography (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{src,  }\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{dst,  }\item[{int}]{count,  }\item[{const \mbox{\hyperlink{structRansacParams}{Ransac\+Params}} \texorpdfstring{$\ast$}{*}}]{params,  }\item[{gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{H\+\_\+out,  }\item[{\mbox{\hyperlink{structRansacResult}{Ransac\+Result}} \texorpdfstring{$\ast$}{*}}]{result }\end{DoxyParamCaption})}
+
+
+
+Estimate a homography robustly and identify inliers. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dst} & Destination point array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\mbox{\texttt{ in}}  & {\em params} & RANSAC configuration. \\
+\hline
+\mbox{\texttt{ out}}  & {\em H\+\_\+out} & Receives the estimated homography matrix. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em result} & Receives or identifies the operation result. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{ransac_8c_a32ef3475cde494e33d01a7af02b3679c}\label{ransac_8c_a32ef3475cde494e33d01a7af02b3679c} 
+\index{ransac.c@{ransac.c}!ransac\_result\_free@{ransac\_result\_free}}
+\index{ransac\_result\_free@{ransac\_result\_free}!ransac.c@{ransac.c}}
+\doxysubsubsection{\texorpdfstring{ransac\_result\_free()}{ransac\_result\_free()}}
+{\footnotesize\ttfamily void ransac\+\_\+result\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structRansacResult}{Ransac\+Result}} \texorpdfstring{$\ast$}{*}}]{result }\end{DoxyParamCaption})}
+
+
+
+Release memory owned by a RANSAC result. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em result} & Receives or identifies the operation result. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{ransac_8c_a4d3250ae19348fef352103bf28ff569c}\label{ransac_8c_a4d3250ae19348fef352103bf28ff569c} 
+\index{ransac.c@{ransac.c}!rng\_next@{rng\_next}}
+\index{rng\_next@{rng\_next}!ransac.c@{ransac.c}}
+\doxysubsubsection{\texorpdfstring{rng\_next()}{rng\_next()}}
+{\footnotesize\ttfamily static uint32\+\_\+t rng\+\_\+next (\begin{DoxyParamCaption}\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{state }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{ransac_8c_a354311addad13c2c94f99cec8b67eb69}\label{ransac_8c_a354311addad13c2c94f99cec8b67eb69} 
+\index{ransac.c@{ransac.c}!score\_model@{score\_model}}
+\index{score\_model@{score\_model}!ransac.c@{ransac.c}}
+\doxysubsubsection{\texorpdfstring{score\_model()}{score\_model()}}
+{\footnotesize\ttfamily static int score\+\_\+model (\begin{DoxyParamCaption}\item[{const double}]{h\mbox{[}9\mbox{]},  }\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{src,  }\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{dst,  }\item[{int}]{count,  }\item[{double}]{thr2,  }\item[{double \texorpdfstring{$\ast$}{*}}]{sum\+\_\+err2,  }\item[{int \texorpdfstring{$\ast$}{*}}]{inlier\+\_\+idx }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

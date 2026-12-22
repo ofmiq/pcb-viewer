@@ -1,3 +1,9 @@
+/**
+ * @file feature_pyramid.c
+ * @brief Image processing and feature-based registration implementation.
+ * @ingroup core
+ */
+
 #include "feature_pyramid.h"
 
 #include <stdlib.h>

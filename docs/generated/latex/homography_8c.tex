@@ -1,0 +1,140 @@
+\doxysection{homography.\+c File Reference}
+\hypertarget{homography_8c}{}\label{homography_8c}\index{homography.c@{homography.c}}
+
+
+Image processing and feature-\/based registration implementation.  
+
+
+{\ttfamily \#include "{}homography.\+h"{}}\newline
+{\ttfamily \#include $<$gsl/gsl\+\_\+blas.\+h$>$}\newline
+{\ttfamily \#include $<$gsl/gsl\+\_\+linalg.\+h$>$}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{homography_8c_a6f815a15612b5c015e49e99663578fee}{normalization\+\_\+init}} (\mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}n)
+\item 
+static void \mbox{\hyperlink{homography_8c_a8bcdc15b2a658c47ca62206c016e137a}{normalization\+\_\+release}} (\mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}n)
+\item 
+int \mbox{\hyperlink{homography_8c_a35a9e629ebe9a61601dbf4205485befb}{normalize\+\_\+points}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}points, int count, gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}normalized\+\_\+pts\+\_\+out, \mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}normalization\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Normalize point coordinates for stable homography estimation. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{homography_8c_afba124e314167b0edb1153a9f10bb567}{compute\+\_\+dlt}} (const gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}points1\+\_\+norm, const gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}points2\+\_\+norm, gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}H\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Estimate a homography from normalized point correspondences using DLT. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{homography_8c_a2119630276edc69f1a5644ffec79a18a}{denormalize\+\_\+homography}} (const gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}H\+\_\+norm, const \mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}normalization1, const \mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}normalization2, gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}H\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Convert a normalized homography to the original coordinate systems. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{homography_8c_ad1721273cf53d3897e24d74d51ebb850}{compute\+\_\+homography}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}src, const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}dst, int count, gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}H\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Estimate a homography from point correspondences. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image processing and feature-\/based registration implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{homography_8c_afba124e314167b0edb1153a9f10bb567}\label{homography_8c_afba124e314167b0edb1153a9f10bb567} 
+\index{homography.c@{homography.c}!compute\_dlt@{compute\_dlt}}
+\index{compute\_dlt@{compute\_dlt}!homography.c@{homography.c}}
+\doxysubsubsection{\texorpdfstring{compute\_dlt()}{compute\_dlt()}}
+{\footnotesize\ttfamily int compute\+\_\+dlt (\begin{DoxyParamCaption}\item[{const gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{points1\+\_\+norm,  }\item[{const gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{points2\+\_\+norm,  }\item[{gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{H\+\_\+out }\end{DoxyParamCaption})}
+
+
+
+Estimate a homography from normalized point correspondences using DLT. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em points1\+\_\+norm} & Normalized points from the first image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em points2\+\_\+norm} & Normalized points from the second image. \\
+\hline
+\mbox{\texttt{ out}}  & {\em H\+\_\+out} & Receives the estimated homography matrix. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{homography_8c_ad1721273cf53d3897e24d74d51ebb850}\label{homography_8c_ad1721273cf53d3897e24d74d51ebb850} 
+\index{homography.c@{homography.c}!compute\_homography@{compute\_homography}}
+\index{compute\_homography@{compute\_homography}!homography.c@{homography.c}}
+\doxysubsubsection{\texorpdfstring{compute\_homography()}{compute\_homography()}}
+{\footnotesize\ttfamily int compute\+\_\+homography (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{src,  }\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{dst,  }\item[{int}]{count,  }\item[{gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{H\+\_\+out }\end{DoxyParamCaption})}
+
+
+
+Estimate a homography from point correspondences. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dst} & Destination point array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\mbox{\texttt{ out}}  & {\em H\+\_\+out} & Receives the estimated homography matrix. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{homography_8c_a2119630276edc69f1a5644ffec79a18a}\label{homography_8c_a2119630276edc69f1a5644ffec79a18a} 
+\index{homography.c@{homography.c}!denormalize\_homography@{denormalize\_homography}}
+\index{denormalize\_homography@{denormalize\_homography}!homography.c@{homography.c}}
+\doxysubsubsection{\texorpdfstring{denormalize\_homography()}{denormalize\_homography()}}
+{\footnotesize\ttfamily int denormalize\+\_\+homography (\begin{DoxyParamCaption}\item[{const gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{H\+\_\+norm,  }\item[{const \mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}}]{normalization1,  }\item[{const \mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}}]{normalization2,  }\item[{gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{H\+\_\+out }\end{DoxyParamCaption})}
+
+
+
+Convert a normalized homography to the original coordinate systems. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em H\+\_\+norm} & Normalized homography matrix. \\
+\hline
+\mbox{\texttt{ in}}  & {\em normalization1} & \doxylink{structNormalization}{Normalization} transform for the first image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em normalization2} & \doxylink{structNormalization}{Normalization} transform for the second image. \\
+\hline
+\mbox{\texttt{ out}}  & {\em H\+\_\+out} & Receives the estimated homography matrix. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{homography_8c_a6f815a15612b5c015e49e99663578fee}\label{homography_8c_a6f815a15612b5c015e49e99663578fee} 
+\index{homography.c@{homography.c}!normalization\_init@{normalization\_init}}
+\index{normalization\_init@{normalization\_init}!homography.c@{homography.c}}
+\doxysubsubsection{\texorpdfstring{normalization\_init()}{normalization\_init()}}
+{\footnotesize\ttfamily static void normalization\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}}]{n }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{homography_8c_a8bcdc15b2a658c47ca62206c016e137a}\label{homography_8c_a8bcdc15b2a658c47ca62206c016e137a} 
+\index{homography.c@{homography.c}!normalization\_release@{normalization\_release}}
+\index{normalization\_release@{normalization\_release}!homography.c@{homography.c}}
+\doxysubsubsection{\texorpdfstring{normalization\_release()}{normalization\_release()}}
+{\footnotesize\ttfamily static void normalization\+\_\+release (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}}]{n }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{homography_8c_a35a9e629ebe9a61601dbf4205485befb}\label{homography_8c_a35a9e629ebe9a61601dbf4205485befb} 
+\index{homography.c@{homography.c}!normalize\_points@{normalize\_points}}
+\index{normalize\_points@{normalize\_points}!homography.c@{homography.c}}
+\doxysubsubsection{\texorpdfstring{normalize\_points()}{normalize\_points()}}
+{\footnotesize\ttfamily int normalize\+\_\+points (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{points,  }\item[{int}]{count,  }\item[{gsl\+\_\+matrix \texorpdfstring{$\ast$}{*}}]{normalized\+\_\+pts\+\_\+out,  }\item[{\mbox{\hyperlink{structNormalization}{Normalization}} \texorpdfstring{$\ast$}{*}}]{normalization\+\_\+out }\end{DoxyParamCaption})}
+
+
+
+Normalize point coordinates for stable homography estimation. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em points} & Input point array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\mbox{\texttt{ out}}  & {\em normalized\+\_\+pts\+\_\+out} & Receives the output value. \\
+\hline
+\mbox{\texttt{ out}}  & {\em normalization\+\_\+out} & Receives the output value. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}

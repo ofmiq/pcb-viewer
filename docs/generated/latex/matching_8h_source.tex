@@ -1,0 +1,26 @@
+\doxysection{matching.\+h}
+\hypertarget{matching_8h_source}{}\label{matching_8h_source}\index{matching.h@{matching.h}}
+\mbox{\hyperlink{matching_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MATCHING\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MATCHING\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{corners_8h}{corners.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00015\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structMatch_aab5a41c4c8904e35231e4bfa7ceadd4a}{query\_idx}};}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structMatch_afa6baa99578efe27238b3a56b85d9a4b}{train\_idx}};}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structMatch_a6fe670a1901a7859a232ce2f26bdb647}{distance}};}
+\DoxyCodeLine{00018\ \}\ \mbox{\hyperlink{structMatch}{Match}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00025\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{matching_8h_aed1e8269000a8759683bc2a39725f816}{brief\_hamming\_distance}}(\textcolor{keyword}{const}\ uint8\_t*\ lhs,\ \textcolor{keyword}{const}\ uint8\_t*\ rhs);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00037\ \mbox{\hyperlink{structMatch}{Match}}*\ \mbox{\hyperlink{matching_8h_a887379b96bc8696431eac6d7104230e3}{brief\_match\_descriptors}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ keys1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDescriptor}{Descriptor}}*\ desc1,\ \textcolor{keywordtype}{int}\ count1,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structKeypoint}{Keypoint}}*\ keys2,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDescriptor}{Descriptor}}*\ desc2,\ \textcolor{keywordtype}{int}\ count2,}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}*\ out\_count);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ MATCHING\_H}}
+
+\end{DoxyCode}

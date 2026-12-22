@@ -1,0 +1,162 @@
+\doxysection{corners.\+h File Reference}
+\hypertarget{corners_8h}{}\label{corners_8h}\index{corners.h@{corners.h}}
+
+
+FAST corner detection, non-\/maximum suppression and BRIEF descriptors.  
+
+
+{\ttfamily \#include "{}core\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}image.\+h"{}}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structKeypoint}{Keypoint}}
+\begin{DoxyCompactList}\small\item\em Detected image feature with position and response strength. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDescriptor}{Descriptor}}
+\begin{DoxyCompactList}\small\item\em Fixed-\/length binary BRIEF descriptor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6}{Pixel\+State}} \{ \mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a5cafe5679316343b6208ce2a4f8ff67a}{PIXEL\+\_\+\+SIMILAR}} = 0
+, \mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a714803fb1f20cea845167d321514d41c}{PIXEL\+\_\+\+LIGHTER}} = 1
+, \mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a17aee3db4cfb120472cb1c0c446052f9}{PIXEL\+\_\+\+DARKER}} = 2
+ \}
+\begin{DoxyCompactList}\small\item\em Pixel intensity relation used by the FAST corner test. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{corners_8h_ae824437c1207d16602211e1a6fbf6afc}{fast\+\_\+detect}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img, int threshold, int \texorpdfstring{$\ast$}{*}count\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Detect FAST corners in an image. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{corners_8h_abb67595399ecc435f0a98ccaa7667688}{nms\+\_\+suppress}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keypoints, int count, int radius, int \texorpdfstring{$\ast$}{*}out\+\_\+count)
+\begin{DoxyCompactList}\small\item\em Remove nearby corners using non-\/maximum suppression. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{corners_8h_aef3705556d50ca89aa22901ed944b4f7}{top\+\_\+k\+\_\+select}} (const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keypoints, int count, int k, int \texorpdfstring{$\ast$}{*}out\+\_\+count)
+\begin{DoxyCompactList}\small\item\em Keep the strongest keypoints up to a fixed limit. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{corners_8h_a1fa76157ba01b2149394af88e54b1728}{brief\+\_\+compute\+\_\+descriptors}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img, \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keypoints, int count)
+\begin{DoxyCompactList}\small\item\em Compute BRIEF descriptors for keypoints. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+FAST corner detection, non-\/maximum suppression and BRIEF descriptors. 
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6}\label{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6} 
+\index{corners.h@{corners.h}!PixelState@{PixelState}}
+\index{PixelState@{PixelState}!corners.h@{corners.h}}
+\doxysubsubsection{\texorpdfstring{PixelState}{PixelState}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6}{Pixel\+State}}}
+
+
+
+Pixel intensity relation used by the FAST corner test. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PIXEL\_SIMILAR@{PIXEL\_SIMILAR}!corners.h@{corners.h}}\index{corners.h@{corners.h}!PIXEL\_SIMILAR@{PIXEL\_SIMILAR}}}\Hypertarget{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a5cafe5679316343b6208ce2a4f8ff67a}\label{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a5cafe5679316343b6208ce2a4f8ff67a} 
+PIXEL\+\_\+\+SIMILAR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PIXEL\_LIGHTER@{PIXEL\_LIGHTER}!corners.h@{corners.h}}\index{corners.h@{corners.h}!PIXEL\_LIGHTER@{PIXEL\_LIGHTER}}}\Hypertarget{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a714803fb1f20cea845167d321514d41c}\label{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a714803fb1f20cea845167d321514d41c} 
+PIXEL\+\_\+\+LIGHTER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PIXEL\_DARKER@{PIXEL\_DARKER}!corners.h@{corners.h}}\index{corners.h@{corners.h}!PIXEL\_DARKER@{PIXEL\_DARKER}}}\Hypertarget{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a17aee3db4cfb120472cb1c0c446052f9}\label{corners_8h_ae1c4b977dbab6e3c23a61ca35ff680f6a17aee3db4cfb120472cb1c0c446052f9} 
+PIXEL\+\_\+\+DARKER&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{corners_8h_a1fa76157ba01b2149394af88e54b1728}\label{corners_8h_a1fa76157ba01b2149394af88e54b1728} 
+\index{corners.h@{corners.h}!brief\_compute\_descriptors@{brief\_compute\_descriptors}}
+\index{brief\_compute\_descriptors@{brief\_compute\_descriptors}!corners.h@{corners.h}}
+\doxysubsubsection{\texorpdfstring{brief\_compute\_descriptors()}{brief\_compute\_descriptors()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structDescriptor}{Descriptor}} \texorpdfstring{$\ast$}{*} brief\+\_\+compute\+\_\+descriptors (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img,  }\item[{\mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keypoints,  }\item[{int}]{count }\end{DoxyParamCaption})}
+
+
+
+Compute BRIEF descriptors for keypoints. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em img} & Source image. \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em keypoints} & Input keypoint array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{corners_8h_ae824437c1207d16602211e1a6fbf6afc}\label{corners_8h_ae824437c1207d16602211e1a6fbf6afc} 
+\index{corners.h@{corners.h}!fast\_detect@{fast\_detect}}
+\index{fast\_detect@{fast\_detect}!corners.h@{corners.h}}
+\doxysubsubsection{\texorpdfstring{fast\_detect()}{fast\_detect()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} fast\+\_\+detect (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img,  }\item[{int}]{threshold,  }\item[{int \texorpdfstring{$\ast$}{*}}]{count\+\_\+out }\end{DoxyParamCaption})}
+
+
+
+Detect FAST corners in an image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em img} & Source image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em threshold} & Detection or matching threshold. \\
+\hline
+\mbox{\texttt{ out}}  & {\em count\+\_\+out} & Receives the number of detected elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{corners_8h_abb67595399ecc435f0a98ccaa7667688}\label{corners_8h_abb67595399ecc435f0a98ccaa7667688} 
+\index{corners.h@{corners.h}!nms\_suppress@{nms\_suppress}}
+\index{nms\_suppress@{nms\_suppress}!corners.h@{corners.h}}
+\doxysubsubsection{\texorpdfstring{nms\_suppress()}{nms\_suppress()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} nms\+\_\+suppress (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keypoints,  }\item[{int}]{count,  }\item[{int}]{radius,  }\item[{int \texorpdfstring{$\ast$}{*}}]{out\+\_\+count }\end{DoxyParamCaption})}
+
+
+
+Remove nearby corners using non-\/maximum suppression. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em keypoints} & Input keypoint array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\mbox{\texttt{ in}}  & {\em radius} & Non-\/maximum suppression radius in pixels. \\
+\hline
+\mbox{\texttt{ out}}  & {\em out\+\_\+count} & Receives the number of output elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{corners_8h_aef3705556d50ca89aa22901ed944b4f7}\label{corners_8h_aef3705556d50ca89aa22901ed944b4f7} 
+\index{corners.h@{corners.h}!top\_k\_select@{top\_k\_select}}
+\index{top\_k\_select@{top\_k\_select}!corners.h@{corners.h}}
+\doxysubsubsection{\texorpdfstring{top\_k\_select()}{top\_k\_select()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*} top\+\_\+k\+\_\+select (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keypoints,  }\item[{int}]{count,  }\item[{int}]{k,  }\item[{int \texorpdfstring{$\ast$}{*}}]{out\+\_\+count }\end{DoxyParamCaption})}
+
+
+
+Keep the strongest keypoints up to a fixed limit. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em keypoints} & Input keypoint array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\mbox{\texttt{ in}}  & {\em k} & Maximum number of keypoints to retain. \\
+\hline
+\mbox{\texttt{ out}}  & {\em out\+\_\+count} & Receives the number of output elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

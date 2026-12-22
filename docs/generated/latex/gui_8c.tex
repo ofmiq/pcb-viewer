@@ -1,0 +1,135 @@
+\doxysection{gui.\+c File Reference}
+\hypertarget{gui_8c}{}\label{gui_8c}\index{gui.c@{gui.c}}
+
+
+GTK application and user-\/interface implementation.  
+
+
+{\ttfamily \#include "{}gui.\+h"{}}\newline
+{\ttfamily \#include "{}app.\+h"{}}\newline
+{\ttfamily \#include "{}canvas.\+h"{}}\newline
+{\ttfamily \#include "{}dialogs.\+h"{}}\newline
+{\ttfamily \#include "{}files.\+h"{}}\newline
+{\ttfamily \#include "{}gui\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}layers.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{gui_8c_a57973ce518c194e8ecfb523728be9d45}{on\+\_\+open\+\_\+overview\+\_\+clicked}} (Gtk\+Button \texorpdfstring{$\ast$}{*}button, gpointer user\+\_\+data)
+\item 
+static void \mbox{\hyperlink{gui_8c_a01c8141fc407ff73d4387ac3e933ff79}{on\+\_\+open\+\_\+folder\+\_\+clicked}} (Gtk\+Button \texorpdfstring{$\ast$}{*}button, gpointer user\+\_\+data)
+\item 
+static void \mbox{\hyperlink{gui_8c_a68da9410238f6b2b39195aa26fcd3963}{on\+\_\+add\+\_\+details\+\_\+clicked}} (Gtk\+Button \texorpdfstring{$\ast$}{*}button, gpointer user\+\_\+data)
+\item 
+static void \mbox{\hyperlink{gui_8c_a3b7507f176382144030f58f1c0cdb0b9}{on\+\_\+add\+\_\+folder\+\_\+clicked}} (Gtk\+Button \texorpdfstring{$\ast$}{*}button, gpointer user\+\_\+data)
+\item 
+static void \mbox{\hyperlink{gui_8c_a01b6e38c398c0e03d70259c73e7779aa}{on\+\_\+window\+\_\+destroy}} (Gtk\+Widget \texorpdfstring{$\ast$}{*}widget, gpointer user\+\_\+data)
+\item 
+static void \mbox{\hyperlink{gui_8c_abdf9be432b928880a47f5e3a84872068}{add\+\_\+header\+\_\+button}} (Gtk\+Widget \texorpdfstring{$\ast$}{*}header, const char \texorpdfstring{$\ast$}{*}icon, const char \texorpdfstring{$\ast$}{*}tooltip, GCallback callback, \mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\item 
+static Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{gui_8c_a9cd729d8b3428fb664a7e3f963956ca6}{make\+\_\+status\+\_\+bar}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\item 
+static Gtk\+Widget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{gui_8c_ab98e911410793c6f558792cfa742435c}{make\+\_\+sidebar}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\item 
+static void \mbox{\hyperlink{gui_8c_a9a43fc7353f534709fddc669d5220481}{load\+\_\+default\+\_\+overview}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app)
+\item 
+static void \mbox{\hyperlink{gui_8c_aa528fc838365d1b0670ea33e5346dfc6}{build\+\_\+window}} (\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}app, Gtk\+Application \texorpdfstring{$\ast$}{*}gtk\+\_\+app)
+\item 
+static void \mbox{\hyperlink{gui_8c_a35e2600a018eceac38007bde84814cdb}{on\+\_\+activate}} (GApplication \texorpdfstring{$\ast$}{*}gtk\+\_\+app, gpointer user\+\_\+data)
+\item 
+int \mbox{\hyperlink{gui_8c_ac35c76416b1ad043097e013c47015b95}{show\+\_\+image}} (int argc, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv)
+\begin{DoxyCompactList}\small\item\em Start the GTK application. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GTK application and user-\/interface implementation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{gui_8c_abdf9be432b928880a47f5e3a84872068}\label{gui_8c_abdf9be432b928880a47f5e3a84872068} 
+\index{gui.c@{gui.c}!add\_header\_button@{add\_header\_button}}
+\index{add\_header\_button@{add\_header\_button}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{add\_header\_button()}{add\_header\_button()}}
+{\footnotesize\ttfamily static void add\+\_\+header\+\_\+button (\begin{DoxyParamCaption}\item[{Gtk\+Widget \texorpdfstring{$\ast$}{*}}]{header,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{icon,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{tooltip,  }\item[{GCallback}]{callback,  }\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_aa528fc838365d1b0670ea33e5346dfc6}\label{gui_8c_aa528fc838365d1b0670ea33e5346dfc6} 
+\index{gui.c@{gui.c}!build\_window@{build\_window}}
+\index{build\_window@{build\_window}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{build\_window()}{build\_window()}}
+{\footnotesize\ttfamily static void build\+\_\+window (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app,  }\item[{Gtk\+Application \texorpdfstring{$\ast$}{*}}]{gtk\+\_\+app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_a9a43fc7353f534709fddc669d5220481}\label{gui_8c_a9a43fc7353f534709fddc669d5220481} 
+\index{gui.c@{gui.c}!load\_default\_overview@{load\_default\_overview}}
+\index{load\_default\_overview@{load\_default\_overview}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{load\_default\_overview()}{load\_default\_overview()}}
+{\footnotesize\ttfamily static void load\+\_\+default\+\_\+overview (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_ab98e911410793c6f558792cfa742435c}\label{gui_8c_ab98e911410793c6f558792cfa742435c} 
+\index{gui.c@{gui.c}!make\_sidebar@{make\_sidebar}}
+\index{make\_sidebar@{make\_sidebar}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{make\_sidebar()}{make\_sidebar()}}
+{\footnotesize\ttfamily static Gtk\+Widget \texorpdfstring{$\ast$}{*} make\+\_\+sidebar (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_a9cd729d8b3428fb664a7e3f963956ca6}\label{gui_8c_a9cd729d8b3428fb664a7e3f963956ca6} 
+\index{gui.c@{gui.c}!make\_status\_bar@{make\_status\_bar}}
+\index{make\_status\_bar@{make\_status\_bar}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{make\_status\_bar()}{make\_status\_bar()}}
+{\footnotesize\ttfamily static Gtk\+Widget \texorpdfstring{$\ast$}{*} make\+\_\+status\+\_\+bar (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGuiApp}{Gui\+App}} \texorpdfstring{$\ast$}{*}}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_a35e2600a018eceac38007bde84814cdb}\label{gui_8c_a35e2600a018eceac38007bde84814cdb} 
+\index{gui.c@{gui.c}!on\_activate@{on\_activate}}
+\index{on\_activate@{on\_activate}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{on\_activate()}{on\_activate()}}
+{\footnotesize\ttfamily static void on\+\_\+activate (\begin{DoxyParamCaption}\item[{GApplication \texorpdfstring{$\ast$}{*}}]{gtk\+\_\+app,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_a68da9410238f6b2b39195aa26fcd3963}\label{gui_8c_a68da9410238f6b2b39195aa26fcd3963} 
+\index{gui.c@{gui.c}!on\_add\_details\_clicked@{on\_add\_details\_clicked}}
+\index{on\_add\_details\_clicked@{on\_add\_details\_clicked}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{on\_add\_details\_clicked()}{on\_add\_details\_clicked()}}
+{\footnotesize\ttfamily static void on\+\_\+add\+\_\+details\+\_\+clicked (\begin{DoxyParamCaption}\item[{Gtk\+Button \texorpdfstring{$\ast$}{*}}]{button,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_a3b7507f176382144030f58f1c0cdb0b9}\label{gui_8c_a3b7507f176382144030f58f1c0cdb0b9} 
+\index{gui.c@{gui.c}!on\_add\_folder\_clicked@{on\_add\_folder\_clicked}}
+\index{on\_add\_folder\_clicked@{on\_add\_folder\_clicked}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{on\_add\_folder\_clicked()}{on\_add\_folder\_clicked()}}
+{\footnotesize\ttfamily static void on\+\_\+add\+\_\+folder\+\_\+clicked (\begin{DoxyParamCaption}\item[{Gtk\+Button \texorpdfstring{$\ast$}{*}}]{button,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_a01c8141fc407ff73d4387ac3e933ff79}\label{gui_8c_a01c8141fc407ff73d4387ac3e933ff79} 
+\index{gui.c@{gui.c}!on\_open\_folder\_clicked@{on\_open\_folder\_clicked}}
+\index{on\_open\_folder\_clicked@{on\_open\_folder\_clicked}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{on\_open\_folder\_clicked()}{on\_open\_folder\_clicked()}}
+{\footnotesize\ttfamily static void on\+\_\+open\+\_\+folder\+\_\+clicked (\begin{DoxyParamCaption}\item[{Gtk\+Button \texorpdfstring{$\ast$}{*}}]{button,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_a57973ce518c194e8ecfb523728be9d45}\label{gui_8c_a57973ce518c194e8ecfb523728be9d45} 
+\index{gui.c@{gui.c}!on\_open\_overview\_clicked@{on\_open\_overview\_clicked}}
+\index{on\_open\_overview\_clicked@{on\_open\_overview\_clicked}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{on\_open\_overview\_clicked()}{on\_open\_overview\_clicked()}}
+{\footnotesize\ttfamily static void on\+\_\+open\+\_\+overview\+\_\+clicked (\begin{DoxyParamCaption}\item[{Gtk\+Button \texorpdfstring{$\ast$}{*}}]{button,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_a01b6e38c398c0e03d70259c73e7779aa}\label{gui_8c_a01b6e38c398c0e03d70259c73e7779aa} 
+\index{gui.c@{gui.c}!on\_window\_destroy@{on\_window\_destroy}}
+\index{on\_window\_destroy@{on\_window\_destroy}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{on\_window\_destroy()}{on\_window\_destroy()}}
+{\footnotesize\ttfamily static void on\+\_\+window\+\_\+destroy (\begin{DoxyParamCaption}\item[{Gtk\+Widget \texorpdfstring{$\ast$}{*}}]{widget,  }\item[{gpointer}]{user\+\_\+data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{gui_8c_ac35c76416b1ad043097e013c47015b95}\label{gui_8c_ac35c76416b1ad043097e013c47015b95} 
+\index{gui.c@{gui.c}!show\_image@{show\_image}}
+\index{show\_image@{show\_image}!gui.c@{gui.c}}
+\doxysubsubsection{\texorpdfstring{show\_image()}{show\_image()}}
+{\footnotesize\ttfamily int show\+\_\+image (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{argv }\end{DoxyParamCaption})}
+
+
+
+Start the GTK application. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em argc} & Number of command-\/line arguments. \\
+\hline
+\mbox{\texttt{ in}}  & {\em argv} & Command-\/line argument array. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}

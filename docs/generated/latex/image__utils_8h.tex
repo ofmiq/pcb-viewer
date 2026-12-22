@@ -1,0 +1,64 @@
+\doxysection{image\+\_\+utils.\+h File Reference}
+\hypertarget{image__utils_8h}{}\label{image__utils_8h}\index{image\_utils.h@{image\_utils.h}}
+
+
+Image conversion and keypoint visualization helpers.  
+
+
+{\ttfamily \#include "{}corners.\+h"{}}\newline
+{\ttfamily \#include "{}image.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{image__utils_8h_a26ecdc21584f9add482d45d10857d9e2}{grayscale\+\_\+to\+\_\+rgb}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}src)
+\begin{DoxyCompactList}\small\item\em Convert a grayscale image to RGB. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{image__utils_8h_a98a49e73a2a066142da1e790142f27de}{draw\+\_\+keypoints}} (\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}src, const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}keypoints, int count)
+\begin{DoxyCompactList}\small\item\em Draw keypoint markers onto an image. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image conversion and keypoint visualization helpers. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{image__utils_8h_a98a49e73a2a066142da1e790142f27de}\label{image__utils_8h_a98a49e73a2a066142da1e790142f27de} 
+\index{image\_utils.h@{image\_utils.h}!draw\_keypoints@{draw\_keypoints}}
+\index{draw\_keypoints@{draw\_keypoints}!image\_utils.h@{image\_utils.h}}
+\doxysubsubsection{\texorpdfstring{draw\_keypoints()}{draw\_keypoints()}}
+{\footnotesize\ttfamily void draw\+\_\+keypoints (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{src,  }\item[{const \mbox{\hyperlink{structKeypoint}{Keypoint}} \texorpdfstring{$\ast$}{*}}]{keypoints,  }\item[{int}]{count }\end{DoxyParamCaption})}
+
+
+
+Draw keypoint markers onto an image. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em keypoints} & Input keypoint array. \\
+\hline
+\mbox{\texttt{ in}}  & {\em count} & Number of input elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{image__utils_8h_a26ecdc21584f9add482d45d10857d9e2}\label{image__utils_8h_a26ecdc21584f9add482d45d10857d9e2} 
+\index{image\_utils.h@{image\_utils.h}!grayscale\_to\_rgb@{grayscale\_to\_rgb}}
+\index{grayscale\_to\_rgb@{grayscale\_to\_rgb}!image\_utils.h@{image\_utils.h}}
+\doxysubsubsection{\texorpdfstring{grayscale\_to\_rgb()}{grayscale\_to\_rgb()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} grayscale\+\_\+to\+\_\+rgb (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{src }\end{DoxyParamCaption})}
+
+
+
+Convert a grayscale image to RGB. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em src} & Source image or input point array. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}

@@ -1,0 +1,134 @@
+\doxysection{store.\+h File Reference}
+\hypertarget{store_8h}{}\label{store_8h}\index{store.h@{store.h}}
+
+
+Persistent tile storage.  
+
+
+{\ttfamily \#include $<$cairo.\+h$>$}\newline
+{\ttfamily \#include "{}cache.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{store_8h_a75557726b2392059c69a6439b54b6408}{store\+\_\+tile\+\_\+path}} (char \texorpdfstring{$\ast$}{*}out, int size, const char \texorpdfstring{$\ast$}{*}dir, \mbox{\hyperlink{structTileKey}{Tile\+Key}} key)
+\begin{DoxyCompactList}\small\item\em Build the persistent file path for a tile. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{store_8h_a9f10c59994f4da38363d564778b849a3}{store\+\_\+make\+\_\+dir}} (const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Create a directory path if it does not exist. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{store_8h_a91ec05ac875fc9daa1e7a4bfd6b399db}{store\+\_\+save}} (const char \texorpdfstring{$\ast$}{*}dir, \mbox{\hyperlink{structTileKey}{Tile\+Key}} key, cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}tile)
+\begin{DoxyCompactList}\small\item\em Save a tile to persistent storage. \end{DoxyCompactList}\item 
+cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{store_8h_ab8f34a75db692390a4a2151c679e2486}{store\+\_\+load}} (const char \texorpdfstring{$\ast$}{*}dir, \mbox{\hyperlink{structTileKey}{Tile\+Key}} key)
+\begin{DoxyCompactList}\small\item\em Load a tile from persistent storage. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{store_8h_abd1ce44314b2ce2007ffa027ee735b83}{store\+\_\+remove\+\_\+owner}} (const char \texorpdfstring{$\ast$}{*}dir, int owner)
+\begin{DoxyCompactList}\small\item\em Delete persistent tiles belonging to an owner. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Persistent tile storage. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{store_8h_ab8f34a75db692390a4a2151c679e2486}\label{store_8h_ab8f34a75db692390a4a2151c679e2486} 
+\index{store.h@{store.h}!store\_load@{store\_load}}
+\index{store\_load@{store\_load}!store.h@{store.h}}
+\doxysubsubsection{\texorpdfstring{store\_load()}{store\_load()}}
+{\footnotesize\ttfamily cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*} store\+\_\+load (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{dir,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}}}]{key }\end{DoxyParamCaption})}
+
+
+
+Load a tile from persistent storage. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em dir} & Storage directory path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Tile key; receives the key of the completed tile when used as output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{store_8h_a9f10c59994f4da38363d564778b849a3}\label{store_8h_a9f10c59994f4da38363d564778b849a3} 
+\index{store.h@{store.h}!store\_make\_dir@{store\_make\_dir}}
+\index{store\_make\_dir@{store\_make\_dir}!store.h@{store.h}}
+\doxysubsubsection{\texorpdfstring{store\_make\_dir()}{store\_make\_dir()}}
+{\footnotesize\ttfamily int store\+\_\+make\+\_\+dir (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path }\end{DoxyParamCaption})}
+
+
+
+Create a directory path if it does not exist. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em path} & Input file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{store_8h_abd1ce44314b2ce2007ffa027ee735b83}\label{store_8h_abd1ce44314b2ce2007ffa027ee735b83} 
+\index{store.h@{store.h}!store\_remove\_owner@{store\_remove\_owner}}
+\index{store\_remove\_owner@{store\_remove\_owner}!store.h@{store.h}}
+\doxysubsubsection{\texorpdfstring{store\_remove\_owner()}{store\_remove\_owner()}}
+{\footnotesize\ttfamily void store\+\_\+remove\+\_\+owner (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{dir,  }\item[{int}]{owner }\end{DoxyParamCaption})}
+
+
+
+Delete persistent tiles belonging to an owner. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em dir} & Storage directory path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em owner} & Owner identifier used to group or remove tiles. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{store_8h_a91ec05ac875fc9daa1e7a4bfd6b399db}\label{store_8h_a91ec05ac875fc9daa1e7a4bfd6b399db} 
+\index{store.h@{store.h}!store\_save@{store\_save}}
+\index{store\_save@{store\_save}!store.h@{store.h}}
+\doxysubsubsection{\texorpdfstring{store\_save()}{store\_save()}}
+{\footnotesize\ttfamily int store\+\_\+save (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{dir,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}}}]{key,  }\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{tile }\end{DoxyParamCaption})}
+
+
+
+Save a tile to persistent storage. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em dir} & Storage directory path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Tile key; receives the key of the completed tile when used as output. \\
+\hline
+\mbox{\texttt{ in}}  & {\em tile} & Tile surface to store. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{store_8h_a75557726b2392059c69a6439b54b6408}\label{store_8h_a75557726b2392059c69a6439b54b6408} 
+\index{store.h@{store.h}!store\_tile\_path@{store\_tile\_path}}
+\index{store\_tile\_path@{store\_tile\_path}!store.h@{store.h}}
+\doxysubsubsection{\texorpdfstring{store\_tile\_path()}{store\_tile\_path()}}
+{\footnotesize\ttfamily void store\+\_\+tile\+\_\+path (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{out,  }\item[{int}]{size,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{dir,  }\item[{\mbox{\hyperlink{structTileKey}{Tile\+Key}}}]{key }\end{DoxyParamCaption})}
+
+
+
+Build the persistent file path for a tile. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em out} & Buffer that receives the generated path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em size} & Number of input elements. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dir} & Storage directory path. \\
+\hline
+\mbox{\texttt{ in}}  & {\em key} & Tile key; receives the key of the completed tile when used as output. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

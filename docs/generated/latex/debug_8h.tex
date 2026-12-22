@@ -1,0 +1,60 @@
+\doxysection{debug.\+h File Reference}
+\hypertarget{debug_8h}{}\label{debug_8h}\index{debug.h@{debug.h}}
+
+
+Small timing helpers for development and profiling.  
+
+
+{\ttfamily \#include $<$time.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{debug_8h_a806c1474c325b69fdbb14b14d69a5d68}{TIME\+\_\+\+EXEC}}(expression,  elapsed)
+\begin{DoxyCompactList}\small\item\em Measure the execution time of an expression in milliseconds. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+double \mbox{\hyperlink{debug_8h_afaf19db94dea3dce4d9be5c9b26180ff}{get\+\_\+elapsed\+\_\+ms}} (struct timespec start, struct timespec end)
+\begin{DoxyCompactList}\small\item\em Calculate elapsed time between two monotonic timestamps. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Small timing helpers for development and profiling. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{debug_8h_a806c1474c325b69fdbb14b14d69a5d68}\label{debug_8h_a806c1474c325b69fdbb14b14d69a5d68} 
+\index{debug.h@{debug.h}!TIME\_EXEC@{TIME\_EXEC}}
+\index{TIME\_EXEC@{TIME\_EXEC}!debug.h@{debug.h}}
+\doxysubsubsection{\texorpdfstring{TIME\_EXEC}{TIME\_EXEC}}
+{\footnotesize\ttfamily \#define TIME\+\_\+\+EXEC(\begin{DoxyParamCaption}\item[{}]{expression,  }\item[{}]{elapsed }\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{do}\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{struct\ }timespec\ start\_t,\ end\_t;\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ clock\_gettime(CLOCK\_MONOTONIC,\ \&start\_t);\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ expression;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ clock\_gettime(CLOCK\_MONOTONIC,\ \&end\_t);\ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ elapsed\ =\ \mbox{\hyperlink{debug_8h_afaf19db94dea3dce4d9be5c9b26180ff}{get\_elapsed\_ms}}(start\_t,\ end\_t);\ \(\backslash\)}
+\DoxyCodeLine{\ \ \}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}
+
+
+Measure the execution time of an expression in milliseconds. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{debug_8h_afaf19db94dea3dce4d9be5c9b26180ff}\label{debug_8h_afaf19db94dea3dce4d9be5c9b26180ff} 
+\index{debug.h@{debug.h}!get\_elapsed\_ms@{get\_elapsed\_ms}}
+\index{get\_elapsed\_ms@{get\_elapsed\_ms}!debug.h@{debug.h}}
+\doxysubsubsection{\texorpdfstring{get\_elapsed\_ms()}{get\_elapsed\_ms()}}
+{\footnotesize\ttfamily double get\+\_\+elapsed\+\_\+ms (\begin{DoxyParamCaption}\item[{struct timespec}]{start,  }\item[{struct timespec}]{end }\end{DoxyParamCaption})}
+
+
+
+Calculate elapsed time between two monotonic timestamps. 
+

@@ -1,3 +1,9 @@
+/**
+ * @file scene.c
+ * @brief Tiled image rendering and scene management implementation.
+ * @ingroup render
+ */
+
 #include "scene.h"
 
 #include <math.h>

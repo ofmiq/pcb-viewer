@@ -1,0 +1,45 @@
+\doxysection{blend.\+h File Reference}
+\hypertarget{blend_8h}{}\label{blend_8h}\index{blend.h@{blend.h}}
+
+
+Blending of detail imagery over the overview.  
+
+
+{\ttfamily \#include $<$cairo.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{blend_8h_a36a1e0a128d8f65db8b1a338e371c0ee}{blend\+\_\+detail}} (cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}detail, cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}overview, const cairo\+\_\+matrix\+\_\+t \texorpdfstring{$\ast$}{*}matrix, const double quad\mbox{[}8\mbox{]})
+\begin{DoxyCompactList}\small\item\em Blend a detail image into its overview region. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Blending of detail imagery over the overview. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{blend_8h_a36a1e0a128d8f65db8b1a338e371c0ee}\label{blend_8h_a36a1e0a128d8f65db8b1a338e371c0ee} 
+\index{blend.h@{blend.h}!blend\_detail@{blend\_detail}}
+\index{blend\_detail@{blend\_detail}!blend.h@{blend.h}}
+\doxysubsubsection{\texorpdfstring{blend\_detail()}{blend\_detail()}}
+{\footnotesize\ttfamily void blend\+\_\+detail (\begin{DoxyParamCaption}\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{detail,  }\item[{cairo\+\_\+surface\+\_\+t \texorpdfstring{$\ast$}{*}}]{overview,  }\item[{const cairo\+\_\+matrix\+\_\+t \texorpdfstring{$\ast$}{*}}]{matrix,  }\item[{const double}]{quad\mbox{[}8\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Blend a detail image into its overview region. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em detail} & Detail image or surface. \\
+\hline
+\mbox{\texttt{ in}}  & {\em overview} & Reference overview image or object. \\
+\hline
+\mbox{\texttt{ in}}  & {\em matrix} & Transformation matrix. \\
+\hline
+\mbox{\texttt{ out}}  & {\em quad} & Receives or contains the projected quadrilateral. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

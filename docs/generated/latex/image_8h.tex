@@ -1,0 +1,86 @@
+\doxysection{image.\+h File Reference}
+\hypertarget{image_8h}{}\label{image_8h}\index{image.h@{image.h}}
+
+
+Image data structure and image file I/O.  
+
+
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPcbImage}{Pcb\+Image}}
+\begin{DoxyCompactList}\small\item\em Image pixels and their dimensions, channel count and row stride. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{image_8h_a0c7139ccf6372d6b6f1566c8316676cb}{image\+\_\+load}} (const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Load an image from a file. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{image_8h_a92da60232d24e9132d3da92e1fdef3f9}{image\+\_\+free}} (\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img)
+\begin{DoxyCompactList}\small\item\em Release an image and its pixel buffer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{image_8h_a93b0e0f570b887748965feb728959d1f}{image\+\_\+save\+\_\+png}} (const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}img, const char \texorpdfstring{$\ast$}{*}filename)
+\begin{DoxyCompactList}\small\item\em Write an image as a PNG file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Image data structure and image file I/O. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{image_8h_a92da60232d24e9132d3da92e1fdef3f9}\label{image_8h_a92da60232d24e9132d3da92e1fdef3f9} 
+\index{image.h@{image.h}!image\_free@{image\_free}}
+\index{image\_free@{image\_free}!image.h@{image.h}}
+\doxysubsubsection{\texorpdfstring{image\_free()}{image\_free()}}
+{\footnotesize\ttfamily void image\+\_\+free (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img }\end{DoxyParamCaption})}
+
+
+
+Release an image and its pixel buffer. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em img} & Source image. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{image_8h_a0c7139ccf6372d6b6f1566c8316676cb}\label{image_8h_a0c7139ccf6372d6b6f1566c8316676cb} 
+\index{image.h@{image.h}!image\_load@{image\_load}}
+\index{image\_load@{image\_load}!image.h@{image.h}}
+\doxysubsubsection{\texorpdfstring{image\_load()}{image\_load()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*} image\+\_\+load (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename }\end{DoxyParamCaption})}
+
+
+
+Load an image from a file. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em filename} & Image file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested object or resource; NULL if unavailable. 
+\end{DoxyReturn}
+\Hypertarget{image_8h_a93b0e0f570b887748965feb728959d1f}\label{image_8h_a93b0e0f570b887748965feb728959d1f} 
+\index{image.h@{image.h}!image\_save\_png@{image\_save\_png}}
+\index{image\_save\_png@{image\_save\_png}!image.h@{image.h}}
+\doxysubsubsection{\texorpdfstring{image\_save\_png()}{image\_save\_png()}}
+{\footnotesize\ttfamily int image\+\_\+save\+\_\+png (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbImage}{Pcb\+Image}} \texorpdfstring{$\ast$}{*}}]{img,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{filename }\end{DoxyParamCaption})}
+
+
+
+Write an image as a PNG file. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em img} & Source image. \\
+\hline
+\mbox{\texttt{ in}}  & {\em filename} & Image file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}

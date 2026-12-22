@@ -1,0 +1,217 @@
+\doxysection{view.\+h File Reference}
+\hypertarget{view_8h}{}\label{view_8h}\index{view.h@{view.h}}
+
+
+Viewport transform, navigation and coordinate conversion.  
+
+
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structPcbView}{Pcb\+View}}
+\begin{DoxyCompactList}\small\item\em Scale and translation defining the current viewport. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{view_8h_a40f01ed0b07fd0cc19d17774835c8354}{view\+\_\+fit}} (\mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, double world\+\_\+w, double world\+\_\+h, int width, int height)
+\begin{DoxyCompactList}\small\item\em Fit the world rectangle into the viewport. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{view_8h_a3adabe9894244521c0717a26b2a7ec73}{view\+\_\+zoom\+\_\+at}} (\mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, double screen\+\_\+x, double screen\+\_\+y, double factor)
+\begin{DoxyCompactList}\small\item\em Zoom around a fixed screen-\/space point. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{view_8h_a374d606b94d9f2f94c10c88f655a5d89}{view\+\_\+pan}} (\mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, double dx, double dy)
+\begin{DoxyCompactList}\small\item\em Pan the viewport by a screen-\/space offset. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{view_8h_adff51e9a05c781e831f5e4c192c013b2}{view\+\_\+clamp}} (\mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, double world\+\_\+w, double world\+\_\+h, int width, int height)
+\begin{DoxyCompactList}\small\item\em Constrain the viewport to the world bounds. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{view_8h_af28abddc2945f0ee74f366b9aa486ad2}{view\+\_\+sees\+\_\+rect}} (const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, int width, int height, double x0, double y0, double x1, double y1)
+\begin{DoxyCompactList}\small\item\em Check whether a world-\/space rectangle intersects the viewport. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{view_8h_a3ce4e1e26548523b96a1e9f9435b4578}{view\+\_\+screen\+\_\+to\+\_\+world}} (const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, double sx, double sy, double \texorpdfstring{$\ast$}{*}wx, double \texorpdfstring{$\ast$}{*}wy)
+\begin{DoxyCompactList}\small\item\em Convert screen coordinates to world coordinates. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{view_8h_a1fcf2d26a2d2cab786a825233f3a2905}{view\+\_\+world\+\_\+to\+\_\+screen}} (const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}v, double wx, double wy, double \texorpdfstring{$\ast$}{*}sx, double \texorpdfstring{$\ast$}{*}sy)
+\begin{DoxyCompactList}\small\item\em Convert world coordinates to screen coordinates. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Viewport transform, navigation and coordinate conversion. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{view_8h_adff51e9a05c781e831f5e4c192c013b2}\label{view_8h_adff51e9a05c781e831f5e4c192c013b2} 
+\index{view.h@{view.h}!view\_clamp@{view\_clamp}}
+\index{view\_clamp@{view\_clamp}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{view\_clamp()}{view\_clamp()}}
+{\footnotesize\ttfamily void view\+\_\+clamp (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{double}]{world\+\_\+w,  }\item[{double}]{world\+\_\+h,  }\item[{int}]{width,  }\item[{int}]{height }\end{DoxyParamCaption})}
+
+
+
+Constrain the viewport to the world bounds. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em v} & View state to update or query. \\
+\hline
+\mbox{\texttt{ in}}  & {\em world\+\_\+w} & World-\/space width. \\
+\hline
+\mbox{\texttt{ in}}  & {\em world\+\_\+h} & World-\/space height. \\
+\hline
+\mbox{\texttt{ in}}  & {\em width} & Receives or specifies the image width in pixels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em height} & Receives or specifies the image height in pixels. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{view_8h_a40f01ed0b07fd0cc19d17774835c8354}\label{view_8h_a40f01ed0b07fd0cc19d17774835c8354} 
+\index{view.h@{view.h}!view\_fit@{view\_fit}}
+\index{view\_fit@{view\_fit}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{view\_fit()}{view\_fit()}}
+{\footnotesize\ttfamily void view\+\_\+fit (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{double}]{world\+\_\+w,  }\item[{double}]{world\+\_\+h,  }\item[{int}]{width,  }\item[{int}]{height }\end{DoxyParamCaption})}
+
+
+
+Fit the world rectangle into the viewport. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em v} & View state to update or query. \\
+\hline
+\mbox{\texttt{ in}}  & {\em world\+\_\+w} & World-\/space width. \\
+\hline
+\mbox{\texttt{ in}}  & {\em world\+\_\+h} & World-\/space height. \\
+\hline
+\mbox{\texttt{ in}}  & {\em width} & Receives or specifies the image width in pixels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em height} & Receives or specifies the image height in pixels. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{view_8h_a374d606b94d9f2f94c10c88f655a5d89}\label{view_8h_a374d606b94d9f2f94c10c88f655a5d89} 
+\index{view.h@{view.h}!view\_pan@{view\_pan}}
+\index{view\_pan@{view\_pan}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{view\_pan()}{view\_pan()}}
+{\footnotesize\ttfamily void view\+\_\+pan (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{double}]{dx,  }\item[{double}]{dy }\end{DoxyParamCaption})}
+
+
+
+Pan the viewport by a screen-\/space offset. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em v} & View state to update or query. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dx} & Horizontal movement in screen coordinates. \\
+\hline
+\mbox{\texttt{ in}}  & {\em dy} & Vertical movement in screen coordinates. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{view_8h_a3ce4e1e26548523b96a1e9f9435b4578}\label{view_8h_a3ce4e1e26548523b96a1e9f9435b4578} 
+\index{view.h@{view.h}!view\_screen\_to\_world@{view\_screen\_to\_world}}
+\index{view\_screen\_to\_world@{view\_screen\_to\_world}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{view\_screen\_to\_world()}{view\_screen\_to\_world()}}
+{\footnotesize\ttfamily void view\+\_\+screen\+\_\+to\+\_\+world (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{double}]{sx,  }\item[{double}]{sy,  }\item[{double \texorpdfstring{$\ast$}{*}}]{wx,  }\item[{double \texorpdfstring{$\ast$}{*}}]{wy }\end{DoxyParamCaption})}
+
+
+
+Convert screen coordinates to world coordinates. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & View state to update or query. \\
+\hline
+\mbox{\texttt{ in}}  & {\em sx} & Screen-\/space X coordinate. \\
+\hline
+\mbox{\texttt{ in}}  & {\em sy} & Screen-\/space Y coordinate. \\
+\hline
+\mbox{\texttt{ out}}  & {\em wx} & Receives the world-\/space X coordinate. \\
+\hline
+\mbox{\texttt{ out}}  & {\em wy} & Receives the world-\/space Y coordinate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{view_8h_af28abddc2945f0ee74f366b9aa486ad2}\label{view_8h_af28abddc2945f0ee74f366b9aa486ad2} 
+\index{view.h@{view.h}!view\_sees\_rect@{view\_sees\_rect}}
+\index{view\_sees\_rect@{view\_sees\_rect}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{view\_sees\_rect()}{view\_sees\_rect()}}
+{\footnotesize\ttfamily int view\+\_\+sees\+\_\+rect (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{int}]{width,  }\item[{int}]{height,  }\item[{double}]{x0,  }\item[{double}]{y0,  }\item[{double}]{x1,  }\item[{double}]{y1 }\end{DoxyParamCaption})}
+
+
+
+Check whether a world-\/space rectangle intersects the viewport. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & View state to update or query. \\
+\hline
+\mbox{\texttt{ in}}  & {\em width} & Receives or specifies the image width in pixels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em height} & Receives or specifies the image height in pixels. \\
+\hline
+\mbox{\texttt{ in}}  & {\em x0} & Left coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em y0} & Top coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em x1} & Right coordinate of the rectangle. \\
+\hline
+\mbox{\texttt{ in}}  & {\em y1} & Bottom coordinate of the rectangle. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Operation status or computed integer value. 
+\end{DoxyReturn}
+\Hypertarget{view_8h_a1fcf2d26a2d2cab786a825233f3a2905}\label{view_8h_a1fcf2d26a2d2cab786a825233f3a2905} 
+\index{view.h@{view.h}!view\_world\_to\_screen@{view\_world\_to\_screen}}
+\index{view\_world\_to\_screen@{view\_world\_to\_screen}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{view\_world\_to\_screen()}{view\_world\_to\_screen()}}
+{\footnotesize\ttfamily void view\+\_\+world\+\_\+to\+\_\+screen (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{double}]{wx,  }\item[{double}]{wy,  }\item[{double \texorpdfstring{$\ast$}{*}}]{sx,  }\item[{double \texorpdfstring{$\ast$}{*}}]{sy }\end{DoxyParamCaption})}
+
+
+
+Convert world coordinates to screen coordinates. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em v} & View state to update or query. \\
+\hline
+\mbox{\texttt{ in}}  & {\em wx} & Receives the world-\/space X coordinate. \\
+\hline
+\mbox{\texttt{ in}}  & {\em wy} & Receives the world-\/space Y coordinate. \\
+\hline
+\mbox{\texttt{ out}}  & {\em sx} & Screen-\/space X coordinate. \\
+\hline
+\mbox{\texttt{ out}}  & {\em sy} & Screen-\/space Y coordinate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}
+\Hypertarget{view_8h_a3adabe9894244521c0717a26b2a7ec73}\label{view_8h_a3adabe9894244521c0717a26b2a7ec73} 
+\index{view.h@{view.h}!view\_zoom\_at@{view\_zoom\_at}}
+\index{view\_zoom\_at@{view\_zoom\_at}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{view\_zoom\_at()}{view\_zoom\_at()}}
+{\footnotesize\ttfamily void view\+\_\+zoom\+\_\+at (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structPcbView}{Pcb\+View}} \texorpdfstring{$\ast$}{*}}]{v,  }\item[{double}]{screen\+\_\+x,  }\item[{double}]{screen\+\_\+y,  }\item[{double}]{factor }\end{DoxyParamCaption})}
+
+
+
+Zoom around a fixed screen-\/space point. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em v} & View state to update or query. \\
+\hline
+\mbox{\texttt{ in}}  & {\em screen\+\_\+x} & Screen-\/space X coordinate. \\
+\hline
+\mbox{\texttt{ in}}  & {\em screen\+\_\+y} & Screen-\/space Y coordinate. \\
+\hline
+\mbox{\texttt{ in}}  & {\em factor} & Zoom factor. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+None. 
+\end{DoxyReturn}

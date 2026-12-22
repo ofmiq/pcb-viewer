@@ -1,6 +1,12 @@
 #ifndef RENDER_CONFIG_H
 #define RENDER_CONFIG_H
 
+/**
+ * @file render_config.h
+ * @brief Limits and tuning constants for the rendering subsystem.
+ * @ingroup render
+ */
+
 #define _POSIX_C_SOURCE 200809L
 
 #define MAX_LEVELS 16
